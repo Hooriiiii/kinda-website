@@ -2,81 +2,280 @@
   "name": "KINDA",
   "role": "Plugins et média pour les artistes électro qui émergent",
   "description": "KINDA aide les artistes électro qui émergent : des plugins pour leur son (Kinda Plugin), un média pour leur scène (Kinda News), et demain un label et des événements.",
-  "tagline": "KINDA fait grandir les artistes qui émergent. Des plugins pour leur son, un média pour leur scène. Et demain, un label et des événements.",
+  "tagline": "KINDA fait grandir les artistes qui émergent. Pas une simple plateforme de lancement : une maison qui réunit des outils, un média, et demain un label, des événements et un réseau.",
   "email": "contact@kinda.example",
-  "phone": { "label": "Instagram · @kindanewsfrance", "href": "https://www.instagram.com/kindanewsfrance/" },
+  "phone": {
+    "label": "Instagram · @kindanewsfrance",
+    "href": "https://www.instagram.com/kindanewsfrance/"
+  },
   "year": "2026",
   "nav": [
-    { "label": "Kinda Plugin", "href": "/projects/kinda-plugin" },
-    { "label": "Kinda News", "href": "/projects/kinda-news" },
-    { "label": "Manifeste", "href": "/#about-alt" },
-    { "label": "Écrire à KINDA", "href": "/#contact" }
+    {
+      "label": "Kinda Plugin",
+      "href": "/projects/kinda-plugin"
+    },
+    {
+      "label": "Kinda News",
+      "href": "/projects/kinda-news"
+    },
+    {
+      "label": "Manifeste",
+      "href": "/#about-alt"
+    },
+    {
+      "label": "Écrire à KINDA",
+      "href": "/#contact"
+    }
   ],
   "footerNav": [
-    { "label": "Kinda Plugin", "href": "/projects/kinda-plugin" },
-    { "label": "Kinda Mini", "href": "/projects/kinda-mini" },
-    { "label": "Kinda News", "href": "/projects/kinda-news" },
-    { "label": "Manifeste", "href": "/#about-alt" }
+    {
+      "label": "Kinda Plugin",
+      "href": "/projects/kinda-plugin"
+    },
+    {
+      "label": "Kinda Mini",
+      "href": "/projects/kinda-mini"
+    },
+    {
+      "label": "Kinda News",
+      "href": "/projects/kinda-news"
+    },
+    {
+      "label": "Manifeste",
+      "href": "/#about-alt"
+    }
   ],
   "socials": [
-    { "label": "Instagram", "href": "https://www.instagram.com/kindanewsfrance/" }
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/kindanewsfrance/"
+    }
   ],
   "about": {
-    "statement": "Ce qui manque aux producteurs d'aujourd'hui, ce n'est pas le talent : c'est la visibilité et l'accompagnement",
-    "bio": "KINDA est une maison bretonne pour les artistes électro qui commencent à émerger. On les aide sur trois fronts à la fois : leur son, leur visibilité, et l'accès à la scène. Théo pour le son et le code, Tiphaine pour l'image, Kévin pour le réseau.",
+    "statement": "Aider les artistes qui émergent à créer, être découverts, se développer et rencontrer leur public",
+    "bio": "KINDA est une maison bretonne pour les artistes électro qui commencent à émerger. On les accompagne à chaque étape : créer leur musique, trouver leur identité, gagner en visibilité, sortir leurs projets, rencontrer leur public. Théo pour le son et le code, Tiphaine pour l'image, Kévin pour le réseau.",
     "contactLead": "Festival, marque, artiste, label ou presse : écris-nous à",
     "contactTail": "et on en parle."
   },
   "awards": [
-    { "project": "KINDA PLUGIN", "award": "Des plugins audio qui ont du caractère dès qu'on les ouvre", "year": "AUJOURD'HUI", "cover": "/kinda/plugin-led.png", "alt": "Logo Kinda Plugin en LED" },
-    { "project": "KINDA MINI", "award": "La gamme gratuite : le premier plugin travaille la voix", "year": "AUJOURD'HUI", "cover": "/kinda/kinda-mini.png", "alt": "Interface de Kinda Mini, lumières roses sur fond nuit" },
-    { "project": "KINDA NEWS", "award": "L'actu électro et festivals en France, prise à la source", "year": "AUJOURD'HUI", "cover": "/kinda/news.png", "alt": "Logo Kinda News" },
-    { "project": "D'AUTRES PLUGINS", "award": "Dont les premiers payants : les producteurs votent pour le prochain", "year": "DEMAIN", "cover": "/kinda/pixel-rose.png", "alt": "Interface de plugin KINDA en rose pâle" },
-    { "project": "LE FAUTEUIL ROSE", "award": "L'interview filmée : on parle de la personne, et l'invité désigne le suivant", "year": "DEMAIN", "cover": "/kinda/licorne.png", "alt": "La licorne KINDA" },
-    { "project": "UN LABEL, DES ÉVÉNEMENTS", "award": "Pour accompagner certains de ces artistes jusqu'à leur public", "year": "DEMAIN", "cover": "/kinda/kinda.png", "alt": "Logo KINDA" }
+    {
+      "project": "KINDA PLUGIN",
+      "award": "Des plugins audio qui ont du caractère dès qu'on les ouvre",
+      "year": "AUJOURD'HUI",
+      "cover": "/kinda/plugin-led.png",
+      "alt": "Logo Kinda Plugin en LED"
+    },
+    {
+      "project": "KINDA MINI",
+      "award": "La gamme gratuite : le premier plugin travaille la voix",
+      "year": "AUJOURD'HUI",
+      "cover": "/kinda/kinda-mini.png",
+      "alt": "Interface de Kinda Mini, lumières roses sur fond nuit"
+    },
+    {
+      "project": "KINDA NEWS",
+      "award": "L'actu électro et festivals en France, prise à la source",
+      "year": "AUJOURD'HUI",
+      "cover": "/kinda/news.png",
+      "alt": "Logo Kinda News"
+    },
+    {
+      "project": "D'AUTRES PLUGINS",
+      "award": "Dont les premiers payants : les producteurs votent pour le prochain",
+      "year": "DEMAIN",
+      "cover": "/kinda/pixel-rose.png",
+      "alt": "Interface de plugin KINDA en rose pâle"
+    },
+    {
+      "project": "LE FAUTEUIL ROSE",
+      "award": "L'interview filmée : on parle de la personne, et l'invité désigne le suivant",
+      "year": "DEMAIN",
+      "cover": "/kinda/licorne.png",
+      "alt": "La licorne KINDA"
+    },
+    {
+      "project": "UN LABEL, DES ÉVÉNEMENTS",
+      "award": "Accompagner certains artistes jusqu'à leur public, et rester utile, attractif et humain quand ils grandissent",
+      "year": "DEMAIN",
+      "cover": "/kinda/kinda.png",
+      "alt": "Logo KINDA"
+    }
   ],
   "principles": [
-    { "title": "Viser ceux qui émergent", "description": "Pas ceux qui débutent : ceux qui ont un premier public et une vraie vision. On veut être un coup de pouce.", "icon": "target", "image": "/kinda/glow-1.png", "alt": "Lueur rose sur fond nuit" },
-    { "title": "Parler des grands pour montrer les petits", "description": "Les têtes d'affiche ramènent l'audience. On s'en sert pour mettre en avant ceux qui montent.", "icon": "sparkles", "image": "/kinda/glow-2.png", "alt": "Lueur rose foncé sur fond prune" },
-    { "title": "Être une source, pas un intermédiaire", "description": "L'info vient de l'artiste, du label, du festival. Jamais le visuel d'un autre média, et le crédit photo à chaque fois.", "icon": "compass", "image": "/kinda/glow-3.png", "alt": "Lueur pâle sur fond rose" },
-    { "title": "Dire la vérité ou se taire", "description": "Ce qu'on n'a pas vérifié, on ne l'écrit pas. Plutôt un post manqué qu'une info douteuse.", "icon": "smile", "image": "/kinda/glow-4.png", "alt": "Lueur rose sur fond rose doux" }
+    {
+      "title": "Viser ceux qui émergent",
+      "description": "Pas ceux qui débutent : ceux qui ont un premier public et une vraie vision. On veut être un coup de pouce.",
+      "icon": "target",
+      "image": "/kinda/glow-1.png",
+      "alt": "Lueur rose sur fond nuit"
+    },
+    {
+      "title": "Parler des grands pour montrer les petits",
+      "description": "Les têtes d'affiche ramènent l'audience. On s'en sert pour mettre en avant ceux qui montent.",
+      "icon": "sparkles",
+      "image": "/kinda/glow-2.png",
+      "alt": "Lueur rose foncé sur fond prune"
+    },
+    {
+      "title": "Être une source, pas un intermédiaire",
+      "description": "L'info vient de l'artiste, du label, du festival. Jamais le visuel d'un autre média, et le crédit photo à chaque fois.",
+      "icon": "compass",
+      "image": "/kinda/glow-3.png",
+      "alt": "Lueur pâle sur fond rose"
+    },
+    {
+      "title": "Dire la vérité ou se taire",
+      "description": "Ce qu'on n'a pas vérifié, on ne l'écrit pas. Plutôt un post manqué qu'une info douteuse.",
+      "icon": "smile",
+      "image": "/kinda/glow-4.png",
+      "alt": "Lueur rose sur fond rose doux"
+    }
   ],
   "ticker": "KINDA · KINDA PLUGIN · KINDA NEWS · POUR CEUX QUI ÉMERGENT",
   "services": [
-    { "name": "Le son", "image": "/kinda/kinda-mini.png", "alt": "Interface de Kinda Mini", "captions": ["Kinda Plugin", "Kinda Mini, gratuit", "Du caractère tout de suite"] },
-    { "name": "La visibilité", "image": "/kinda/news.png", "alt": "Logo Kinda News", "captions": ["Kinda News", "Actu électro et festivals", "Une place pour les émergents"] },
-    { "name": "La scène", "image": "/kinda/licorne.png", "alt": "La licorne KINDA", "captions": ["Le fauteuil rose", "Demain : un label", "Demain : des événements"] },
-    { "name": "La communauté", "image": "/kinda/plugin-led.png", "alt": "Logo Kinda Plugin en LED", "captions": ["Grandir avec les artistes", "Producteurs et public", "En Bretagne et partout"] }
+    {
+      "name": "Créer",
+      "image": "/kinda/kinda-mini.png",
+      "alt": "Interface de Kinda Mini",
+      "captions": [
+        "Kinda Plugin",
+        "Des raccourcis créatifs",
+        "Peu de réglages, beaucoup de caractère"
+      ]
+    },
+    {
+      "name": "Être vu",
+      "image": "/kinda/news.png",
+      "alt": "Logo Kinda News",
+      "captions": [
+        "Kinda News",
+        "Toute la scène française",
+        "Une place pour ceux qui arrivent"
+      ]
+    },
+    {
+      "name": "Sortir",
+      "image": "/kinda/pixel-rose.png",
+      "alt": "Interface KINDA en rose pâle",
+      "captions": [
+        "Demain : le label",
+        "Sortie, image, développement",
+        "Utile quand l'artiste grandit"
+      ]
+    },
+    {
+      "name": "Se rencontrer",
+      "image": "/kinda/plugin-led.png",
+      "alt": "Logo Kinda Plugin en LED",
+      "captions": [
+        "Demain : le réseau",
+        "Producteurs, labels, lieux",
+        "Les bonnes personnes au même endroit"
+      ]
+    },
+    {
+      "name": "Jouer",
+      "image": "/kinda/licorne.png",
+      "alt": "La licorne KINDA",
+      "captions": [
+        "Demain : les événements",
+        "Soirées, showcases, ateliers",
+        "Face à un vrai public"
+      ]
+    }
   ],
   "gallery": {
     "heading": "Chaque artiste qui émerge est un pas en avant — ",
     "headingMuted": "on veut grandir avec eux",
     "images": [
-      { "src": "/kinda/kinda-mini.png", "alt": "Interface de Kinda Mini" },
-      { "src": "/kinda/plugin-led.png", "alt": "Logo Kinda Plugin en LED" },
-      { "src": "/kinda/news.png", "alt": "Logo Kinda News" },
-      { "src": "/kinda/kinda.png", "alt": "Logo KINDA" },
-      { "src": "/kinda/licorne.png", "alt": "La licorne KINDA" },
-      { "src": "/kinda/pixel-rose.png", "alt": "Interface de plugin en rose pâle" },
-      { "src": "/kinda/glow-1.png", "alt": "Lueur rose" },
-      { "src": "/kinda/glow-3.png", "alt": "Lueur pâle" },
-      { "src": "/kinda/kinda-mini.png", "alt": "Interface de Kinda Mini" },
-      { "src": "/kinda/news.png", "alt": "Logo Kinda News" },
-      { "src": "/kinda/plugin-led.png", "alt": "Logo Kinda Plugin en LED" },
-      { "src": "/kinda/licorne.png", "alt": "La licorne KINDA" }
+      {
+        "src": "/kinda/kinda-mini.png",
+        "alt": "Interface de Kinda Mini"
+      },
+      {
+        "src": "/kinda/plugin-led.png",
+        "alt": "Logo Kinda Plugin en LED"
+      },
+      {
+        "src": "/kinda/news.png",
+        "alt": "Logo Kinda News"
+      },
+      {
+        "src": "/kinda/kinda.png",
+        "alt": "Logo KINDA"
+      },
+      {
+        "src": "/kinda/licorne.png",
+        "alt": "La licorne KINDA"
+      },
+      {
+        "src": "/kinda/pixel-rose.png",
+        "alt": "Interface de plugin en rose pâle"
+      },
+      {
+        "src": "/kinda/glow-1.png",
+        "alt": "Lueur rose"
+      },
+      {
+        "src": "/kinda/glow-3.png",
+        "alt": "Lueur pâle"
+      },
+      {
+        "src": "/kinda/kinda-mini.png",
+        "alt": "Interface de Kinda Mini"
+      },
+      {
+        "src": "/kinda/news.png",
+        "alt": "Logo Kinda News"
+      },
+      {
+        "src": "/kinda/plugin-led.png",
+        "alt": "Logo Kinda Plugin en LED"
+      },
+      {
+        "src": "/kinda/licorne.png",
+        "alt": "La licorne KINDA"
+      }
     ]
   },
   "faq": [
-    { "q": "KINDA, c'est quoi ?", "a": "Une maison bretonne pour les artistes électro qui commencent à émerger. Aujourd'hui, des plugins audio (Kinda Plugin) et un média (Kinda News). Demain, un label et des événements." },
-    { "q": "Kinda Plugin, c'est pour qui ?", "a": "Pour les producteurs, de tous les styles et sur tous les logiciels. Des plugins qui ont du caractère dès qu'on les ouvre. Le premier, Kinda Mini, est gratuit." },
-    { "q": "Kinda News, c'est quoi ?", "a": "L'actu électro et festivals en France, prise à la source, sur Instagram. On parle des têtes d'affiche, et on se sert de cette audience pour montrer les artistes qui arrivent." },
-    { "q": "Je suis un artiste qui émerge, comment me faire connaître ?", "a": "Écris-nous avec un lien vers un titre. On écoute tout, et chaque invité du fauteuil rose désigne le suivant : un artiste qu'il admire." },
-    { "q": "Comment travailler avec KINDA ?", "a": "Festival, marque, label ou presse : écris-nous. On est une petite équipe, et on lit tout." }
+    {
+      "q": "KINDA, c'est quoi ?",
+      "a": "Une maison bretonne pour les artistes électro qui commencent à émerger. Aujourd'hui, des plugins audio (Kinda Plugin) et un média (Kinda News). Demain, un label et des événements."
+    },
+    {
+      "q": "Kinda Plugin, c'est pour qui ?",
+      "a": "Pour les producteurs, de tous les styles et sur tous les logiciels. Des plugins qui ont du caractère dès qu'on les ouvre. Le premier, Kinda Mini, est gratuit."
+    },
+    {
+      "q": "Les plugins KINDA, c'est pour les débutants ?",
+      "a": "Non : ils sont simples, accessibles, intuitifs et créatifs. Ce sont des outils de création et d'expérimentation sonore, pas de mixage ou de mastering, et ils restent intéressants quand on progresse."
+    },
+    {
+      "q": "Kinda News, c'est quoi ?",
+      "a": "L'actu électro et festivals en France, prise à la source. On parle des têtes d'affiche pour montrer ceux qui arrivent : jeunes artistes peu connus, projets repérés ailleurs, sorties, coulisses de la création."
+    },
+    {
+      "q": "Je suis un artiste qui émerge, comment me faire connaître ?",
+      "a": "Écris-nous avec un lien vers un titre. On écoute tout, et chaque invité du fauteuil rose désigne le suivant : un artiste qu'il admire."
+    },
+    {
+      "q": "Comment travailler avec KINDA ?",
+      "a": "Festival, marque, label ou presse : écris-nous. On est une petite équipe, et on lit tout."
+    }
   ],
   "contact": {
     "heading": "On construit KINDA avec celles et ceux qui y croient",
     "label": "ÉCRIRE À KINDA",
     "text": "Festival, marque, artiste, label ou presse : dis-nous qui tu es, on t'oriente vers la bonne personne."
   },
-  "ring": ["/kinda/kinda-mini.png", "/kinda/plugin-led.png", "/kinda/news.png", "/kinda/kinda.png", "/kinda/licorne.png", "/kinda/pixel-rose.png", "/kinda/glow-1.png"]
+  "ring": [
+    "/kinda/kinda-mini.png",
+    "/kinda/plugin-led.png",
+    "/kinda/news.png",
+    "/kinda/kinda.png",
+    "/kinda/licorne.png",
+    "/kinda/pixel-rose.png",
+    "/kinda/glow-1.png"
+  ]
 }
