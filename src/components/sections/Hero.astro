@@ -7,9 +7,9 @@ import ScrollWords from "../ScrollWords.astro";
 import Logo from "../Logo.astro";
 import Star from "../Star.astro";
 import Ticker from "./Ticker.astro";
+import { ui } from "../ui";
 
-const write = site.nav[site.nav.length - 1].label; // « Écrire à KINDA »
-const vision = site.nav[0]; // « La vision » -> #vision
+const vision = site.nav[0]; // -> #vision
 const stars = [
   { size: 34, rotate: -14, style: "top:9%;left:62%;--dur:9s", desk: true },
   { size: 20, rotate: 22, style: "top:18%;right:7%;--dur:11s" },
@@ -23,8 +23,8 @@ const stars = [
   <div class="container hero-inner">
     <ScrollWords as="h1" class="display hero-title" text={site.tagline} mark={["grandir", "qui émergent"]} load />
     <div class="hero-actions">
-      <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{write}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href={vision.href}><span class="btn-label">{vision.label}</span></a>
+      <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{ui.contactCta}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href={vision.href}><span class="btn-label">{ui.heroSecondary}</span></a>
     </div>
   </div>
   <Logo class="hero-logo" />

@@ -3,8 +3,8 @@
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
+import { ui } from "../ui";
 const { contact } = site;
-const write = site.nav[site.nav.length - 1].label; // « Écrire à KINDA » (contact.label is all caps)
 const socials = site.socials.map((s) => {
   const [network, ...rest] = s.label.split("·").map((x) => x.trim());
   return { href: s.href, network, name: rest.join(" · ") || network };
@@ -15,7 +15,7 @@ const socials = site.socials.map((s) => {
     <div class="contact-main">
       <ScrollWords as="h2" id="contact-title" class="h1 balance" text={contact.heading} mark={["y croient"]} />
       <p class="corps">{fr(contact.text)}</p>
-      <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{write}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{ui.contactCta}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
       <p class="contact-address">{site.email}</p>
     </div>
     <ul class="contact-side">
