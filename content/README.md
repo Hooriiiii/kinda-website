@@ -16,6 +16,7 @@ Le site est le point d'entrée que Théo montre aux partenaires qu'il rencontre 
 | Univers | Page | Fichier(s) | Action principale | Variantes de titre |
 |---|---|---|---|---|
 | Portail | Accueil `kinda.xx/` | `portail/accueil.fr.md` | Écrire à KINDA (un seul contact direct) ; deux portes de même rang | 3 (A recommandée) |
+| Vitrine (prototype v2, une page) | `/` | `portail/vitrine.fr.md` (textes affichés dans `src/content/site.json` et `src/content/projects/`) | Écrire à KINDA | 3 (A en place) |
 | Portail | Manifeste et équipe `/manifeste` | `portail/manifeste.fr.md` | Écrire à KINDA (même adresse) | |
 | Portail | Presse `/presse` | `portail/presse.fr.md` | Télécharger le kit presse | |
 | Portail | Contact `/contact` | `portail/contact.fr.md` | Écrire (aiguillé, partenariat en premier) | |

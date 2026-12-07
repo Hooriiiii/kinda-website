@@ -2,15 +2,16 @@
 title: "Kinda Plugin"
 category: "Des plugins qui ont du caractère"
 order: 1
-role: "Les producteurs, tous styles, tous logiciels"
-timeline: "plugins.kinda"
+role: "Les producteurs, tous styles confondus"
+timeline: "Dans ton logiciel de musique"
 year: "Aujourd'hui"
-overview: "Des plugins audio pensés comme des raccourcis : un problème, un geste, une transformation que tu reconnais tout de suite. Ouvre-le, il fait déjà quelque chose."
-challenge: "Les outils qui donnent du caractère à un son coûtent cher ou demandent des heures de réglages. Les nôtres font l'inverse : du caractère tout de suite, de la marge pour aller plus loin."
+# overview is also the page's meta description: keep it under 155 characters (138 now).
+overview: "Des plugins audio pensés comme des raccourcis : un problème, un geste, du caractère dès l'ouverture. Le premier, Kinda Mini, est gratuit."
+challenge: "Ce qui donne du caractère à un son coûte cher ou prend des heures de réglages. On fait l'inverse : des outils de création, pas de mixage, qui sonnent tout de suite et laissent de la marge pour aller plus loin."
 cover: /kinda/plugin-led.png
 coverAlt: "Logo Kinda Plugin en LED"
 showcase: /kinda/kinda-mini.png
-showcaseAlt: "Interface de Kinda Mini"
+showcaseAlt: "Interface de Kinda Mini, le premier plugin de Kinda Plugin"
 heroImage: /kinda/plugin-led.png
 heroAlt: "Logo Kinda Plugin en LED sur fond nuit"
 ---

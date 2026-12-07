@@ -284,19 +284,21 @@
   - 2026-12-07 lead: verified files and checker exit code, done.
 
 ### WEB-019 Copy and editorial pass on the template
-- status: claimed
+- status: waiting-theo
 - role: web-content
 - claim: web-content, run 4, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
 - gate: G4
 - depends: none
 - theo: listen
-- ask: none
+- ask: Phrase d'accroche (A en place, B/C dans vitrine.fr.md) ; tutoiement face aux partenaires ; citer Dancing Dead Records ; « aujourd'hui » pour Kinda Mini ; publier le chiffre Cour des comptes 82,6 % ; adresse de contact réelle.
 - done when:
   - src/content/site.json and projects/*.md partner-grade French, SEO titles, slot lengths respected, list of component strings to translate
-- evidence: none
+- evidence: src/content/site.json (new keys seo, ui), projects/*.md, content/portail/vitrine.fr.md; lead ran JSON.parse OK, build OK (6 pages), rendered-HTML grep: only « © 2026 » (allowed). 9 component strings listed for WEB-020; fake form success flagged.
 - history:
   - 2026-12-07 lead: created from MSN-02.
+  - 2026-12-07 web-content run 4: one-page vision copy.
+  - 2026-12-07 lead: verified (JSON, build, grep).
 
 ### WEB-020 Implement the redesign spec
 - status: proposed

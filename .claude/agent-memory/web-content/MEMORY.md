@@ -1,3 +1,4 @@
 - [Kinda Mini claims source](kinda-mini-claims-source.md) — use kinda-mini claims ledger + 2026-11-27 decisions; forbidden claims list
 - [W-005 public copy rule](w005-public-copy-rule.md) — partner-facing, no dates/metrics/test/IDs in text; notes go in comments
+- [Vitrine scope 2026-12-07](vitrine-scope-2026-12-07.md) — one-page vision showcase, surlignage, copy in site.json + projects/*.md
 - [Copy conventions](web-content-copy-conventions.md) — content/ layout, bracket markers, README ledger, filler-word grep trap
