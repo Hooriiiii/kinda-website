@@ -1,0 +1,3 @@
+- 2026-12-07: WebFetch works on ra.co, mixmag.net, arturia.com; minimal.audio returns 403; output.com thin, outputsounds.com 521 (unverified if temporary). Evidence: WEB-001 run.
+- 2026-12-07: https://www.awwwards.com/websites/music/ is fetchable and lists awards with dates. Evidence: WEB-001 run.
+- 2026-12-07: WebFetch gives text only; visual claims need screenshots (browser grant). Evidence: WEB-001 run.

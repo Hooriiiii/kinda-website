@@ -8,9 +8,9 @@
 - claim: none
 - mission: MSN-01
 - gate: G1, G2
-- depends: WEB-002, WEB-003, WEB-004
+- depends: WEB-002
 - theo: decide
-- ask: Quel brief, quelle arborescence (Kinda News et Kinda Plugin), quelles langues ?
+- ask: docs/product/sitemap-options.md, questions 1 à 12 ; d'abord Q1 (page Kinda Mini pour le 20/12 : provisoire ou outil externe), Q2 (option A ou B), Q5 (langues).
 - done when:
   - Théo's answer quoted with its date in this item
 - evidence: none
@@ -20,9 +20,9 @@
 ## Items
 
 ### WEB-001 Benchmark reference sites for the KINDA website
-- status: ready
+- status: done
 - role: web-researcher
-- claim: none
+- claim: web-researcher, run 1, 2026-12-07, tree: main
 - mission: MSN-01
 - gate: G1
 - depends: none
@@ -31,14 +31,16 @@
 - done when:
   - docs/research/benchmark-2026-12-07.md covers ≥ 12 sites in 4 groups (plugin makers, electro media, brands with both media and products, award-winning studio/artist sites), each with URL, date, top navigation, page types, distinctive / templated
   - a patterns section where each pattern cites ≥ 3 sites
-- evidence: none
+- evidence: docs/research/benchmark-2026-12-07.md: 18 sites in 4 groups (15 opened live, 2 via Awwwards, Output not opened); 9 patterns each citing 3+ sites; 8 outliers. Lead checked headings and pattern section.
 - history:
   - 2026-12-07 lead: created from MSN-01.
+  - 2026-12-07 web-researcher: benchmark written from text-only fetches; visual claims unverified.
+  - 2026-12-07 lead: verified, done.
 
 ### WEB-002 Write the brief and two sitemap options
-- status: ready
+- status: done
 - role: web-product
-- claim: none
+- claim: web-product, run 1, 2026-12-07, tree: main
 - mission: MSN-01
 - gate: G1, G2
 - depends: none
@@ -48,9 +50,11 @@
   - docs/product/brief.md: goals per audience, v1 scope, out of v1, ranked priorities, G2 and G3 criteria
   - docs/product/sitemap-options.md: two independent options for Kinda News vs Kinda Plugin (sections of one site vs distinct universes/subdomains), each with page list, page jobs, primary action, trade-offs, and a recommendation
   - numbered questions for Théo
-- evidence: none
+- evidence: docs/product/brief.md (116 lines), docs/product/sitemap-options.md (165 lines): options A and B with page tables, comparison, recommendation A, page management, 12 questions. Lead checked the J1 conflict against dossier line 809 (« page de téléchargement et liste d'e-mails ouvertes »).
 - history:
   - 2026-12-07 lead: created from MSN-01.
+  - 2026-12-07 web-product: brief and two sitemap options written; next Théo answers Q1 (Kinda Mini path) and Q2 (option).
+  - 2026-12-07 lead: verified, done.
 
 ### WEB-003 Write key copy for v1 pages
 - status: proposed
@@ -96,3 +100,48 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from MSN-01.
+
+### WEB-007 Screenshot-check unopened and visual-claim sites of the benchmark
+- status: proposed
+- role: web-researcher
+- claim: none
+- mission: MSN-01
+- gate: G3
+- depends: Théo grants Claude in Chrome read-only
+- theo: decide
+- ask: Autorises-tu Chrome en lecture seule pour la recherche ?
+- done when:
+  - screenshots of ≥ 8 sites (Output, Minimal Audio, Mutek, Groove Motive, Teenage Engineering home, Ableton Loop, NI blog, Arturia community) in docs/research/screens/ with a note on whether text-based claims hold
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-001 delta (proposed role "web-browser" does not exist; mapped to web-researcher with a Chrome grant).
+
+### WEB-008 Research subgenre media sites and basic SEO intents
+- status: proposed
+- role: web-researcher
+- claim: none
+- mission: MSN-01
+- gate: G2
+- depends: WEB-001
+- theo: none
+- ask: none
+- done when:
+  - docs/research/ note covering ≥ 6 non-mainstream or subgenre sites plus keyword intents for the 3 audiences ("free plugin", "actu électro", emerging artists)
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-001 delta.
+
+### WEB-009 Draft the robot-to-site data contract
+- status: proposed
+- role: web-platform-engineer
+- claim: none
+- mission: MSN-01
+- gate: G2
+- depends: WEB-006
+- theo: decide
+- ask: none
+- done when:
+  - src/lib/contracts.md lists fields (title, date, image, photo credit, AI mention, ad mention, source, artists cited, IG link) and the delivery mode for latest posts and future articles; reviewed by Théo
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-002 delta.

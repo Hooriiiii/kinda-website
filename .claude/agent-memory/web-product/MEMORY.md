@@ -1,0 +1,2 @@
+- 2026-12-07: The dossier's J1 criterion (2026-12-20) includes « page de téléchargement et liste d'e-mails ouvertes »; check deadlines in the dossier's Jalons table against the gate method early. Evidence: dossier v6 line ~809.
+- 2026-12-07: SEO claims in sitemap-options.md were written before the benchmark landed and are marked « à vérifier » (unverified).
