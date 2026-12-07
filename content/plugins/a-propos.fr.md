@@ -7,8 +7,8 @@ audience: Léo, qui se demande qui fait ces plugins et s'il peut leur faire conf
 job: Savoir qui fait ces plugins et pourquoi leur faire confiance
 primary_action: Télécharger Kinda Mini
 meta_title: "Le studio derrière Kinda Plugin | KINDA"
-meta_description: "Trois personnes en Bretagne : le son et le code, l'image, le réseau. Qui fait les plugins KINDA, comment on les teste, et pourquoi on les fait."
-status: brouillon WEB-003, 2026-12-07
+meta_description: "Trois personnes en Bretagne : le son et le code, l'image, le réseau. Qui fait les plugins KINDA, comment on les fait, et pourquoi."
+status: brouillon WEB-003 run 3, 2026-12-07 (révisé après W-005)
 ---
 
 ## hero
@@ -25,7 +25,7 @@ status: brouillon WEB-003, 2026-12-07
 
 **Titre du bloc** : Qui fait quoi
 
-- **Théo Hervé · le son et le code.** Il développe les plugins et règle chaque son à l'oreille. Il a aussi construit le robot qui fait tourner Kinda News.
+- **Théo Hervé · le son et le code.** Il développe les plugins et règle chaque son à l'oreille. Il a aussi construit l'outil de veille de Kinda News.
 - **Tiphaine Chanclou · l'image.** Directrice artistique : l'identité de KINDA, et l'interface de chaque plugin.
 - **Kévin Pasco · le réseau.** Fondateur du label Dancing Dead Records : les artistes, les studios, les gens à qui faire écouter.
 
@@ -34,9 +34,14 @@ status: brouillon WEB-003, 2026-12-07
 **Titre du bloc** : Comment on le fait
 
 - **On écoute avant de sortir.** Chaque réglage passe par une liste d'écoute avant d'être gardé.
-- **On teste ce qu'on affirme.** Une phrase comme « tout à zéro, ton son passe tel quel » n'est écrite que si un test automatique le vérifie.
-- **On fait tester par des producteurs.** Kinda Mini est passé par une bêta fermée avant sa sortie. [À CONFIRMER: la bêta fermée du 2026-12-07 au 2026-12-19 a bien eu lieu ; nombre de testeurs À FOURNIR ou ne pas l'écrire]
-- **On demande avant de coder.** Le prochain plugin sera choisi par ceux qui l'achèteront : trois idées sont au vote jusqu'au 17 janvier 2027.
+- **On vérifie ce qu'on affirme.** Une phrase comme « tout à zéro, ton son passe tel quel » n'est écrite que si une vérification automatique la confirme à chaque version.
+- **Des producteurs l'essaient d'abord.** Kinda Mini est passé entre les mains de producteurs avant de sortir. [À CONFIRMER par Théo ; sinon retirer la ligne]
+- **On demande avant de coder.** Le prochain plugin, ce sont les producteurs qui le choisissent : trois idées sont au vote.
+
+<!--
+Ligne 2 : la bêta fermée était prévue du 2026-12-07 au 2026-12-19 ; ne pas écrire de nombre de personnes.
+Ligne 3 : pendant le vote seulement (jusqu'au 2027-01-17) ; ensuite « Le prochain plugin a été choisi par des producteurs. »
+-->
 
 ## ai (bloc facultatif, À DÉCIDER par Théo : le publier ou non)
 
@@ -49,7 +54,7 @@ Dire la vérité ou se taire : soit ce bloc, vrai et court, soit rien. Jamais «
 
 ## house (le lien avec le reste de KINDA)
 
-**Texte** : Les plugins sont une des branches de KINDA, un écosystème pour les artistes qui émergent. Il y a aussi Kinda News, notre média électro et festivals, et plus tard un label et des événements.
+**Texte** : Les plugins sont une des branches de KINDA, un écosystème pour les artistes qui émergent. Il y a aussi Kinda News, notre média électro et festivals, et demain un label et des événements.
 
 **Lien** : Tout KINDA → `kinda.xx`
 

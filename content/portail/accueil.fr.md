@@ -2,23 +2,30 @@
 page: Portail KINDA
 url: kinda.xx/
 lang: fr
-audience: Partenaires, presse, curieux ; et tout visiteur qui doit choisir entre les plugins et le média
-job: Comprendre KINDA en entier (trois murs, branches, comment elles se renforcent) et choisir un univers
-primary_action: Entrer dans un univers (deux portes de même rang : Kinda Plugin, Kinda News)
+audience: "D'abord les partenaires que Théo rencontre (festivals, labels, marques, structures d'accompagnement), puis la presse et les curieux ; ensuite tout visiteur qui doit choisir entre les plugins et le média"
+job: Comprendre en une minute ce qu'est KINDA, ce qui existe aujourd'hui, où ça va demain, et comment nous écrire
+primary_action: "Écrire à KINDA (un seul contact, direct). Les deux portes, Kinda Plugin et Kinda News, restent de même rang entre elles."
 meta_title: "KINDA : plugins et média pour les artistes qui émergent"
-meta_description: "KINDA aide les artistes qui émergent sur trois fronts : l'outil, la visibilité, l'accès au marché. Des plugins audio, un média électro, et la suite."
-status: brouillon WEB-003, 2026-12-07
+meta_description: "KINDA aide les artistes électro qui émergent : des plugins audio pour leur son, un média pour leur scène, et demain un label et des événements."
+status: brouillon WEB-003 run 3, 2026-12-07 (révisé après W-005 : le site est le point d'entrée des partenaires)
 ---
+
+<!--
+W-005 (Théo, 2026-12-07) : ce portail est ce que Théo montre aux partenaires qu'il rencontre.
+Il dit qui est KINDA et où KINDA va. Jamais public ici : dates de jalons, calendrier, « provisoire »,
+chiffres de travail (sources du robot, mémoire d'artistes, abonnés), phases de test, prix de test, notes d'équipe.
+Le calendrier daté du run 2 a été retiré ; les dates restent dans le README (registre interne).
+-->
 
 ## headline-variants (Théo choisit une ligne ; les trois sont indépendantes)
 
 | | Titre | Sous-titre | Angle |
 |---|---|---|---|
-| **A** | Des plugins pour ton son. Un média pour ta scène. | KINDA fait les deux, parce que l'un fait avancer l'autre. | Les deux portes dites dans le titre. Le plus sûr pour le test de cinq secondes (G2, critère 6). |
-| **B** | Pour ceux qui émergent. | Un jeune artiste bute sur trois murs à la fois : l'outil, la visibilité, l'accès au marché. KINDA s'attaque aux trois. | La raison d'être (valeurs : « viser ceux qui émergent, pas ceux qui débutent »). Le plus « manifeste » ; les portes doivent porter seules la distinction. |
-| **C** | Du caractère tout de suite. De la marge pour grandir. | Des outils, un média, et bientôt un label : KINDA grandit avec les artistes qu'il aide. | La ligne de marque « Instant character. Room to grow. » en français. Le plus chaleureux, le moins explicite. |
+| **A** | KINDA fait grandir les artistes qui émergent. | Des plugins pour leur son, un média pour leur scène. Et demain, un label et des événements. | Dit ce qu'est KINDA et où ça va, en une lecture. Le plus utile à quelqu'un que Théo vient de rencontrer. |
+| **B** | Pour ceux qui émergent. | Un jeune artiste bute sur trois murs à la fois : l'outil, la visibilité, l'accès au marché. KINDA s'attaque aux trois. | La raison d'être (valeurs : « viser ceux qui émergent, pas ceux qui débutent »). Plus manifeste, moins concret : le bloc « aujourd'hui » doit faire le reste. |
+| **C** | Du caractère tout de suite. De la marge pour grandir. | Des outils, un média, et demain un label : KINDA grandit avec les artistes qu'il aide. | La ligne de marque « Instant character. Room to grow. » en français. Le plus chaleureux, le moins explicite. |
 
-**Recommandation de web-content** : A. Le portail doit d'abord aiguiller, et A le fait en une lecture ; B et C vivent très bien sur `/manifeste`.
+**Recommandation de web-content** : A. Un partenaire doit pouvoir répéter ce qu'est KINDA après une lecture ; A le permet, B et C vivent très bien sur `/manifeste`.
 
 ## hero
 
@@ -26,19 +33,11 @@ status: brouillon WEB-003, 2026-12-07
 
 **Sous-titre** : [variante choisie]
 
-## doors (deux portes de même rang)
+**Action principale** : Écrire à KINDA → [À FOURNIR: adresse e-mail directe, partenaires ou générale]
 
-**Kinda Plugin**
-- Pour qui : les producteurs.
-- Une ligne : Des plugins audio qui ont du caractère dès qu'on les ouvre. Kinda Mini est gratuit.
-- Action : Entrer dans Kinda Plugin → `plugins.kinda.xx`
+## what (KINDA en une phrase)
 
-**Kinda News**
-- Pour qui : celles et ceux qui vont en festival et en club.
-- Une ligne : L'actu électro et festivals en France, prise à la source. Sur Instagram.
-- Action : Entrer dans Kinda News → `news.kinda.xx`
-
-<!-- Les deux portes ont le même rang visuel (brief, priorité 3). Ne pas mettre d'action principale au-dessus d'elles. -->
+**Texte** : KINDA est une maison bretonne pour les artistes électro qui commencent à émerger. On les aide sur trois fronts à la fois : leur son, leur visibilité, et l'accès à la scène.
 
 ## walls (le problème)
 
@@ -46,32 +45,43 @@ status: brouillon WEB-003, 2026-12-07
 
 **Texte** : Un producteur qui monte bute sur trois choses à la fois. **L'outil** : ses sons ressemblent à ceux de tout le monde, parce que ceux qui donnent du caractère coûtent cher ou prennent des heures. **La visibilité** : les médias reprennent ce qui est déjà gros. **L'accès au marché** : passer de la chambre à une scène ou à un label. Chaque mur rend les autres plus hauts. Personne ne s'attaque aux trois ensemble.
 
+## today (ce qui existe aujourd'hui)
+
+**Titre du bloc** : Aujourd'hui
+
+**Kinda Plugin**
+- Pour qui : les producteurs.
+- Une ligne : Des plugins audio qui ont du caractère dès qu'on les ouvre. Le premier, Kinda Mini, est gratuit.
+- Action : Entrer dans Kinda Plugin → `plugins.kinda.xx`
+
+**Kinda News**
+- Pour qui : celles et ceux qui vont en festival et en club.
+- Une ligne : L'actu électro et festivals en France, prise à la source, et une place pour les artistes qui arrivent. Sur Instagram.
+- Action : Entrer dans Kinda News → `news.kinda.xx`
+
+<!--
+Les deux portes ont le même rang visuel entre elles (brief, priorité 3).
+Si le portail sort avant Kinda Mini, la ligne Kinda Plugin devient : « Le premier, Kinda Mini, arrive bientôt, gratuit. »
+-->
+
+## tomorrow (où on va)
+
+**Titre du bloc** : Demain
+
+1. **D'autres plugins**, dont les premiers payants, vendus sur le site de KINDA. Les producteurs votent pour celui qu'on fabrique.
+2. **Le fauteuil rose**, l'interview filmée de Kinda News : on parle de la personne, et l'invité désigne le suivant.
+3. **Un site d'actualité pour Kinda News**, avec des pages pour les artistes qui émergent.
+4. **Un label, des événements, une communauté**, pour accompagner certains de ces artistes jusqu'à leur public.
+
+**Ligne de chute** : Chaque branche arrive quand elle est prête. On préfère le dire quand c'est vrai.
+
+<!-- Quand le premier épisode du fauteuil rose est en ligne, il passe dans « Aujourd'hui » (porte Kinda News). -->
+
 ## branches (comment les branches se renforcent)
 
 **Titre du bloc** : Une maison, plusieurs branches
 
-1. **Les plugins** donnent aux producteurs un son qui leur ressemble, et font connaître KINDA.
-2. **Le média** construit une audience, montre les plugins et donne de la visibilité aux artistes.
-3. **Le label**, plus tard, accompagnera certains de ces artistes, repérés grâce à la mémoire du média.
-4. **Les événements et la communauté**, plus tard aussi, leur feront rencontrer leur public.
-
-**Phrase de chute** : Séparés, les plugins seraient un éditeur de plus, et le média un compte parmi d'autres. Ensemble, l'un fait avancer l'autre.
-
-## timeline (ce qui existe, ce qui arrive, daté)
-
-**Titre du bloc** : Où on en est
-
-| Quand | Quoi | État |
-|---|---|---|
-| Depuis 2026 [À CONFIRMER: mois du premier post ; le dossier dit seulement « juillet à octobre 2026 : le média d'abord »] | Kinda News sur Instagram, `@kindanewsfrance` | Existe |
-| 20 décembre 2026 | Kinda Mini, premier plugin gratuit | [avant le 20/12 : « Arrive » ; après : « Disponible »] |
-| Jusqu'au 17 janvier 2027 | Le vote pour choisir le premier plugin payant | Ouvert [à partir du 20/12] |
-| Janvier 2027 | Le fauteuil rose, premier épisode | Arrive |
-| 15 septembre 2027 | Le premier plugin payant, vendu sur le site de KINDA | Visé |
-| Automne 2027 | Le site d'actualité de Kinda News : articles, archives, pages d'artistes | Visé |
-| Plus tard | Un label, des événements, une communauté | Pas encore de date |
-
-**Ligne sous le calendrier** : Les dates « visées » peuvent bouger. Quand elles bougent, on le dit ici.
+**Texte** : Les plugins donnent aux producteurs un son qui leur ressemble et font connaître KINDA. Le média construit une audience, montre les plugins et donne de la visibilité aux artistes. Le label, plus tard, accompagnera certains d'entre eux, repérés par le média. Séparés, les plugins seraient un éditeur de plus, et le média un compte parmi d'autres. Ensemble, l'un fait avancer l'autre.
 
 ## team
 
@@ -85,11 +95,15 @@ status: brouillon WEB-003, 2026-12-07
 
 **Lien** : Le manifeste et l'équipe → `/manifeste`
 
-## contact
+## contact (un seul contact)
 
-**Texte** : Festival, label, marque, presse ou artiste : il y a une bonne adresse pour chacun.
+**Titre du bloc** : On fait quelque chose ensemble ?
 
-**Lien** : Écrire à KINDA → `/contact`
+**Texte** : Festival, club, label, marque, structure qui accompagne des artistes : si ce qu'on construit te parle, écris-nous directement.
+
+**Action** : Écrire à KINDA → [À FOURNIR: la même adresse que dans le hero]
+
+**Ligne discrète** : Support d'un plugin, presse, artiste : → `/contact`
 
 ## images (texte alternatif)
 

@@ -29,9 +29,11 @@ status: draft WEB-003, 2026-12-07; legal text, to be reviewed; the French versio
 |---|---|---|---|---|
 | Email address | You give it when downloading Kinda Mini (optional field) | Send you the link and plugin updates | [À FOURNIR] | [À FOURNIR] |
 | Email address | You tick "send me KINDA news" | Send you KINDA news | Your consent (separate box, never pre-ticked) | Until you unsubscribe [À CONFIRMER] |
-| Email address and answer | You vote for a plugin concept | Tell you when the chosen plugin is out; count votes | [À FOURNIR] | [À FOURNIR] |
+| Email address and answer | You vote for the next plugin | Tell you when the chosen plugin is out; count votes | [À FOURNIR] | [À FOURNIR] |
 | What you write | You contact us | Reply to you | [À FOURNIR] | [À FOURNIR] |
-| Audience measurement | You visit the sites | [À DÉCIDER by Théo, question 11] | | |
+| Audience measurement | You visit the sites | [À DÉCIDER by Théo: no measurement, or cookieless measurement] | | |
+
+<!-- Audience measurement: question 11 of docs/product/sitemap-options.md. -->
 
 ## who
 

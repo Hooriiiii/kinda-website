@@ -7,8 +7,8 @@ audience: Léo, wondering who makes these plugins and whether to trust them
 job: Know who makes these plugins and why to trust them
 primary_action: Download Kinda Mini
 meta_title: "The studio behind Kinda Plugin | KINDA"
-meta_description: "Three people in Brittany, France: sound and code, image, network. Who makes KINDA plugins, how we test them, and why we make them."
-status: draft WEB-003, 2026-12-07
+meta_description: "Three people in Brittany, France: sound and code, image, network. Who makes KINDA plugins, how we make them, and why."
+status: draft WEB-003 run 3, 2026-12-07 (revised after W-005)
 ---
 
 ## hero
@@ -25,7 +25,7 @@ status: draft WEB-003, 2026-12-07
 
 **Block title**: Who does what
 
-- **Théo Hervé · sound and code.** Builds the plugins and tunes every sound by ear. He also built the robot behind Kinda News.
+- **Théo Hervé · sound and code.** Builds the plugins and tunes every sound by ear. He also built the news-watch tool behind Kinda News.
 - **Tiphaine Chanclou · image.** Art director: KINDA's identity and every plugin's interface.
 - **Kévin Pasco · network.** Founder of the label Dancing Dead Records: artists, studios, people to play things to.
 
@@ -34,9 +34,14 @@ status: draft WEB-003, 2026-12-07
 **Block title**: How we make them
 
 - **We listen before we ship.** Every setting goes through a listening list before it stays.
-- **We test what we claim.** A sentence like "with every knob at zero, your audio passes through unchanged" is only written if an automated test checks it.
-- **Producers test it first.** Kinda Mini went through a closed beta before release. [À CONFIRMER: the closed beta took place; number of testers À FOURNIR or leave it out]
-- **We ask before we build.** The next plugin is chosen by the people who will buy it: three ideas are up for a vote until 17 January 2027.
+- **We check what we claim.** A sentence like "with every knob at zero, your audio passes through unchanged" is only written if an automated check confirms it on every build.
+- **Producers try it first.** Kinda Mini went through producers' hands before release. [À CONFIRMER by Théo; otherwise remove the line]
+- **We ask before we build.** The next plugin is picked by producers: three ideas are up for a vote.
+
+<!--
+Line 2: closed beta planned 2026-12-07 to 2026-12-19; never write a head count.
+Line 3: during the vote only (until 2027-01-17); then "Our next plugin was picked by producers."
+-->
 
 ## ai (optional block, À DÉCIDER by Théo)
 
@@ -46,7 +51,7 @@ status: draft WEB-003, 2026-12-07
 
 ## house
 
-**Text**: Plugins are one branch of KINDA, an ecosystem for artists on the rise. There is also Kinda News, our electronic music and festival media (in French), and later a label and events.
+**Text**: Plugins are one branch of KINDA, an ecosystem for artists on the rise. There is also Kinda News, our electronic music and festival media (in French), and tomorrow a label and events.
 
 **Link**: All of KINDA → `kinda.xx` (in French)
 

@@ -2,37 +2,42 @@
 page: Le média (à propos de Kinda News)
 url: news.kinda.xx/a-propos
 lang: fr
-audience: Camille (confiance), partenaires (festivals, clubs, labels, marques)
-job: Comprendre comment Kinda News travaille : le robot, les sources, la relecture, les règles
+audience: Partenaires (festivals, clubs, labels, marques), Camille (confiance)
+job: Comprendre comment Kinda News travaille, ce qui existe aujourd'hui et où le média va
 primary_action: Suivre @kindanewsfrance (partenaires : écrire à KINDA)
 meta_title: "Comment travaille Kinda News"
-meta_description: "Un robot qui suit 144 sources, un humain qui peut tout relire, et des règles écrites : jamais les visuels des autres, crédit photo, mention IA."
-status: brouillon WEB-003, 2026-12-07
+meta_description: "Une veille construite par KINDA, des humains qui relisent, et des règles écrites : la source d'abord, jamais les visuels des autres, IA signalée."
+status: brouillon WEB-003 run 3, 2026-12-07 (révisé après W-005)
 ---
+
+<!--
+W-005 : retirés du texte visible : les chiffres de l'outil (sources suivies, comptes, sites, forums, artistes en mémoire,
+citations, posts publiés), leur date de mesure, l'arrêt faute de crédits d'IA et la relance, le nom interne de la console,
+le passage « de l'essai à la publication réelle », le bloc « Où on en est vraiment ». Le mot « robot » est remplacé
+par « outil de veille ». Tous ces chiffres restent dans le README, marqués internes.
+-->
 
 ## hero
 
-**Titre** : Un robot, des humains, et des règles écrites.
+**Titre** : Une veille, des humains, et des règles écrites.
 
-**Sous-titre** : Kinda News est fait par un robot éditorial conçu par Théo, de KINDA, et par l'équipe qui le surveille. Voici comment ça marche, y compris ce qui ne marche pas encore.
+**Sous-titre** : Kinda News s'appuie sur un outil de veille construit par KINDA, et sur une équipe qui décide de ce qui part. Voici comment ça marche.
 
-## robot (ce que fait le robot)
+## watch (ce que fait l'outil de veille)
 
-**Titre du bloc** : Ce que fait le robot
+**Titre du bloc** : Ce que fait la veille
 
-1. **Il lit.** 144 sources : 128 comptes Instagram, 14 sites, 2 forums.
-2. **Il trie.** Il retire les doublons et note chaque actu deux fois : est-ce qu'elle compte, et est-ce qu'elle parle d'un artiste qui émerge.
-3. **Il prépare.** Carrousels et reels, aux couleurs de KINDA, programmés à heure fixe.
-4. **Il se souvient.** Chaque artiste cité est gardé en mémoire : 4 893 artistes et 14 067 citations.
-
-**Source des chiffres** : mesures du 31 octobre 2026.
+1. **Elle lit.** Les comptes des artistes, des labels et des festivals, les sites et les forums de la scène électro.
+2. **Elle trie.** Elle retire les doublons et note chaque actu deux fois : est-ce qu'elle compte, et est-ce qu'elle parle d'un artiste qui émerge.
+3. **Elle prépare.** Carrousels et reels, aux couleurs de KINDA, programmés à heure fixe.
+4. **Elle se souvient.** Chaque artiste cité est gardé en mémoire, avec chaque fois qu'on a parlé de lui. C'est là qu'on repère ceux qui montent.
 
 ## humans (ce que font les humains)
 
 **Titre du bloc** : Ce que font les humains
 
-- Une console, « le Desk », permet de relire, retoucher et réordonner chaque post avant sa sortie.
-- C'est un humain qui décide de faire passer le robot de l'essai à la publication réelle.
+- Chaque post peut être relu, retouché et réordonné avant de partir.
+- C'est un humain qui décide de ce que la veille a le droit de publier.
 - Les interviews et les vidéos tournées, comme le fauteuil rose, sont faites par l'équipe.
 
 ## rules (les garde-fous)
@@ -46,21 +51,23 @@ status: brouillon WEB-003, 2026-12-07
 - **Publicité signalée.** Si un jour un contenu est payé, il portera la mention « publicité ».
 - **Une erreur, on retire.** Une erreur de fait ou une image sans droit est retirée tout de suite.
 
-## honesty (où on en est vraiment)
+## today-tomorrow (aujourd'hui, demain)
 
-**Titre du bloc** : Où on en est
+**Titre du bloc** : Aujourd'hui, demain
 
-**Texte** : Le robot a publié 67 posts, puis s'est arrêté le 31 octobre 2026, faute de crédits d'IA. On l'a relancé avec un budget plafonné. [À CONFIRMER: date réelle de la relance, prévue à partir du 30 novembre 2026, au plus tard le 4 janvier 2027 ; si pas encore relancé : « On le relance avec un budget plafonné, au plus tard le 4 janvier 2027. »] Le compte démarre de presque rien, et c'est pour ça qu'on ajoute des formats tournés par nous.
+**Aujourd'hui** : Kinda News vit sur Instagram, `@kindanewsfrance` : l'actu électro et festivals en France, et une place pour les artistes qui arrivent.
 
-<!-- Audience Instagram (16 abonnés au 2026-11-14) volontairement non affichée : question 10, À DÉCIDER par Théo. -->
+**Demain** : des interviews et des vidéos tournées par nous, à commencer par le fauteuil rose ; TikTok ; puis un site d'actualité, avec des archives et des pages pour les artistes qui émergent.
+
+<!-- Sources : dossier, résumé (« demain, des reels et des interviews tournés par l'équipe, et TikTok ») et « Ce qui arrive ». Aucune date affichée (W-005). -->
 
 ## partners (pour les festivals, clubs, labels, marques)
 
 **Titre du bloc** : Tu organises, tu programmes, tu sors des disques ?
 
-**Texte** : On ne vend pas encore d'espace : on construit d'abord une audience. Mais si tu veux qu'on connaisse ton festival, ta salle ou tes artistes, écris-nous. Les sources, ça nous intéresse toujours.
+**Texte** : On construit d'abord une audience, et on ne vend pas d'espace pour l'instant. Mais si tu veux qu'on connaisse ton festival, ta salle ou tes artistes, ou si tu veux faire quelque chose avec nous, écris-nous. Les sources, ça nous intéresse toujours.
 
-**Action** : Écrire à KINDA → `kinda.xx/contact` (aiguillage « partenaire »)
+**Action** : Écrire à KINDA → `kinda.xx/contact` (aiguillage « partenariat »)
 
 ## cta
 
@@ -68,5 +75,5 @@ status: brouillon WEB-003, 2026-12-07
 
 ## images (texte alternatif)
 
-- **Capture du Desk (si montrée)** : « La console de relecture de Kinda News : une liste de posts programmés, chacun avec son heure, prêt à être relu. » [À AJUSTER à la capture réelle ; flouter toute donnée privée]
-- **Schéma du parcours d'une actu (si dessiné)** : « Le parcours d'une actu : 144 sources, tri, préparation du post, relecture possible, publication sur Instagram. »
+- **Capture de la console de relecture (si montrée)** : « La console de relecture de Kinda News : une liste de posts programmés, chacun avec son heure, prêt à être relu. » [À AJUSTER à la capture réelle ; flouter toute donnée privée]
+- **Schéma du parcours d'une actu (si dessiné)** : « Le parcours d'une actu : la source, le tri, la préparation du post, la relecture, la publication sur Instagram. »

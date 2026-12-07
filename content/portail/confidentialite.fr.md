@@ -29,9 +29,11 @@ status: brouillon WEB-003, 2026-12-07 ; à faire relire (texte juridique)
 |---|---|---|---|---|
 | Adresse e-mail | Tu la donnes en téléchargeant Kinda Mini (champ facultatif) | T'envoyer le lien et les mises à jour du plugin | [À FOURNIR, relecture : exécution du service demandé ou consentement] | [À FOURNIR] |
 | Adresse e-mail | Tu coches « recevoir les nouvelles de KINDA » | T'envoyer les nouvelles de KINDA | Ton consentement (case séparée, jamais cochée d'avance) | Jusqu'à ta désinscription [À CONFIRMER] |
-| Adresse e-mail et réponse | Tu votes pour un concept de plugin | Te prévenir de la sortie du plugin choisi ; compter les votes | [À FOURNIR] | [À FOURNIR] |
+| Adresse e-mail et réponse | Tu votes pour le prochain plugin | Te prévenir de la sortie du plugin choisi ; compter les votes | [À FOURNIR] | [À FOURNIR] |
 | Ce que tu écris | Tu nous contactes | Te répondre | [À FOURNIR] | [À FOURNIR] |
-| Mesure d'audience | Tu visites les sites | [À DÉCIDER par Théo, question 11 : aucune mesure, ou une mesure sans cookie] | | |
+| Mesure d'audience | Tu visites les sites | [À DÉCIDER par Théo : aucune mesure, ou une mesure sans cookie] | | |
+
+<!-- Mesure d'audience : question 11 de docs/product/sitemap-options.md. -->
 
 ## who (qui y a accès)
 

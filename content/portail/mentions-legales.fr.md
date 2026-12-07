@@ -19,13 +19,17 @@ status: brouillon WEB-003, 2026-12-07 ; à faire relire (texte juridique : aucun
 
 ## publisher (éditeur)
 
-- **Éditeur** : [À FOURNIR: avant la société, nom de la personne physique qui édite le site ; après l'immatriculation (Kbis vers le 2027-02-15, dossier J5), dénomination de la SAS, capital, adresse du siège, numéro RCS]
+- **Éditeur** : [À FOURNIR: avant la société, nom de la personne physique qui édite le site ; après l'immatriculation, dénomination de la SAS, capital, adresse du siège, numéro RCS]
 - **Directeur de la publication** : [À FOURNIR, probablement Théo Hervé]
 - **Contact** : [À FOURNIR: adresse e-mail]
 
+<!-- Immatriculation : Kbis attendu vers le 2027-02-15 (dossier, jalon J5). Mettre à jour l'éditeur ce jour-là. -->
+
 ## host (hébergeur)
 
-- **Hébergeur** : [À FOURNIR: nom, adresse, téléphone de l'hébergeur choisi par Théo (question 11)]
+- **Hébergeur** : [À FOURNIR: nom, adresse, téléphone de l'hébergeur choisi par Théo]
+
+<!-- Hébergeur : question 11 de docs/product/sitemap-options.md. -->
 
 ## content (contenus)
 

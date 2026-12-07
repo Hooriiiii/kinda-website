@@ -58,7 +58,7 @@
   - 2026-12-07 lead: verified, done.
 
 ### WEB-003 Write key copy for v1 pages
-- status: claimed
+- status: waiting-theo
 - role: web-content
 - claim: web-content, run 3, 2026-12-07, tree: main
 - mission: MSN-01
@@ -68,11 +68,13 @@
 - ask: none
 - done when:
   - content/ holds real copy for every v1 page of the chosen sitemap (option B, W-004), 2–3 headline variants for home, plugins and news
-- evidence: run 2: 21 page files + content/README.md (verified: 22 files, meta_title present on all, filler word 0). Recycled by W-005: copy must drop internal planning, dates, metrics.
+- evidence: run 3: content/ revised for W-005; lead's own grep (HTML comments and front matter stripped) finds 0 visible hits for 2026, 2027, provisoire, robot, 144, 4 893, 29 €. Theo to judge: portal and concepts headlines, « outil de veille », tutoiement for partners, single contact address, TikTok in « demain ».
 - history:
   - 2026-12-07 lead: created from MSN-01.
   - 2026-12-07 web-content run 2: all v1 copy written.
   - 2026-12-07 lead: recycled after W-005 (partner entry point); run 3 revises.
+  - 2026-12-07 web-content run 3: W-005 revision done.
+  - 2026-12-07 lead: verified (0 visible hits); waiting for Théo's listen.
 
 ### WEB-004 Figma wireframes of the sitemap options
 - status: waiting-theo
@@ -121,7 +123,7 @@
   - 2026-12-07 lead: created from WEB-001 delta (proposed role "web-browser" does not exist; mapped to web-researcher with a Chrome grant).
 
 ### WEB-008 SEO research: keywords, competitors, subdomains vs subfolders
-- status: claimed
+- status: done
 - role: web-researcher
 - claim: web-researcher, run 2, 2026-12-07, tree: main
 - mission: MSN-01
@@ -131,10 +133,12 @@
 - ask: none
 - done when:
   - docs/research/seo-2026-12-07.md: keyword map FR + EN per v1 page with search intent and difficulty signal; who ranks today for the key queries; evidence (graded) on subdomains vs subfolders; technical SEO checklist for Astro; ≥ 6 subgenre media sites
-- evidence: none
+- evidence: docs/research/seo-2026-12-07.md (9 sections: keyword map FR/EN, proxy rankings, brand risk, graded subdomain vs subfolder evidence recommending one domain, Astro checklist, 7 niche media sites). Lead checked section list.
 - history:
   - 2026-12-07 lead: created from WEB-001 delta.
   - 2026-12-07 lead: widened and claimed after W-006 (SEO priority).
+  - 2026-12-07 web-researcher run 2: complete, rechecked after restart.
+  - 2026-12-07 lead: verified, done. Subdomain vs subfolder goes to Théo.
 
 ### WEB-009 Draft the robot-to-site data contract
 - status: proposed
@@ -198,3 +202,19 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from WEB-011 delta.
+
+### WEB-013 Website moodboard from Pinterest
+- status: waiting-theo
+- role: lead (Figma and Chrome only reach the main session)
+- claim: lead, 2026-12-07
+- mission: MSN-01
+- gate: G3 (input)
+- depends: none
+- theo: decide
+- ask: Quelles ambiances garder (A sites roses, B matrice LED, C éditorial, D pages plugins) et quelles images sortir ?
+- done when:
+  - Figma page « 🌸 Marque · Moodboard », section 502:2: 4 themed rows, 32 Pinterest images (pin link in layer name), a "what we take / avoid" note per theme; existing brand moodboard untouched
+- evidence: section 502:2, 32 image fills checked by script, screenshot checked.
+- history:
+  - 2026-12-07 Théo: « va faire un moodboard peut être avant », « en te basant sur des images pinterest », « et claude in chrome ».
+  - 2026-12-07 lead: built via Claude in Chrome (read-only Pinterest search) and Figma upload.

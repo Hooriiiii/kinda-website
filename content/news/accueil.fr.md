@@ -2,13 +2,18 @@
 page: Accueil Kinda News
 url: news.kinda.xx/
 lang: fr
-audience: Camille, la festivalière (arrive surtout depuis Instagram) ; ensuite Nadia et les partenaires
+audience: Camille, la festivalière (arrive surtout depuis Instagram) ; ensuite les partenaires et Nadia
 job: Comprendre ce qu'est le média et voir qu'il est vivant
 primary_action: Suivre @kindanewsfrance sur Instagram
 meta_title: "Kinda News : l'actu électro et festivals en France"
 meta_description: "L'actu électro française prise à la source, et les artistes qui arrivent avant tout le monde. Sur Instagram : @kindanewsfrance."
-status: brouillon WEB-003, 2026-12-07
+status: brouillon WEB-003 run 3, 2026-12-07 (révisé après W-005)
 ---
+
+<!--
+W-005 : retirés du texte visible : le nombre de sources suivies, le mot « robot », la date du premier épisode
+du fauteuil rose, les allusions à l'arrêt et à la relance du compte.
+-->
 
 ## headline-variants (Théo choisit une ligne ; les trois sont indépendantes)
 
@@ -18,7 +23,7 @@ status: brouillon WEB-003, 2026-12-07
 | **B** | On parle des grands pour te faire découvrir les petits. | Les têtes d'affiche ramènent du monde. On s'en sert pour montrer ceux qui montent. | La valeur « les grands noms sont le moyen, les émergents sont le but ». Le plus singulier, assume la ligne. |
 | **C** | On remonte à la source. Toujours. | L'info vient de l'artiste, du label ou du festival. Jamais le visuel d'un autre média, et le crédit photo à chaque fois. | La règle éditoriale comme promesse. Le plus « confiance », le moins festif. |
 
-**Recommandation de web-content** : A pour le test de cinq secondes (on comprend « actu électro » tout de suite) ; B si Théo veut que la page se distingue d'Electro News et Guettapen dès le titre.
+**Recommandation de web-content** : A, compris en cinq secondes (on lit « actu électro » tout de suite) ; B si Théo veut que la page se distingue d'Electro News et Guettapen dès le titre.
 
 ## hero
 
@@ -30,15 +35,21 @@ status: brouillon WEB-003, 2026-12-07
 
 **Ligne sous le bouton** : Kinda News vit sur Instagram. Ici, tu trouves qui on est et comment on travaille.
 
-## latest (les derniers posts)
+## recent-posts (les derniers posts)
 
 **Titre du bloc** : En ce moment sur le compte
 
-**Contenu** : les derniers posts publiés, chacun avec : titre, date, image et **son crédit photo**, lien vers le post Instagram. [Source : le robot expose une petite liste, ou sélection faite à la main ; question 9 de sitemap-options.md, À DÉCIDER par Théo]
+**Contenu** : les derniers posts publiés, chacun avec : titre, date du post, image et **son crédit photo**, lien vers le post Instagram.
 
 **Lien de chaque post** : Voir sur Instagram
 
-**Si aucun post récent (texte de repli)** : Le compte reprend. Les prochains posts arrivent ici dès qu'ils sont publiés. [À CONFIRMER: le média a-t-il repris ? Relance prévue à partir du 2026-11-30, au plus tard le 2027-01-04 (dossier, « Ce qui arrive »)]
+**Si aucun post récent (texte de repli)** : Les prochains posts arrivent ici dès qu'ils sont publiés. En attendant, tout est sur Instagram.
+
+<!--
+Source des posts : liste exposée par l'outil de veille, ou sélection faite à la main (question 9 de sitemap-options.md, À DÉCIDER par Théo).
+La date d'un post est la date de publication de l'actu, pas un jalon : elle reste.
+Texte de repli : la relance du compte était prévue à partir du 2026-11-30, au plus tard le 2027-01-04 (dossier, jalon J3). Ne jamais écrire « le compte reprend ».
+-->
 
 ## line (la ligne éditoriale)
 
@@ -54,12 +65,15 @@ status: brouillon WEB-003, 2026-12-07
 
 **Titre du bloc** : Le fauteuil rose
 
-**Texte** : Un fond rose, un fauteuil, un invité. On parle de la personne, pas de sa carrière. À la fin, l'invité désigne le suivant : un artiste qui émerge et qu'il admire. Premier épisode en janvier 2027, à Rennes.
+**Texte** : Un fond rose, un fauteuil, un invité. On parle de la personne, pas de sa carrière. À la fin, l'invité désigne le suivant : un artiste qui émerge et qu'il admire. Le premier épisode arrive bientôt.
 
 **Lien** : Le format → `/le-fauteuil-rose`
 
-<!-- « à Rennes » : les premières interviews se font avec des artistes de Rennes (dossier, « Ce qui arrive »).
-Le lieu du pilote lui-même n'est pas écrit dans le dossier : À CONFIRMER, sinon retirer « à Rennes ». -->
+<!--
+Premier épisode prévu en janvier 2027 (dossier, « Ce qui arrive ») : date non affichée (W-005).
+Une fois l'épisode en ligne, remplacer « arrive bientôt » par « Regarder le premier épisode ».
+Le lieu (Rennes) n'est pas écrit ici : premières interviews avec des artistes de Rennes, lieu du pilote non confirmé.
+-->
 
 ## artists (porte pour Nadia)
 
@@ -71,15 +85,17 @@ Le lieu du pilote lui-même n'est pas écrit dans le dossier : À CONFIRMER, sin
 
 ## method (comment on travaille, en court)
 
-**Titre du bloc** : Qui écrit Kinda News ?
+**Titre du bloc** : Qui fait Kinda News ?
 
-**Texte** : Un robot conçu par Théo, de KINDA. Il suit 144 sources, trie les actus et prépare les posts. Un humain peut tout relire et retoucher avant que ça parte. On te dit comment, y compris ses limites.
+**Texte** : L'équipe de KINDA, avec un outil de veille qu'on a construit nous-mêmes. Il suit les artistes, les labels, les festivals et les sites de la scène, trie les actus et prépare les posts. Un humain peut tout relire et retoucher avant que ça parte.
 
 **Lien** : Comment on travaille → `/a-propos`
 
-<!-- 144 sources : dossier, « Le robot », mesure du 2026-10-31. Affichage du chiffre : question 10, À DÉCIDER par Théo.
-« un humain décide de ce qui part » : dossier, garde-fous (« passage en mode réel décidé par un humain ») et Desk
-(relire, retoucher, réordonner). Si tous les posts ne sont pas relus un par un, ne pas écrire « relu » : voir /a-propos. -->
+<!--
+« un humain peut tout relire » : dossier, garde-fous et console de relecture (relire, retoucher, réordonner).
+Ne pas écrire « chaque post est relu » si ce n'est pas le cas.
+Nombre de sources suivies : interne (W-005), voir le README.
+-->
 
 ## house
 
@@ -89,6 +105,8 @@ Le lieu du pilote lui-même n'est pas écrit dans le dossier : À CONFIRMER, sin
 
 ## images (texte alternatif)
 
-- **Vignette de chaque post** : le texte alternatif du post lui-même (le robot en écrit un pour chaque post, dossier « Plan de communication »), suivi du crédit : « … Photo : [crédit]. »
+- **Vignette de chaque post** : le texte alternatif du post lui-même, suivi du crédit : « … Photo : [crédit]. »
 - **Photo du fauteuil rose** : « Le fauteuil rose devant le fond rose du studio KINDA, encore vide. » [À FOURNIR: photo réelle du décor ; ajuster à ce qu'elle montre]
-- **Logo ou capture du profil Instagram** : « Profil Instagram @kindanewsfrance. » (sans chiffre d'abonnés, question 10)
+- **Logo ou capture du profil Instagram** : « Profil Instagram @kindanewsfrance. »
+
+<!-- Vignettes : l'outil de veille écrit un texte alternatif pour chaque post (dossier, « Plan de communication »). Capture du profil : sans nombre d'abonnés (W-005). -->

@@ -5,12 +5,14 @@ lang: en
 alternate: plugins.kinda.xx/kinda-mini/merci
 audience: Léo, who just clicked "Download"
 job: Get the file, know how to install it, know who to write to if it breaks
-primary_action: Answer the purchase-intent test
+primary_action: Vote for the next plugin
 meta_title: "Kinda Mini is yours | KINDA"
-meta_description: "Your Kinda Mini download has started. Install it on macOS in three steps, then tell us which KINDA plugin you would buy next."
+meta_description: "Your Kinda Mini download has started. Install it on macOS in three steps, then help pick KINDA's next plugin."
 robots: noindex
-status: draft WEB-003, 2026-12-07
+status: draft WEB-003 run 3, 2026-12-07 (revised after W-005)
 ---
+
+<!-- W-005: the purchase-intent block (price, end date) becomes an invitation to vote. -->
 
 ## hero
 
@@ -25,22 +27,26 @@ status: draft WEB-003, 2026-12-07
 **Block title**: Install it on your Mac
 
 1. Double-click the `.pkg` file and follow the steps. It installs the VST3 and the AU.
-2. If macOS says it cannot verify the developer: right-click the file, "Open", then "Open" again. Or System Settings › Privacy & Security › "Open Anyway". [Fallback text: remove if the installer is notarized, À CONFIRMER on 2026-12-10]
+2. If macOS says it cannot verify the developer: right-click the file, "Open", then "Open" again. Or System Settings › Privacy & Security › "Open Anyway".
 3. Restart your DAW and rescan plugins. In FL Studio: Options › Manage plugins › Find installed plugins.
 
-**Where it lives**: `/Library/Audio/Plug-Ins/VST3/` and `/Library/Audio/Plug-Ins/Components/`. [File names "Kinda Mini.vst3" and "Kinda Mini.component" as of 2026-12-07, kinda-mini docs/beta/install.md; À CONFIRMER after the rename]
+<!-- Step 2 is fallback text: remove if the installer is notarized (decision expected 2026-12-10). -->
+
+**Where it lives**: `/Library/Audio/Plug-Ins/VST3/` and `/Library/Audio/Plug-Ins/Components/`.
+
+<!-- File names "Kinda Mini.vst3" and "Kinda Mini.component" as of 2026-12-07 (kinda-mini docs/beta/install.md); À CONFIRMER after the rename. -->
 
 **Uninstall**: delete those two files. Your projects keep their settings; the plugin just shows as missing.
 
-## intent-test
+## next-plugin
 
-**Block title**: One question before you go
+**Block title**: Want to pick the next one?
 
-**Text**: We're working on a first paid plugin. Three ideas, none built yet. If you could buy only one, at €29, which would it be?
+**Text**: We have three plugin ideas. Hear them and vote for the one you want: that's the one we make.
 
-**Primary action**: Hear the three and pick
+**Primary action**: Hear the three and vote → `/en/concepts`
 
-**Line under the button**: Open until 17 January 2027.
+<!-- During the vote only; after it closes, remove the block or announce the chosen plugin. -->
 
 ## support
 

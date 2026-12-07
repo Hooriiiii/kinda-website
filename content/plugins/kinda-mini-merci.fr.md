@@ -5,12 +5,14 @@ lang: fr
 alternate: plugins.kinda.xx/en/kinda-mini/thanks
 audience: Léo, qui vient de cliquer sur « Télécharger »
 job: Avoir le fichier, savoir l'installer, savoir à qui écrire si ça coince
-primary_action: Répondre au test d'intention d'achat
+primary_action: Voter pour le prochain plugin
 meta_title: "Kinda Mini est à toi | KINDA"
-meta_description: "Ton téléchargement de Kinda Mini a démarré. Installation sur macOS en trois étapes, et une question sur le prochain plugin de KINDA."
+meta_description: "Ton téléchargement de Kinda Mini a démarré. Installation sur macOS en trois étapes, et le prochain plugin de KINDA, à choisir toi-même."
 robots: noindex
-status: brouillon WEB-003, 2026-12-07
+status: brouillon WEB-003 run 3, 2026-12-07 (révisé après W-005)
 ---
+
+<!-- W-005 : le bloc « test d'intention d'achat » (prix, date de fin) devient une invitation à voter. -->
 
 ## hero
 
@@ -25,22 +27,26 @@ status: brouillon WEB-003, 2026-12-07
 **Titre du bloc** : L'installer sur ton Mac
 
 1. Double-clique sur le fichier `.pkg` et suis les étapes. Il installe le VST3 et l'AU.
-2. Si macOS dit qu'il ne peut pas vérifier le développeur : clic droit sur le fichier, « Ouvrir », puis « Ouvrir » encore. Ou Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ». [Texte de repli : à retirer si l'installeur est notarisé, À CONFIRMER le 2026-12-10]
+2. Si macOS dit qu'il ne peut pas vérifier le développeur : clic droit sur le fichier, « Ouvrir », puis « Ouvrir » encore. Ou Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ».
 3. Relance ton logiciel et fais-lui rechercher les plugins. Dans FL Studio : Options › Manage plugins › Find installed plugins.
 
-**Il se trouve ensuite ici** : `/Library/Audio/Plug-Ins/VST3/` et `/Library/Audio/Plug-Ins/Components/`. [Nom des fichiers : « Kinda Mini.vst3 » et « Kinda Mini.component » au 2026-12-07, kinda-mini docs/beta/install.md ; À CONFIRMER après le renommage]
+<!-- Étape 2 = texte de repli : à retirer si l'installeur est notarisé (décision attendue le 2026-12-10). -->
+
+**Il se trouve ensuite ici** : `/Library/Audio/Plug-Ins/VST3/` et `/Library/Audio/Plug-Ins/Components/`.
+
+<!-- Noms des fichiers : « Kinda Mini.vst3 » et « Kinda Mini.component » au 2026-12-07 (kinda-mini docs/beta/install.md) ; À CONFIRMER après le renommage. -->
 
 **Le désinstaller** : supprime ces deux fichiers. Tes projets gardent leurs réglages, le plugin y apparaîtra juste comme manquant.
 
-## intent-test
+## next-plugin (le prochain plugin)
 
-**Titre du bloc** : Une question avant de partir
+**Titre du bloc** : Et le prochain, tu le choisis ?
 
-**Texte** : On prépare un premier plugin payant. On a trois idées, aucune n'est codée. Tu peux en acheter un seul à 29 €, lequel ?
+**Texte** : On a trois idées de plugin. Écoute-les et vote pour celle que tu veux voir arriver : c'est celle-là qu'on fabrique.
 
-**Action principale** : Écouter les trois et choisir
+**Action principale** : Écouter les trois et voter → `/concepts`
 
-**Ligne sous le bouton** : Ouvert jusqu'au 17 janvier 2027.
+<!-- Pendant le vote seulement ; après la fermeture, retirer le bloc ou annoncer le plugin retenu. -->
 
 ## support
 
@@ -48,7 +54,7 @@ status: brouillon WEB-003, 2026-12-07
 
 **Texte** : Plantage, plugin introuvable, son bizarre : écris-nous à [À FOURNIR: adresse de support]. Dis-nous ton logiciel, ta version de macOS, et ce que tu faisais. On répond [À FOURNIR: délai honnête, ou retirer la phrase].
 
-**Retours** : Tu l'as essayé ? Dis-nous ce qui marche et ce qui manque : [À FOURNIR: lien du questionnaire de retour, dossier « Le bêta-test de Kinda Mini »].
+**Retours** : Tu l'as essayé ? Dis-nous ce qui marche et ce qui manque : [À FOURNIR: lien du questionnaire de retour].
 
 ## images (texte alternatif)
 

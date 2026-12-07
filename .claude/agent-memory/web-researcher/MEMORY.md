@@ -1,3 +1,5 @@
 - 2026-12-07: WebFetch works on ra.co, mixmag.net, arturia.com; minimal.audio returns 403; output.com thin, outputsounds.com 521 (unverified if temporary). Evidence: WEB-001 run.
 - 2026-12-07: https://www.awwwards.com/websites/music/ is fetchable and lists awards with dates. Evidence: WEB-001 run.
 - 2026-12-07: WebFetch gives text only; visual claims need screenshots (browser grant). Evidence: WEB-001 run.
+- 2026-12-07: WebSearch is no SERP rank tool (no order, no volumes); label "who ranks" as proxy. Google dev docs, web.dev, docs.astro.build, SEJ, Ahrefs, Portent, Bruce Clay all fetch fine; drumandbassarena.com is a parked domain. Evidence: WEB-008 run.
+- 2026-12-07: "actu électro" returns electricity news; use "actualité musique électronique". SoftwareApplication rich result needs aggregateRating or review. Evidence: WEB-008 run.
