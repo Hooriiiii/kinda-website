@@ -250,3 +250,78 @@
 - history:
   - 2026-12-07 Théo: « le rendu est un 02/10 » for WEB-015; « je veux que tu me propose des template astro et que tu ailles juste rajouter notre D.A. »; chose « Elias Vent (Recommandé) »; « va sur notion de Kinda pour du contexte pour le contenu, et édito ».
   - 2026-12-07 lead: WEB-015 (proto/g4) superseded by this item.
+
+### WEB-017 Redesign spec
+- status: claimed
+- role: web-art-director
+- claim: web-art-director, run 1, 2026-12-07, tree: proto/elias-vent
+- mission: MSN-02
+- gate: G4
+- depends: none
+- theo: none
+- ask: none
+- done when:
+  - design/redesign-spec.md: diagnosis, page direction (A vs B), per-section spec, tokens, anti-template check, ≤ 12 prioritised changes with files
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from MSN-02.
+
+### WEB-018 Baseline QA audit
+- status: claimed
+- role: web-qa
+- claim: web-qa, run 1, 2026-12-07, tree: proto/elias-vent
+- mission: MSN-02
+- gate: G4
+- depends: none
+- theo: none
+- ask: none
+- done when:
+  - tests/baseline-2026-12-07.md: build, leftover English, Lighthouse mobile+desktop, SEO basics, weight, contrast
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from MSN-02.
+
+### WEB-019 Copy and editorial pass on the template
+- status: claimed
+- role: web-content
+- claim: web-content, run 4, 2026-12-07, tree: proto/elias-vent
+- mission: MSN-02
+- gate: G4
+- depends: none
+- theo: listen
+- ask: none
+- done when:
+  - src/content/site.json and projects/*.md partner-grade French, SEO titles, slot lengths respected, list of component strings to translate
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from MSN-02.
+
+### WEB-020 Implement the redesign spec
+- status: proposed
+- role: web-design-engineer
+- claim: none
+- mission: MSN-02
+- gate: G4
+- depends: WEB-017, WEB-018, WEB-019
+- theo: decide
+- ask: none
+- done when:
+  - spec changes implemented in a worktree, build green, Lighthouse not worse than baseline, merged by the lead
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from MSN-02.
+
+### WEB-021 Blind review and QA re-check of the redesign
+- status: proposed
+- role: web-reviewer
+- claim: none
+- mission: MSN-02
+- gate: G4
+- depends: WEB-020
+- theo: none
+- ask: none
+- done when:
+  - review grid filled; web-qa re-runs the baseline checks and compares
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from MSN-02.
