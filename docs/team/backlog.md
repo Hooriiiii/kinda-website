@@ -73,19 +73,20 @@
   - 2026-12-07 lead: created from MSN-01.
 
 ### WEB-004 Figma wireframes of the sitemap options
-- status: proposed
+- status: waiting-theo
 - role: web-art-director
-- claim: none
+- claim: lead (Figma tools only reach the main session), 2026-12-07
 - mission: MSN-01
 - gate: G2
-- depends: WEB-002, WEB-003
+- depends: WEB-002 (WEB-003 copy to swap in when done)
 - theo: decide
-- ask: none
+- ask: Les fils de fer (structure, poids des deux portes, barre KINDA, ordre des blocs, page Kinda Mini provisoire) te conviennent-ils ?
 - done when:
   - a new section on the Figma page Théo pointed to (node 7-7) holds greyscale wireframes of home, plugins, a plugin page, news, an article, about, at mobile and desktop, with real copy; no existing node modified
-- evidence: none
+- evidence: Figma page « 🗃️ Annexes & pistes », section 494:2 « Site KINDA · Fils de fer · G2 · option B (2026-12-07) »: 4 local components (WF / Barre KINDA, Bouton, Bouton secondaire, Média), 12 frames (portail accueil + manifeste, plugin accueil + Kinda Mini provisoire, news accueil + artistes; desktop 1440 and mobile 375), reading note 496:538. Existing nodes untouched (7:20, 7:21, 486:2). Copy is provisional from dossier v6. Screenshots checked; mobile button rows fixed to wrap.
 - history:
   - 2026-12-07 lead: created from MSN-01.
+  - 2026-12-07 lead: built in Figma with provisional dossier copy; waiting for Théo (G2) and for WEB-003 copy.
 
 ### WEB-005 Three independent visual directions in Figma
 - status: proposed
