@@ -303,7 +303,7 @@
   - 2026-12-07 lead: verified (JSON, build, grep).
 
 ### WEB-020 Implement the redesign spec
-- status: claimed
+- status: review
 - role: web-design-engineer
 - claim: web-design-engineer, run 1, 2026-12-07, tree: worktree from proto/elias-vent
 - mission: MSN-02
@@ -313,14 +313,16 @@
 - ask: none
 - done when:
   - spec changes implemented in a worktree, build green, Lighthouse not worse than baseline, merged by the lead
-- evidence: none
+- evidence: commit dec2d84 merged into proto/elias-vent (fast-forward). Lead re-ran: build 2 pages; tests/baseline-dist-checks.mjs 0 failures (was 12); surfaces 1 night / 4 pale / 8 rose / 2 soft; 0 <form>; mailto team.at.kinda@gmail.com; checked in Chrome (hero, mission, branches switcher, où on va, Kinda Mini band, figure, contact). Engineer reports Lighthouse mobile 100/100/100/69 (LCP 1.3 s, TBT 20 ms). Typecheck not available yet.
 - history:
   - 2026-12-07 lead: created from MSN-02.
+  - 2026-12-07 web-design-engineer: one-page vitrine implemented in one pass.
+  - 2026-12-07 lead: verified and merged; blind review WEB-021 running.
 
 ### WEB-021 Blind review and QA re-check of the redesign
-- status: proposed
+- status: claimed
 - role: web-reviewer
-- claim: none
+- claim: web-reviewer, run 1, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
 - gate: G4
 - depends: WEB-020

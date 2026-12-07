@@ -19,3 +19,4 @@
 - Session 3: WEB-003 run 3 and WEB-008 resumed after restart and finished; WEB-013 moodboard built (Figma 502:2, 32 Pinterest images).
 - WEB-014 colour mock-ups (section 505:124): portal A, Kinda Plugin B in Lilt style.
 - WEB-015 rated 2/10 by Théo; WEB-016: Elias Vent template + KINDA DA on proto/elias-vent; Notion vision read (docs/research/notion-kinda-2026-12-07.md).
+- MSN-02 wave 2: WEB-020 merged (dec2d84); site is now the light one-page vitrine; review running.
