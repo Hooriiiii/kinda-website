@@ -320,7 +320,7 @@
   - 2026-12-07 lead: verified and merged; blind review WEB-021 running.
 
 ### WEB-021 Blind review and QA re-check of the redesign
-- status: claimed
+- status: done
 - role: web-reviewer
 - claim: web-reviewer, run 1, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
@@ -330,6 +330,53 @@
 - ask: none
 - done when:
   - review grid filled; web-qa re-runs the baseline checks and compares
-- evidence: none
+- evidence: grid C4 A4 P4 M4 B4 Copy3; 0 blocker, 2 major (M1 no-JS switcher hides 4/5 branches; M2 hard-coded copy incl. invented « Le manifeste »), 11 minor; screenshots scratchpad/rv/. Lead read the report; findings turned into WEB-022..024.
 - history:
   - 2026-12-07 lead: created from MSN-02.
+  - 2026-12-07 web-reviewer: blind review done.
+
+
+### WEB-022 Review fixes in components (M1, M2 wiring, m1, m4–m8, m10)
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer, run 2, 2026-12-07, tree: worktree from proto/elias-vent
+- mission: MSN-02
+- gate: G4
+- depends: none (keys named in advance, see WEB-023)
+- theo: none
+- ask: none
+- done when:
+  - no-JS 1440 shows all five branches; no visible French literal in src/components outside site.json keys; Bientôt Étiquette identical in both places; switcher names keyboard-reachable or not interactive; figure accessible value; logo SVG once via symbol/use; dead helpers removed; build + dist checks green
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-021.
+
+### WEB-023 ui keys and sentence-case roadmap titles (M2, m2, m10)
+- status: claimed
+- role: web-content
+- claim: web-content, run 5, 2026-12-07, tree: proto/elias-vent
+- mission: MSN-02
+- gate: G4
+- depends: none
+- theo: listen
+- ask: none
+- done when:
+  - site.json has ui.manifesteEyebrow, ui.branchesHeading, ui.roadmapHeading, ui.faqHeading, ui.miniTag, ui.sourcePrefix, ui.heroSecondary, ui.contactCta, ui.aria.{main,menu,footer}; awards[].project in sentence case; JSON valid
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-021.
+
+### WEB-024 Prune dangling asset paths and unused images (m9)
+- status: proposed
+- role: web-platform-engineer
+- claim: none
+- mission: MSN-02
+- gate: G4
+- depends: WEB-022, WEB-023
+- theo: none
+- ask: none
+- done when:
+  - no content path points to a deleted file; public/ holds only referenced files
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-021.
