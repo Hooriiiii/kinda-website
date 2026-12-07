@@ -22,3 +22,9 @@
 
 - Théo (2026-12-07): « j'ai l'impression que tu as mis des trucs qui sont pas faits pour être vus par des gens qui pourraient devenir nos partenaires. Genre si je rencontre des gens, je veux juste avoir un point d'entrée qui est mon site web, qui montre un peu vers là où on veut aller. Là, t'as mis carrément le planning du Notion, donc ça n'a aucun sens de mettre ça. »
 - Rule: first audience = potential partners Théo meets. The site says who KINDA is and where it is going (today / tomorrow). Never public: planning, milestone dates, « provisoire », working metrics (robot sources, A&R memory, followers), test phases and test prices, team process notes.
+
+## W-006 Design "cool but simple"; SEO is a priority (2026-12-07)
+
+- Théo (2026-12-07): « Il faudrait quand même un truc un peu cool mais simple pour le design. Et focus sur la SEO »
+- Design: each G3 direction = a simple base plus one memorable signature element (e.g. the LED matrix), restraint everywhere else; scored on "cool" and "simple" at G3.
+- SEO: becomes a G2 and G5 criterion (keyword map per page, technical SEO, performance). Open question raised by the lead: subdomains (W-004) vs subfolders for SEO.

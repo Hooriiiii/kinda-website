@@ -120,20 +120,21 @@
 - history:
   - 2026-12-07 lead: created from WEB-001 delta (proposed role "web-browser" does not exist; mapped to web-researcher with a Chrome grant).
 
-### WEB-008 Research subgenre media sites and basic SEO intents
-- status: proposed
+### WEB-008 SEO research: keywords, competitors, subdomains vs subfolders
+- status: claimed
 - role: web-researcher
-- claim: none
+- claim: web-researcher, run 2, 2026-12-07, tree: main
 - mission: MSN-01
 - gate: G2
 - depends: WEB-001
 - theo: none
 - ask: none
 - done when:
-  - docs/research/ note covering ≥ 6 non-mainstream or subgenre sites plus keyword intents for the 3 audiences ("free plugin", "actu électro", emerging artists)
+  - docs/research/seo-2026-12-07.md: keyword map FR + EN per v1 page with search intent and difficulty signal; who ranks today for the key queries; evidence (graded) on subdomains vs subfolders; technical SEO checklist for Astro; ≥ 6 subgenre media sites
 - evidence: none
 - history:
   - 2026-12-07 lead: created from WEB-001 delta.
+  - 2026-12-07 lead: widened and claimed after W-006 (SEO priority).
 
 ### WEB-009 Draft the robot-to-site data contract
 - status: proposed
