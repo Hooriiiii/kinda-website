@@ -28,3 +28,9 @@
 - Théo (2026-12-07): « Il faudrait quand même un truc un peu cool mais simple pour le design. Et focus sur la SEO »
 - Design: each G3 direction = a simple base plus one memorable signature element (e.g. the LED matrix), restraint everywhere else; scored on "cool" and "simple" at G3.
 - SEO: becomes a G2 and G5 criterion (keyword map per page, technical SEO, performance). Open question raised by the lead: subdomains (W-004) vs subfolders for SEO.
+
+## W-007 Moodboard choice: A for the site, B for Kinda Plugin in the Lilt style (2026-12-07)
+
+- Théo (2026-12-07): « A c'est cool. B pour kinda plugin et fait qu'il fit avec le desig de Kinda mini lilt. »
+- Portal and Kinda News: ambiance A (pink, simple: large rose flats, few elements, music as the central object), charter colours (rose-50/100/500, prune-900 text).
+- Kinda Plugin: ambiance B (LED / dot matrix) built on the Kinda Mini Lilt interface: night prune #2a0a1b background, glowing pink "Goutte" lights (component 439:4), Logo KINDA (413:1926), uppercase Archivo Narrow labels. G3 becomes one direction per universe, shown as colour mock-ups for Théo and Tiphaine.
