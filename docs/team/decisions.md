@@ -44,3 +44,8 @@
 
 - Théo (2026-12-07): « Pour l'instant il faut rester simple car je n'ai pas beaucoup d'assets, il faut juste mettre en avant la vision. Site vitrine. »
 - v1 is a simple showcase, ideally one page: mission, five obstacles → five branches, today / tomorrow, values, contact. Built from type and the Figma brand components, with at most one or two real visuals. Image-hungry template parts are removed or replaced. Store, Kinda News article site and per-universe sites stay later.
+
+## W-010 Copy answers (2026-12-07)
+
+- Théo (2026-12-07): « on tutoie, mailto pour le contact, bientôt pour Kinda Mini, pas dancin dead. Bientot, oui pour les chiffres. team.at.kinda@gmail.com »
+- Tutoiement everywhere, partners included. Contact = mailto link to team.at.kinda@gmail.com (no form). Kinda Mini shown as « Bientôt ». Dancing Dead Records not named on the site. Sourced figures may be published with their source (e.g. Cour des comptes 82,6 %).

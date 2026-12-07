@@ -3,7 +3,7 @@
   "role": "Plugins et média électro pour ceux qui émergent",
   "description": "KINDA aide les artistes électro qui émergent : Kinda Plugin pour leur son, Kinda News pour leur scène, et demain un label et des événements.",
   "tagline": "KINDA fait grandir les artistes électro qui émergent : des plugins pour leur son, un média pour leur scène.",
-  "email": "contact@kinda.example",
+  "email": "team.at.kinda@gmail.com",
   "phone": {
     "label": "Kinda News · @kindanewsfrance",
     "href": "https://www.instagram.com/kindanewsfrance/"
@@ -68,7 +68,7 @@
     {
       "project": "KINDA MINI",
       "award": "La gamme gratuite : le premier plugin travaille la voix",
-      "year": "AUJOURD'HUI",
+      "year": "BIENTÔT",
       "cover": "/kinda/kinda-mini.png",
       "alt": "Interface de Kinda Mini, lumières roses sur fond nuit"
     },
@@ -249,7 +249,7 @@
     },
     {
       "q": "Qui est derrière KINDA ?",
-      "a": "Trois associés, entre Lannion, Rennes et Brest. Théo Hervé pour le son et le code, Tiphaine Chanclou pour l'image, Kévin Pasco pour le réseau : il a fondé le label Dancing Dead Records."
+      "a": "Trois associés, entre Lannion, Rennes et Brest. Théo Hervé pour le son et le code, Tiphaine Chanclou pour l'image, Kévin Pasco pour le réseau."
     },
     {
       "q": "Festival, marque, label : on peut travailler ensemble ?",
@@ -307,5 +307,10 @@
     "/kinda/licorne.png",
     "/kinda/pixel-rose.png",
     "/kinda/glow-1.png"
-  ]
+  ],
+  "figure": {
+    "value": "82,6 %",
+    "text": "des titres en ligne font moins de 1 000 écoutes.",
+    "source": "Cour des comptes, rapport sur le Centre national de la musique, janvier 2025"
+  }
 }
