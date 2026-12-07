@@ -17,3 +17,8 @@
 ## W-004 Sitemap option B, Kinda Mini provisional page, languages (2026-12-07)
 
 - Théo chose (2026-12-07, question form): « B : portail + 2 sous-domaines » (kinda.xx portal, plugins.kinda.xx, news.kinda.xx, thin « KINDA › Plugin | News » bar); « Page provisoire » for Kinda Mini on 2026-12-20 at its final address, replaced after G3; « FR + EN plugins » (Kinda Plugin universe in FR and EN, Kinda News in French).
+
+## W-005 The site is the partner entry point, not an internal document (2026-12-07)
+
+- Théo (2026-12-07): « j'ai l'impression que tu as mis des trucs qui sont pas faits pour être vus par des gens qui pourraient devenir nos partenaires. Genre si je rencontre des gens, je veux juste avoir un point d'entrée qui est mon site web, qui montre un peu vers là où on veut aller. Là, t'as mis carrément le planning du Notion, donc ça n'a aucun sens de mettre ça. »
+- Rule: first audience = potential partners Théo meets. The site says who KINDA is and where it is going (today / tomorrow). Never public: planning, milestone dates, « provisoire », working metrics (robot sources, A&R memory, followers), test phases and test prices, team process notes.

@@ -1,0 +1,2 @@
+- [Kinda Mini claims source](kinda-mini-claims-source.md) — use kinda-mini claims ledger + 2026-11-27 decisions; forbidden claims list
+- [Copy conventions](web-content-copy-conventions.md) — content/ layout, bracket markers, README ledger, filler-word grep trap

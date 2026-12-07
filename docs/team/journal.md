@@ -15,3 +15,4 @@
 - WEB-003 run 1 stopped by the session restart with no output; relaunched as run 2.
 - Figma OAuth still pending.
 - WEB-004 wireframes built in Figma by the lead (section 494:2); roster note for HR: Figma MCP is only available to the main session, so web-art-director cannot write Figma itself.
+- WEB-003 run 2 done then recycled by W-005; Figma wireframes cleaned of internal planning (44 text edits, 16 nodes removed); WEB-011 opened.

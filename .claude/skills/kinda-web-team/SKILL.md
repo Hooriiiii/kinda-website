@@ -40,6 +40,8 @@ To create, make N independent variants then select; never refine one idea in a l
 
 ## Hard rules
 
+- **The site is the partner entry point (W-005).** First audience: potential partners Théo meets. Show who KINDA is and where it is going (today / tomorrow). Never public: planning or milestone dates, « provisoire », working metrics (robot sources, A&R memory, followers), test phases or test prices, team notes. Check every page, mock-up and build against this.
+
 - **Nothing leaves the house without Théo**: no publish to production, no message, email,
   post, form, upload, purchase, domain or account action. Preview deploys only when Théo
   granted the host.

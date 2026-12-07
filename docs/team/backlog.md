@@ -60,7 +60,7 @@
 ### WEB-003 Write key copy for v1 pages
 - status: claimed
 - role: web-content
-- claim: web-content, run 2, 2026-12-07, tree: main
+- claim: web-content, run 3, 2026-12-07, tree: main
 - mission: MSN-01
 - gate: G2
 - depends: WEB-002
@@ -68,9 +68,11 @@
 - ask: none
 - done when:
   - content/ holds real copy for every v1 page of the chosen sitemap (option B, W-004), 2–3 headline variants for home, plugins and news
-- evidence: none
+- evidence: run 2: 21 page files + content/README.md (verified: 22 files, meta_title present on all, filler word 0). Recycled by W-005: copy must drop internal planning, dates, metrics.
 - history:
   - 2026-12-07 lead: created from MSN-01.
+  - 2026-12-07 web-content run 2: all v1 copy written.
+  - 2026-12-07 lead: recycled after W-005 (partner entry point); run 3 revises.
 
 ### WEB-004 Figma wireframes of the sitemap options
 - status: waiting-theo
@@ -162,3 +164,18 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from W-004.
+
+### WEB-011 Revise the brief for W-005 (partners first, vision not planning)
+- status: claimed
+- role: web-product
+- claim: web-product, run 2, 2026-12-07, tree: main
+- mission: MSN-01
+- gate: G1
+- depends: none
+- theo: decide
+- ask: none
+- done when:
+  - docs/product/brief.md and sitemap-options.md (option B part) put partners met in person first, state W-005 as a rule with a G2 check, and drop public pages or blocks whose job is internal (dated timeline, test-phase pages shown as such)
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from W-005.
