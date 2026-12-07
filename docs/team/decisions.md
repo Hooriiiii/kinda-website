@@ -39,3 +39,8 @@
 
 - Théo (2026-12-07): « et il faut suivre le branding qui est mis en place dans le figma ».
 - The Figma brandboard (🎨 Marque · Brandboard) is the source of truth for the site: light brand (pale and rose backgrounds, prune ink text, mauve navigation), prune nuit only for rare dark surfaces, Archivo Narrow Regular with KINDA/* text styles, brand components (logos, licorne, étoile, surlignage, étiquette, carte). Rules and assets: design/brand/brand-figma.md, public/brand/. Refines W-007: the Lilt night look is kept only where the brand already uses it (Kinda Plugin LED).
+
+## W-009 Simple one-page vitrine centred on the vision (2026-12-07)
+
+- Théo (2026-12-07): « Pour l'instant il faut rester simple car je n'ai pas beaucoup d'assets, il faut juste mettre en avant la vision. Site vitrine. »
+- v1 is a simple showcase, ideally one page: mission, five obstacles → five branches, today / tomorrow, values, contact. Built from type and the Figma brand components, with at most one or two real visuals. Image-hungry template parts are removed or replaced. Store, Kinda News article site and per-universe sites stay later.
