@@ -252,7 +252,7 @@
   - 2026-12-07 lead: WEB-015 (proto/g4) superseded by this item.
 
 ### WEB-017 Redesign spec
-- status: claimed
+- status: done
 - role: web-art-director
 - claim: web-art-director, run 1, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
@@ -262,9 +262,11 @@
 - ask: none
 - done when:
   - design/redesign-spec.md: diagnosis, page direction (A vs B), per-section spec, tokens, anti-template check, ≤ 12 prioritised changes with files
-- evidence: none
+- evidence: design/redesign-spec.md (354 lines: diagnosis, 11-section one page, surfaces, tokens, anti-template 9/9 with 2 watch points, contrast table, 12-step change list). Absorbed W-008, W-009, W-010. Lead applied its copy flags (services[].wall from Notion obstacles, anchor nav, figure.value/label).
 - history:
   - 2026-12-07 lead: created from MSN-02.
+  - 2026-12-07 web-art-director: spec written (3 revisions mid-run).
+  - 2026-12-07 lead: verified outline, done.
 
 ### WEB-018 Baseline QA audit
 - status: done
@@ -301,9 +303,9 @@
   - 2026-12-07 lead: verified (JSON, build, grep).
 
 ### WEB-020 Implement the redesign spec
-- status: proposed
+- status: claimed
 - role: web-design-engineer
-- claim: none
+- claim: web-design-engineer, run 1, 2026-12-07, tree: worktree from proto/elias-vent
 - mission: MSN-02
 - gate: G4
 - depends: WEB-017, WEB-018, WEB-019

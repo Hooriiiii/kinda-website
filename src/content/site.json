@@ -11,16 +11,16 @@
   "year": "2026",
   "nav": [
     {
-      "label": "Kinda Plugin",
-      "href": "/projects/kinda-plugin"
+      "label": "La vision",
+      "href": "/#vision"
     },
     {
-      "label": "Kinda News",
-      "href": "/projects/kinda-news"
+      "label": "Ce qu'on fait",
+      "href": "/#branches"
     },
     {
-      "label": "Manifeste",
-      "href": "/#about-alt"
+      "label": "Où on va",
+      "href": "/#ou-on-va"
     },
     {
       "label": "Écrire à KINDA",
@@ -29,20 +29,20 @@
   ],
   "footerNav": [
     {
-      "label": "Kinda Plugin",
-      "href": "/projects/kinda-plugin"
+      "label": "La vision",
+      "href": "/#vision"
     },
     {
-      "label": "Kinda Mini",
-      "href": "/projects/kinda-mini"
+      "label": "Ce qu'on fait",
+      "href": "/#branches"
     },
     {
-      "label": "Kinda News",
-      "href": "/projects/kinda-news"
+      "label": "Où on va",
+      "href": "/#ou-on-va"
     },
     {
-      "label": "Manifeste",
-      "href": "/#about-alt"
+      "label": "Questions",
+      "href": "/#questions"
     }
   ],
   "socials": [
@@ -141,7 +141,8 @@
         "Kinda Plugin · aujourd'hui",
         "Des raccourcis créatifs",
         "Peu de réglages, beaucoup de caractère"
-      ]
+      ],
+      "wall": "Le mur technique"
     },
     {
       "name": "Être vu",
@@ -151,7 +152,8 @@
         "Kinda News · aujourd'hui",
         "Toute la scène électro française",
         "Une place pour ceux qui arrivent"
-      ]
+      ],
+      "wall": "Le mur médiatique"
     },
     {
       "name": "Sortir",
@@ -161,7 +163,8 @@
         "Le label · demain",
         "Sortir et développer ses projets",
         "Utile quand l'artiste grandit"
-      ]
+      ],
+      "wall": "Le mur professionnel"
     },
     {
       "name": "Se rencontrer",
@@ -171,7 +174,8 @@
         "Le réseau · demain",
         "Artistes, labels, lieux, techniciens",
         "Les bonnes personnes au même endroit"
-      ]
+      ],
+      "wall": "Le mur relationnel"
     },
     {
       "name": "Jouer",
@@ -181,7 +185,8 @@
         "Les événements · demain",
         "Soirées, showcases, ateliers",
         "Face à un vrai public"
-      ]
+      ],
+      "wall": "Le mur de la scène"
     }
   ],
   "gallery": {
@@ -310,7 +315,7 @@
   ],
   "figure": {
     "value": "82,6 %",
-    "text": "des titres en ligne font moins de 1 000 écoutes.",
+    "label": "des titres en ligne font moins de 1 000 écoutes.",
     "source": "Cour des comptes, rapport sur le Centre national de la musique, janvier 2025"
   }
 }

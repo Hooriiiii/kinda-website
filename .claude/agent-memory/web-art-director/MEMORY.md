@@ -1,0 +1,2 @@
+- [Brand is light (Figma rules)](brand-is-light-figma-rules.md) — rose/pale flats, prune ink, Regular type, Surlignage signature; night only for one Lilt block
+- [Vitrine scope, few assets](vitrine-scope-few-assets.md) — one-page vision site, mailto team.at.kinda@gmail.com, Kinda Mini « Bientôt », no subpages
