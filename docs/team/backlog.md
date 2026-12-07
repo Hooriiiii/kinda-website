@@ -401,7 +401,7 @@
   - 2026-12-07 lead: created from WEB-022 open point (roadmap heading lost its mark).
 
 ### WEB-026 QA re-check of the redesign vs baseline
-- status: claimed
+- status: done
 - role: web-qa
 - claim: web-qa, run 2, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
@@ -411,6 +411,39 @@
 - ask: none
 - done when:
   - tests/redesign-2026-12-07.md compares every baseline check (Lighthouse x4, SEO, weight, contrast, English leftovers) and adds screenshots at 375/768/1440
-- evidence: none
+- evidence: tests/redesign-2026-12-07.md; e2e and contrast scripts shown failing first; Lighthouse mobile 100/100/100/69 LCP 1.3 s TBT 40 ms; desktop 100/100/100/69; dist 1.4 MB (was 3.6); axe serious/critical 0 at rest; no regression. G4 QA criteria pass; feel approval pending Théo and Tiphaine.
 - history:
   - 2026-12-07 lead: created from MSN-02 wave 3.
+  - 2026-12-07 web-qa run 2: re-check done.
+  - 2026-12-07 lead: verified files, done.
+
+
+### WEB-027 Polish after QA: hide inactive branch panels, light og:image, drop unused PNG and .woff, quality scripts
+- status: proposed
+- role: web-design-engineer + web-platform-engineer
+- claim: none
+- mission: MSN-02
+- gate: G5
+- depends: none
+- theo: none
+- ask: none
+- done when:
+  - axe color-contrast 0 at 1440 after scroll round-trip; og:image < 100 KB; no unused PNG in dist; woff2 only; `npm run check` and `npm run test` wired and failing on break cases
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-026 D1, D3–D5.
+
+### WEB-028 Manual keyboard, screen-reader and reduced-motion pass
+- status: proposed
+- role: web-qa
+- claim: none
+- mission: MSN-02
+- gate: G5
+- depends: none
+- theo: none
+- ask: none
+- done when:
+  - notes per audience, 0 blockers, reduced-motion screenshots
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-026.

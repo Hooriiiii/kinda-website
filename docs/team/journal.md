@@ -20,3 +20,4 @@
 - WEB-014 colour mock-ups (section 505:124): portal A, Kinda Plugin B in Lilt style.
 - WEB-015 rated 2/10 by Théo; WEB-016: Elias Vent template + KINDA DA on proto/elias-vent; Notion vision read (docs/research/notion-kinda-2026-12-07.md).
 - MSN-02 wave 2: WEB-020 merged (dec2d84); site is now the light one-page vitrine; review running.
+- MSN-02 wave 3: WEB-021 review, WEB-022/023 fixes merged (9fe00b7), WEB-026 QA re-check: no regression, G4 QA pass. Waiting for Théo/Tiphaine feel verdict.
