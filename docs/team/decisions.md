@@ -13,3 +13,7 @@
 ## W-003 Mock-ups in Figma before code (2026-12-07)
 
 - Théo: « Fait une maquette sur Figma dans un premier temps non ? » Wireframes (G2) and visual directions (G3) are made in Figma "🎀 Kinda", add-only, before G4 code.
+
+## W-004 Sitemap option B, Kinda Mini provisional page, languages (2026-12-07)
+
+- Théo chose (2026-12-07, question form): « B : portail + 2 sous-domaines » (kinda.xx portal, plugins.kinda.xx, news.kinda.xx, thin « KINDA › Plugin | News » bar); « Page provisoire » for Kinda Mini on 2026-12-20 at its final address, replaced after G3; « FR + EN plugins » (Kinda Plugin universe in FR and EN, Kinda News in French).

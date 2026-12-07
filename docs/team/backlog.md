@@ -3,7 +3,7 @@
 ## For Théo
 
 ### WEB-006 Valider le cadrage (G1) et choisir l'arborescence (G2)
-- status: proposed
+- status: waiting-theo
 - role: lead
 - claim: none
 - mission: MSN-01
@@ -16,6 +16,7 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from MSN-01.
+  - 2026-12-07 Théo: option « B : portail + 2 sous-domaines », Kinda Mini « Page provisoire », langues « FR + EN plugins » (W-004). Questions 3, 4, 6–12 of sitemap-options.md still open; G1 brief approval pending.
 
 ## Items
 
@@ -57,16 +58,16 @@
   - 2026-12-07 lead: verified, done.
 
 ### WEB-003 Write key copy for v1 pages
-- status: proposed
+- status: claimed
 - role: web-content
-- claim: none
+- claim: web-content, run 2, 2026-12-07, tree: main
 - mission: MSN-01
 - gate: G2
 - depends: WEB-002
 - theo: listen
 - ask: none
 - done when:
-  - content/ holds real copy for every v1 page of the recommended sitemap, 2–3 headline variants for home, plugins and news
+  - content/ holds real copy for every v1 page of the chosen sitemap (option B, W-004), 2–3 headline variants for home, plugins and news
 - evidence: none
 - history:
   - 2026-12-07 lead: created from MSN-01.
@@ -145,3 +146,18 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from WEB-002 delta.
+
+### WEB-010 Provisional Kinda Mini download page for 2026-12-20
+- status: proposed
+- role: web-platform-engineer
+- claim: none
+- mission: MSN-01
+- gate: none (exception W-004)
+- depends: WEB-003
+- theo: decide
+- ask: Outil d'e-mail et hébergement de l'installeur ? Nom de domaine ?
+- done when:
+  - one Astro page at the final plugins address (FR + EN), charter tokens, download behind e-mail with a separate unchecked newsletter box, legal notice and privacy pages; Lighthouse mobile ≥ 90; built and previewed, not published without Théo
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from W-004.

@@ -8,3 +8,9 @@
 - Team built (W-001..W-003). MSN-01 opened; WEB-001 and WEB-002 launched.
 - WEB-001 done (benchmark, 18 sites). WEB-002 done (brief, options A/B, recommandation A, 12 questions). WEB-007/008/009 proposed.
 - Figma OAuth pending on Théo.
+
+## 2026-12-07 session 2
+
+- Théo (form): option B, Kinda Mini provisional page, FR + EN plugins (W-004). WEB-010 proposed.
+- WEB-003 run 1 stopped by the session restart with no output; relaunched as run 2.
+- Figma OAuth still pending.
