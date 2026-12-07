@@ -34,3 +34,8 @@
 - Théo (2026-12-07): « A c'est cool. B pour kinda plugin et fait qu'il fit avec le desig de Kinda mini lilt. »
 - Portal and Kinda News: ambiance A (pink, simple: large rose flats, few elements, music as the central object), charter colours (rose-50/100/500, prune-900 text).
 - Kinda Plugin: ambiance B (LED / dot matrix) built on the Kinda Mini Lilt interface: night prune #2a0a1b background, glowing pink "Goutte" lights (component 439:4), Logo KINDA (413:1926), uppercase Archivo Narrow labels. G3 becomes one direction per universe, shown as colour mock-ups for Théo and Tiphaine.
+
+## W-008 Follow the Figma brandboard (2026-12-07)
+
+- Théo (2026-12-07): « et il faut suivre le branding qui est mis en place dans le figma ».
+- The Figma brandboard (🎨 Marque · Brandboard) is the source of truth for the site: light brand (pale and rose backgrounds, prune ink text, mauve navigation), prune nuit only for rare dark surfaces, Archivo Narrow Regular with KINDA/* text styles, brand components (logos, licorne, étoile, surlignage, étiquette, carte). Rules and assets: design/brand/brand-figma.md, public/brand/. Refines W-007: the Lilt night look is kept only where the brand already uses it (Kinda Plugin LED).
