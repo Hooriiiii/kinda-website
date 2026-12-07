@@ -267,7 +267,7 @@
   - 2026-12-07 lead: created from MSN-02.
 
 ### WEB-018 Baseline QA audit
-- status: claimed
+- status: done
 - role: web-qa
 - claim: web-qa, run 1, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
@@ -277,9 +277,11 @@
 - ask: none
 - done when:
   - tests/baseline-2026-12-07.md: build, leftover English, Lighthouse mobile+desktop, SEO basics, weight, contrast
-- evidence: none
+- evidence: tests/baseline-2026-12-07.md; tests/baseline-dist-checks.mjs (exits non-zero on current dist, 12 failures); tests/lighthouse/*.json. Home mobile perf 78 / a11y 98 / TBT 950 ms; project page mobile LCP 5.0 s (606 KB PNG); 3.1 MB PNG; no focus-visible; English leftovers in Principles and 404.
 - history:
   - 2026-12-07 lead: created from MSN-02.
+  - 2026-12-07 web-qa: baseline measured.
+  - 2026-12-07 lead: verified files and checker exit code, done.
 
 ### WEB-019 Copy and editorial pass on the template
 - status: claimed
