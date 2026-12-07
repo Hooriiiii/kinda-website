@@ -234,3 +234,19 @@
 - history:
   - 2026-12-07 Théo: « A c'est cool. B pour kinda plugin et fait qu'il fit avec le desig de Kinda mini lilt. »
   - 2026-12-07 lead: built portal and Kinda Plugin home in colour.
+
+### WEB-016 Prototype v2 on the Elias Vent Astro template (MIT, Startfrom) with KINDA art direction
+- status: waiting-theo
+- role: lead (branch proto/elias-vent)
+- claim: lead, 2026-12-07, tree: proto/elias-vent
+- mission: MSN-01
+- gate: G4
+- depends: W-007
+- theo: decide
+- ask: Le rendu v2 (http://localhost:4321) te plaît-il ? Qu'est-ce qu'on change ?
+- done when:
+  - template code reviewed (no install scripts, no eval); Google Analytics, Vercel analytics and vendor badge removed; KINDA tokens (nuit #2a0a1b, rose charter, Archivo Narrow), KINDA visuals exported from Figma section 511:218, French copy from content/ and the Notion vision; npm run build passes; Théo's verdict quoted
+- evidence: build OK (6 pages); checked in Chrome (hero carousel, services with 5 verbs). Notion notes in docs/research/notion-kinda-2026-12-07.md.
+- history:
+  - 2026-12-07 Théo: « le rendu est un 02/10 » for WEB-015; « je veux que tu me propose des template astro et que tu ailles juste rajouter notre D.A. »; chose « Elias Vent (Recommandé) »; « va sur notion de Kinda pour du contexte pour le contenu, et édito ».
+  - 2026-12-07 lead: WEB-015 (proto/g4) superseded by this item.
