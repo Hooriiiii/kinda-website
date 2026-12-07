@@ -1,10 +1,10 @@
 ---
 // Based on the Elias Vent Astro template (MIT, Alex Prokhorov / Startfrom), see LICENSE-elias-vent-template.
-// KINDA: no analytics, no vendor badge, French, Archivo Narrow, KINDA logo.
+// KINDA: no analytics, no vendor badge, French, Archivo Narrow (KINDA/* styles), light brand.
 import "@fontsource/archivo-narrow/400.css";
 import "@fontsource/archivo-narrow/500.css";
 import "@fontsource/archivo-narrow/600.css";
-import "@fontsource/archivo-narrow/700.css";
+import font400 from "@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2?url";
 import "../styles/global.css";
 import { site } from "../lib/site";
 
@@ -12,8 +12,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const defaultTitle = `${site.name} · ${site.role}`;
-const { title = defaultTitle, description = site.description } = Astro.props;
+const { title = site.seo.home.title, description = site.seo.home.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/kinda/kinda.png", Astro.site);
 ---
@@ -25,8 +24,9 @@ const ogImage = new URL("/kinda/kinda.png", Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/kinda-logo.svg" />
-    <meta name="theme-color" content="#2a0a1b" />
+    <meta name="theme-color" content="#fff7fa" />
     <meta name="robots" content="noindex" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -35,6 +35,8 @@ const ogImage = new URL("/kinda/kinda.png", Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <slot name="head" />
   </head>
   <body>
     <slot />

@@ -1,48 +1,38 @@
-// Behaviour for Services.astro (moved out of the component so the Astro and Next builds share it).
+// Behaviour for Services.astro (five walls -> five branches).
 import { onScrollFrame, scrollToY } from "../lib";
 
-// Services switcher: the tall wrapper pins a 100vh stage; scroll progress
-// selects the service (index = floor(p * n * 0.999)). Clicking a name
-// smooth-scrolls to that service's slice, so scroll stays the source of truth.
+// >= 810 px the wrapper is --n x 60vh tall and pins a stage; scroll progress
+// selects the branch. Clicking a name scrolls to that branch's slice, so scroll
+// stays the source of truth. Below 810 px nothing pins: the Cartes stack.
 const el = document.querySelector<HTMLElement>("[data-services]");
 if (el) {
-  const captions: string[][] = JSON.parse(el.dataset.captions || "[]");
-  const n = captions.length;
+  const wide = window.matchMedia("(min-width: 810px) and (min-height: 641px)");
   const names = Array.from(el.querySelectorAll<HTMLElement>("[data-name]"));
-  const imgs = Array.from(el.querySelectorAll<HTMLImageElement>(".services-image img"));
-  const caps = el.querySelector<HTMLElement>("[data-caps]")!;
-  const fill = el.querySelector<HTMLElement>("[data-fill]")!;
-  const counter = el.querySelector<HTMLElement>("[data-counter]")!;
+  const panels = Array.from(el.querySelectorAll<HTMLElement>("[data-branch]"));
+  const fill = el.querySelector<HTMLElement>("[data-fill]");
+  const counter = el.querySelector<HTMLElement>("[data-counter]");
+  const n = panels.length;
   let idx = 0;
   const apply = (i: number) => {
     if (i === idx) return;
     idx = i;
-    names.forEach((nm, k) => (nm.style.color = k === i ? "var(--white)" : "var(--white-60)"));
-    imgs.forEach((im, k) => im.classList.toggle("is-on", k === i));
-    caps.replaceChildren(
-      ...captions[i].map((c) => {
-        const p = document.createElement("p");
-        p.className = "body";
-        p.textContent = c;
-        return p;
-      })
-    );
-    caps.classList.remove("is-in");
-    void caps.offsetWidth;
-    caps.classList.add("is-in");
-    fill.style.width = `${((i + 1) / n) * 100}%`;
-    counter.textContent = String(i + 1).padStart(2, "0");
+    names.forEach((nm, k) => nm.classList.toggle("is-active", k === i));
+    panels.forEach((p, k) => p.classList.toggle("is-active", k === i));
+    if (fill) fill.style.transform = `scaleX(${(i + 1) / n})`;
+    if (counter) counter.textContent = String(i + 1).padStart(2, "0");
   };
-  onScrollFrame(() => {
+  const progress = () => {
     const rect = el.getBoundingClientRect();
     const total = Math.max(el.offsetHeight - window.innerHeight, 1);
-    const p = Math.min(Math.max(-rect.top, 0), total) / total;
-    apply(Math.max(0, Math.min(n - 1, Math.floor(p * n * 0.999))));
+    return { rect, total, p: Math.min(Math.max(-rect.top, 0), total) / total };
+  };
+  onScrollFrame(() => {
+    if (!wide.matches) return;
+    apply(Math.max(0, Math.min(n - 1, Math.floor(progress().p * n * 0.999))));
   });
   names.forEach((nm, i) =>
     nm.addEventListener("click", () => {
-      const rect = el.getBoundingClientRect();
-      const total = Math.max(el.offsetHeight - window.innerHeight, 1);
+      const { rect, total } = progress();
       scrollToY(window.scrollY + rect.top + ((i + 0.5) / n) * total);
     })
   );

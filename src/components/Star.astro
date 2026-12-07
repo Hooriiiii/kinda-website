@@ -1,0 +1,17 @@
+---
+// Élément / Étoile, from public/brand/etoile-pale.svg, coloured by currentColor. Always decorative.
+import raw from "../../public/brand/etoile-pale.svg?raw";
+
+interface Props {
+  size?: number;
+  rotate?: number;
+  class?: string;
+  style?: string;
+}
+const { size, rotate = 0, class: className, style = "" } = Astro.props;
+const svg = raw
+  .replace(/<svg[^>]*>/, '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">')
+  .replace(/fill="#FFF7FA"/gi, 'fill="currentColor"');
+const sizing = size ? `width:${size}px;height:${size}px;` : "";
+---
+<span class={className} aria-hidden="true" style={`${sizing}rotate:${rotate}deg;${style}`} set:html={svg} />

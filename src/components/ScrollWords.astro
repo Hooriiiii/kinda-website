@@ -1,12 +1,80 @@
 ---
-// Line-by-line scroll reveal: text split into word spans (see scripts/reveal.ts).
+// Word-by-word reveal (see scripts/reveal.ts). `mark` lists phrases of `text`
+// to wrap in the KINDA Surlignage (<mark class="surlignage">), drawn once the
+// words are revealed (scripts/fx/surlignage.ts). `load` reveals on page load
+// (hero) instead of on scroll.
+import { fr } from "./typo";
+
 interface Props {
-  as?: "h1" | "h2" | "h3" | "h4" | "p";
+  as?: "h1" | "h2" | "h3" | "p";
   class?: string;
-  style?: string;
+  id?: string;
   text: string;
+  mark?: string[];
+  load?: boolean;
 }
-const { as: Tag = "h2", class: className, style, text } = Astro.props;
-const words = text.split(" ");
+const { as: Tag = "h2", class: className, id, text, mark = [], load = false } = Astro.props;
+
+type Seg = { text: string; mark: boolean };
+const segs: Seg[] = [];
+let rest = fr(text.trim());
+while (rest.length) {
+  let best = -1;
+  let phrase = "";
+  for (const m of mark) {
+    const i = rest.indexOf(m);
+    if (i >= 0 && (best < 0 || i < best)) {
+      best = i;
+      phrase = m;
+    }
+  }
+  if (best < 0) {
+    segs.push({ text: rest, mark: false });
+    break;
+  }
+  if (best > 0) segs.push({ text: rest.slice(0, best), mark: false });
+  segs.push({ text: phrase, mark: true });
+  rest = rest.slice(best + phrase.length);
+}
+
+// Words are inline-blocks (they blur and lift). A token glued to the previous
+// one with no space (punctuation after a mark, « : » after a no-break space)
+// stays inline, so the line can never break inside the glue.
+let n = 0;
+let prevSpace = true;
+type Tok = { space: boolean; t: string; i: number; glued: boolean };
+const tokens = (s: string): Tok[] =>
+  s
+    .split(/( +)/)
+    .filter(Boolean)
+    .map((t) => {
+      if (/^ +$/.test(t)) {
+        prevSpace = true;
+        return { space: true, t: " ", i: 0, glued: false };
+      }
+      const tok = { space: false, t, i: n++, glued: !prevSpace || t.startsWith(" ") };
+      prevSpace = false;
+      return tok;
+    });
+const parts = segs.map((s) => ({ mark: s.mark, toks: tokens(s.text), tail: [] as Tok[] }));
+// Punctuation glued to the end of a mark (« qui émergent : ») moves into a
+// no-wrap group with the mark, so it can never start the next line.
+parts.forEach((p, k) => {
+  const next = parts[k + 1];
+  if (p.mark && next && next.toks[0] && !next.toks[0].space && next.toks[0].glued) p.tail.push(next.toks.shift()!);
+});
+const base = load ? "sw-load" : "sw";
+const cls = (k: Tok) => (k.glued ? `${base} sw-inline` : base);
+const styleOf = (k: Tok) => (load ? `--i:${k.i}` : undefined);
 ---
-<Tag class={className} style={style}>{words.map((w, i) => <span><span class="sw">{w}</span>{i < words.length - 1 ? " " : ""}</span>)}</Tag>
+<Tag class={className} id={id}>{parts.map((p) =>
+  p.mark ? (
+    p.tail.length ? (
+      <span class="nowrap"><mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)} style={styleOf(k)}>{k.t}</span>))}</mark>{p.tail.map((k) => <span class={cls(k)} style={styleOf(k)}>{k.t}</span>)}</span>
+    ) : (
+      <mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)} style={styleOf(k)}>{k.t}</span>))}</mark>
+    )
+  ) : (
+    p.toks.map((k) => (k.space ? " " : <span class={cls(k)} style={styleOf(k)}>{k.t}</span>))
+  )
+)}</Tag>

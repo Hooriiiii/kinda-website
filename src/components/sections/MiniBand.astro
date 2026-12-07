@@ -1,0 +1,37 @@
+---
+// Kinda Mini band: the only night block on the site and its one real visual (the Lilt interface).
+// « Bientôt » (W-010), no download button until the download exists.
+import { getCollection } from "astro:content";
+import ScrollFade from "../ScrollFade.astro";
+import { fr } from "../typo";
+
+const mini = (await getCollection("projects")).find((p) => p.id === "kinda-mini");
+const d = mini?.data;
+const widths = [480, 800, 1200];
+const srcset = (ext: string) => widths.map((w) => `/kinda/kinda-mini-${w}.${ext} ${w}w`).join(", ");
+const sizes = "(min-width: 1200px) 680px, (min-width: 810px) 92vw, 100vw";
+---
+{d && (
+  <section class="section" data-surface="night" aria-labelledby="mini-title">
+    <div class="container mini-grid">
+      <div class="mini-text">
+        <div class="mini-tags">
+          <span class="etiquette">Kinda Plugin</span>
+          <span class="etiquette etiquette--fill">{d.year}</span>
+        </div>
+        <h2 id="mini-title" class="h2">{d.title}</h2>
+        <p class="corps mini-overview">{fr(d.overview)}</p>
+        <p class="label mini-format">{d.timeline}</p>
+      </div>
+      <div class="mini-media">
+        <ScrollFade>
+          <picture>
+            <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+            <source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
+            <img src="/kinda/kinda-mini-1200.webp" alt={d.coverAlt} width="1200" height="818" loading="lazy" decoding="async" />
+          </picture>
+        </ScrollFade>
+      </div>
+    </div>
+  </section>
+)}

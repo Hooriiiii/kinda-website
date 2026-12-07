@@ -1,0 +1,18 @@
+---
+// KINDA bubble logo, inlined from public/brand/logo-kinda-rose.svg so its colour
+// follows `currentColor` (rose on pale, pâle on rose). Decorative unless `title` is given.
+import raw from "../../public/brand/logo-kinda-rose.svg?raw";
+
+interface Props {
+  title?: string;
+  class?: string;
+}
+const { title, class: className } = Astro.props;
+const inner = raw
+  .replace(/^[\s\S]*?<svg[^>]*>/, "")
+  .replace(/<\/svg>\s*$/, "")
+  .replace(/fill="#FD8BC3"/gi, 'fill="currentColor"');
+const a11y = title ? `role="img" aria-labelledby="logo-title"` : `aria-hidden="true" focusable="false"`;
+const body = (title ? `<title id="logo-title">${title}</title>` : "") + inner;
+---
+<span class={className} set:html={`<svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg" ${a11y}>${body}</svg>`} />

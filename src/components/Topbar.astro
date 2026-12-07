@@ -1,29 +1,23 @@
 ---
+// Pale sticky bar: KINDA logo, section anchors, « Écrire à KINDA » ghost pill.
+// The current section is set by scripts/fx/topbar.ts (prune + underline, not colour alone).
 import { site } from "../lib/site";
-import Icon from "./Icon.astro";
-// The link for the current page is white, the rest sit at 60% (Framer current-page link style).
-// Pages pass their own path ("/", "/404", "/projects/<slug>"), without the trailing slash.
-interface Props {
-  path: string;
-}
-const { path } = Astro.props;
-const isCurrent = (href: string) => href === path;
+import Logo from "./Logo.astro";
+
+// The last nav entry (« Écrire à KINDA » -> #contact) is the pill; the others are anchor links.
+const links = site.nav.slice(0, -1);
+const cta = site.nav[site.nav.length - 1];
 ---
 <header class="topbar" data-topbar>
   <div class="topbar-bar container">
-    <div class="topbar-logo">
-      <a href="/" class="body" style="color: var(--white)">{site.name}</a>
-      <p class="body muted">{site.role}</p>
-    </div>
+    <a href="/#top" class="topbar-logo"><Logo title={site.name} /></a>
     <nav class="topbar-links" aria-label="Principale">
-      {site.nav.map((l) => <a class:list={["body-sb", { "is-current": isCurrent(l.href) }]} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>)}
+      {links.map((l) => <a class="topbar-link" href={l.href} data-anchor={l.href.split("#")[1]}>{l.label}</a>)}
+      <a class="btn btn--ghost btn--sm" href={cta.href}><span class="btn-label">{cta.label}</span></a>
     </nav>
-    <button type="button" class="topbar-menu" aria-label="Ouvrir le menu" aria-expanded="false" data-menu-btn>
-      <span class="topbar-icon" data-icon-open><Icon name="menu" size={24} stroke={1} /></span>
-      <span class="topbar-icon" data-icon-close style="opacity: 0"><Icon name="x" size={24} stroke={1} /></span>
-    </button>
+    <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="menu-mobile" data-menu-btn data-open={site.ui.menu.open} data-close={site.ui.menu.close}>{site.ui.menu.open}</button>
   </div>
-  <nav class="topbar-mobile" aria-label="Mobile" aria-hidden="true" data-mobile-nav>
-    {site.nav.map((l) => <a class:list={["h3", { "is-current": isCurrent(l.href) }]} href={l.href} tabindex="-1">{l.label}</a>)}
+  <nav id="menu-mobile" class="topbar-mobile" aria-label="Menu" data-mobile-nav>
+    {site.nav.map((l) => <a href={l.href} data-anchor={l.href.split("#")[1]} tabindex="-1">{l.label}</a>)}
   </nav>
 </header>

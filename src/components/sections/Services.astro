@@ -1,33 +1,49 @@
 ---
+// Five walls -> five branches (#branches), on soft. Text only.
+// Phone: five Cartes stacked, each under its own H3. >= 810 px: the stage pins,
+// scroll picks the branch (scripts/fx/services.ts), names on the left, one Carte on the right.
 import { site } from "../../lib/site";
+import ScrollWords from "../ScrollWords.astro";
+import { fr } from "../typo";
+
 const services = site.services;
 const n = services.length;
 const pad = (v: number) => String(v).padStart(2, "0");
+// Section H2: no dedicated key yet, the nav label is the nearest (« Ce qu'on fait »).
+const heading = site.nav.find((l) => l.href.endsWith("#branches"))?.label ?? "";
+const isToday = (s: string) => /aujourd/i.test(s);
 ---
-<section class="services container">
-  <div id="servicesScroll" class="services-scroll" data-services data-captions={JSON.stringify(services.map((s) => s.captions))}>
-    <div class="services-switcher">
-      <div class="services-top">
-        <p class="body" style="color: var(--grey)">CE QU'ON FAIT</p>
-        <p class="caption"><span data-counter>01</span> / {pad(n)}</p>
+<section id="branches" class="section" data-surface="soft" aria-labelledby="branches-title">
+  <div class="container branches-scroll" style={`--n: ${n}`} data-services>
+    <div class="branches-stage">
+      <div class="branches-head">
+        <ScrollWords as="h2" id="branches-title" class="h2" text={heading} />
       </div>
-      <div class="services-middle">
-        <div class="services-names">
+      <div class="branches-body">
+        <ol class="branches-names" aria-hidden="true">
           {services.map((s, i) => (
-            <h2 class="h2 balance services-name" style={`color: ${i === 0 ? "var(--white)" : "var(--white-60)"}`} data-name={i}>{s.name}</h2>
+            <li class:list={[{ "is-active": i === 0 }]} data-name={i}>
+              <mark class="surlignage">{s.name}</mark>
+            </li>
+          ))}
+        </ol>
+        <div class="branches-panels">
+          {services.map((s, i) => (
+            <article class:list={["branch", { "is-active": i === 0 }]} data-branch={i}>
+              <h3 class="h3 branch-name">{s.name}</h3>
+              <div class="carte--pleine branch-card" data-surface="rose">
+                <span class:list={["etiquette", { "etiquette--fill": isToday(s.captions[0]) }]}>{s.captions[0]}</span>
+                {s.wall && <p class="branch-wall">{s.wall}</p>}
+                <p class="branch-title">{fr(s.captions[1])}</p>
+                <p class="branch-text">{fr(s.captions[2])}</p>
+              </div>
+            </article>
           ))}
         </div>
-        <div class="services-detail">
-          <div class="services-image">
-            {services.map((s, i) => <img class={i === 0 ? "is-on" : undefined} src={s.image} alt={s.alt} loading="lazy" />)}
-          </div>
-          <div class="services-captions" data-caps>
-            {services[0].captions.map((c) => <p class="body">{c}</p>)}
-          </div>
-        </div>
       </div>
-      <div class="services-progress">
-        <div class="services-fill" style={`width: ${(1 / n) * 100}%`} data-fill></div>
+      <div class="branches-meta" aria-hidden="true">
+        <p class="branches-counter"><span data-counter>01</span> / {pad(n)}</p>
+        <div class="branches-progress"><div class="branches-fill" style={`transform: scaleX(${1 / n})`} data-fill></div></div>
       </div>
     </div>
   </div>

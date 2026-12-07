@@ -1,9 +1,21 @@
 ---
+// Ticker band at the foot of the hero (rose). Items come from `site.ticker`,
+// split on « · »; the separators become pâle stars. Decorative (the same words are on the page).
 import { site } from "../../lib/site";
+import Star from "../Star.astro";
+const items = site.ticker.split("·").map((s) => s.trim()).filter(Boolean);
 ---
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" style="animation-duration: 48s" data-ticker>
-    <span class="ticker-text">{site.ticker}</span>
-    <span class="ticker-text">{site.ticker}</span>
+  <div class="ticker-track">
+    {[0, 1].map(() => (
+      <div class="ticker-group">
+        {items.map((t) => (
+          <>
+            <span class="ticker-item">{t}</span>
+            <Star class="ticker-star" />
+          </>
+        ))}
+      </div>
+    ))}
   </div>
 </div>

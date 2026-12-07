@@ -1,29 +1,27 @@
 ---
+// Aujourd'hui / Demain (#ou-on-va), on pale. Each row carries an Étiquette
+// (word + style, never colour alone). The row gap tightens on hover / focus (CSS).
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
+import { fr } from "../typo";
+const isToday = (y: string) => /aujourd/i.test(y);
 ---
-<section class="awards container" data-awards>
-  <div class="awards-card">
-    <ScrollWords as="h2" class="h2 balance" text="Où on va" />
-    <div class="awards-rows">
-      {site.awards.map((r, i) => (
-        <>
-          {i > 0 && <div class="divider" aria-hidden="true"></div>}
-          <div class="award-row" data-row={i}>
-            <p class="body award-year">{r.year}</p>
-            <div class="award-right">
-              <h4 class="h4 balance">{r.project}</h4>
-              <p class="body muted">{r.award}</p>
-            </div>
-            <div class="award-preview"><img src={r.cover} alt={r.alt} loading="lazy" /></div>
+<section id="ou-on-va" class="section" data-surface="pale" aria-labelledby="ou-on-va-title">
+  <div class="container roadmap-grid">
+    <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text="Où on va" mark={["on va"]} />
+    <ul class="roadmap-rows">
+      {site.awards.map((r) => (
+        <li class="roadmap-row">
+          <p><span class:list={["etiquette", { "etiquette--fill": isToday(r.year) }]}>{r.year}</span></p>
+          <div>
+            <h3 class="h3">{r.project}</h3>
+            <p class="body roadmap-text">{fr(r.award)}</p>
           </div>
-        </>
+        </li>
       ))}
-    </div>
-  </div>
-  <div class="award-cursor" aria-hidden="true" data-cursor>
-    <div class="award-cursor-inner">
-      {site.awards.map((r) => <img src={r.cover} alt="" loading="lazy" />)}
+    </ul>
+    <div class="roadmap-aside">
+      <img src="/brand/licorne-rose.webp" alt="" width="261" height="297" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>

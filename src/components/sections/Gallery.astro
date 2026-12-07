@@ -1,13 +1,29 @@
 ---
+// Statement on rose (« Le talent ne manque pas. La place, si. ») and its proof:
+// the one sourced figure (W-010), always shown with its source.
+// The final value is in the HTML; scripts/fx/figure.ts counts up to it once.
 import { site } from "../../lib/site";
-const { gallery } = site;
+import ScrollWords from "../ScrollWords.astro";
+import Star from "../Star.astro";
+import { fr } from "../typo";
+const { gallery, figure } = site;
+const statement = `${gallery.heading.trim()} ${gallery.headingMuted.trim()}`;
+const stars = [
+  { size: 30, rotate: 18, style: "top:12%;left:7%;--dur:10s", desk: true },
+  { size: 20, rotate: -12, style: "top:22%;right:10%;--dur:8s", desk: true },
+  { size: 40, rotate: -22, style: "bottom:16%;left:12%;--dur:11s", desk: true },
+  { size: 18, rotate: 10, style: "top:8%;right:30%;--dur:9s", desk: true },
+];
 ---
-<section id="work" class="gallery">
-  <div class="gallery-pin">
-    <div class="og-root" data-orbit data-images={JSON.stringify(gallery.images)}>
-      <div class="og-layer" data-layer></div>
-      <div class="og-glow" aria-hidden="true" data-glow></div>
-    </div>
-    <h2 class="h2 balance gallery-heading">{gallery.heading}<span class="muted">{gallery.headingMuted}</span></h2>
+<section class="section statement" data-surface="rose" aria-labelledby="statement-title">
+  {stars.map((s) => <Star class={`star float${s.desk ? " star--desk" : ""}`} size={s.size} rotate={s.rotate} style={s.style} />)}
+  <img class="statement-licorne" src="/brand/licorne-contour-pale.webp" alt="" width="269" height="297" loading="lazy" decoding="async" />
+  <div class="container statement-inner">
+    <ScrollWords as="h2" id="statement-title" class="display statement-title" text={statement} mark={["La place"]} />
+    <figure class="figure">
+      <p class="figure-value" data-count={figure.value}>{figure.value}</p>
+      <p class="corps figure-label">{fr(figure.label)}</p>
+      <figcaption>{fr(`Source : ${figure.source}`)}</figcaption>
+    </figure>
   </div>
 </section>
