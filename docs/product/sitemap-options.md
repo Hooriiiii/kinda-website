@@ -1,165 +1,134 @@
-# Arborescence du site KINDA : deux options (porte G2)
+# Arborescence du site KINDA (porte G2)
 
-- Item : WEB-002 · mission MSN-01 · rôle `web-product` · rédigé le 2026-12-07
-- À lire avec [`brief.md`](brief.md) (publics, périmètre, priorités, critères des portes).
-- Statut : **Théo choisit** (question 2 en fin de document). Le nom de domaine n'est pas encore choisi : il est écrit `kinda.xx` partout.
-- Aucun benchmark n'existait dans `docs/research/` au moment de la rédaction (WEB-001 en cours) : les arguments de référencement ci-dessous sont des avis courants du métier, **à vérifier** par `web-researcher`, pas des chiffres.
+- Items : WEB-002 (deux options), **WEB-011 (option B révisée après W-005)** · mission MSN-01 · rôle `web-product` · révisé le 2026-12-07
+- À lire avec [`brief.md`](brief.md) (publics, règle W-005, périmètre, priorités, critères des portes).
+- **Décidé** : option B, « portail + 2 sous-domaines » (Théo, 2026-12-07, W-004) ; page de Kinda Mini construite avant G3 à son adresse définitive (W-004) ; FR partout, EN pour l'univers des plugins (W-004) ; le site est le point d'entrée des partenaires, jamais un document de travail (W-005).
+- Le nom de domaine n'est pas encore choisi : il est écrit `kinda.xx` partout.
+- Ce document est interne : les colonnes « v1 / plus tard » portent des dates pour l'équipe. **Aucune de ces dates ne passe sur le site** (brief, § 2).
 
 ## Le problème à résoudre
 
-KINDA a deux marques actives qui ne parlent pas au même public :
+KINDA a deux marques actives qui ne parlent pas au même public : **Kinda Plugin** (des outils pour Léo, un producteur, vendables « dans le monde entier ») et **Kinda News** (l'actu électro et festivals pour Camille, en France, sur Instagram `@kindanewsfrance`). Leur force est d'être liées : « le média est le canal de distribution des outils » (dossier, résumé).
 
-- **Kinda Plugin** vend (bientôt) des outils à Léo, un producteur, **dans le monde entier** (dossier : « vendables dans le monde entier »).
-- **Kinda News** informe Camille, une festivalière, **en France**, et vit sur Instagram (`@kindanewsfrance`).
-
-Et pourtant, la force de KINDA est précisément qu'elles sont liées : « le média est le canal de distribution des outils » (dossier, résumé). La question n'est donc pas seulement « une adresse ou deux », mais : **comment rendre les deux univers impossibles à confondre tout en laissant voir qu'ils sont la même maison ?**
-
-Les deux options ci-dessous ont été pensées séparément ; chacune se suffit à elle-même.
+Depuis W-005, une troisième contrainte passe devant : **la première personne qui ouvre le site est un partenaire que Théo vient de rencontrer**. Il doit comprendre KINDA en entier, voir que ça existe, sentir où ça va, et pouvoir écrire, sans qu'on lui montre comment l'équipe s'organise.
 
 ---
 
-## Option A : un seul site, deux univers sous l'enseigne KINDA
+## Option B, retenue : un portail KINDA et deux univers (révisée après W-005)
 
-**L'idée.** Un seul domaine, `kinda.xx`. L'accueil raconte KINDA et ouvre deux portes. Kinda Plugin vit sous `/plugins`, Kinda News sous `/news`. Chaque univers a sa page d'entrée, sa sous-navigation et son propre traitement visuel **dans la même charte** (à inventer en G3 : par exemple, l'un plutôt « studio », l'autre plutôt « matrice LED »). Le visiteur sait toujours dans quel univers il est, et passe de l'un à l'autre en un clic.
+**L'idée.** Trois adresses. Le **portail** `kinda.xx` est l'adresse que Théo donne : il dit qui est KINDA et où KINDA va, et ouvre deux portes. Deux univers qui tiennent seuls : `plugins.kinda.xx` (Kinda Plugin, en français et en anglais) et `news.kinda.xx` (Kinda News, en français). Un producteur qui arrive d'un forum sur Kinda Mini ne voit que l'univers des plugins ; une festivalière qui arrive d'Instagram ne voit que le média ; un partenaire qui passe de l'un à l'autre reconnaît la même maison grâce à une barre fine « KINDA › Plugin | News » en haut de chaque page.
 
-**Navigation principale** : `Kinda Plugin` · `Kinda News` · `KINDA` (à propos) · `Contact`. Pied de page : presse, artistes, mentions légales, confidentialité, Instagram.
+**Comment lire les rôles ci-dessous.** Chaque rôle est écrit depuis l'extérieur : ce que le visiteur voit et comprend, jamais ce que l'équipe prépare. La colonne « preuve » ne contient que ce qui peut être montré publiquement (brief, § 2).
 
-### Pages
+### Portail `kinda.xx` : la page des partenaires
 
-| URL | Page | Public | Rôle (ce que le visiteur doit comprendre ou faire) | Action principale | Preuve nécessaire | v1 / plus tard |
+| URL | Page | Public | Rôle (ce que le visiteur voit et comprend) | Action principale | Preuve publique | v1 / plus tard (interne) |
 |---|---|---|---|---|---|---|
-| `/` | Accueil | Tous (Léo d'abord) | Comprendre KINDA en une lecture : un écosystème pour les artistes qui émergent, trois murs (outil, visibilité, accès au marché), deux branches actives qui se renforcent, trois qui arrivent ; choisir sa porte | Aller vers Kinda Mini (la seule chose à prendre aujourd'hui) ; Kinda News en porte de même rang visuel | Kinda Mini réel (capture, son) ; derniers posts de Kinda News ; l'équipe nommée | v1 |
-| `/plugins` | Kinda Plugin (entrée) | Léo | Comprendre la promesse « un son qui te ressemble, en quelques secondes » et la gamme (aujourd'hui un plugin gratuit, un payant annoncé pour septembre 2027) | Ouvrir la page de Kinda Mini | Démo avant/après ; principe « un problème, une interaction, une transformation reconnaissable » | v1 |
-| `/plugins/kinda-mini` | Kinda Mini | Léo | Entendre ce que fait le plugin, savoir s'il tourne chez lui, le télécharger | **Télécharger** (e-mail, case newsletter séparée et non cochée) | Démo audio avant/après ; formats (VST3, AU), systèmes (macOS signé ; Windows en bêta non signée au lancement, d'après le dossier) ; capture de l'interface de Tiphaine | v1 (ou page provisoire dès le 2026-12-20, voir brief §3) |
-| `/plugins/kinda-mini/merci` | Confirmation | Léo | Savoir que le lien arrive par e-mail (ou le recevoir ici), savoir installer | Répondre au test d'intention d'achat | Instructions d'installation ; adresse de support | v1 |
-| `/plugins/concepts` | Test d'intention d'achat | Léo | Écouter les trois concepts (PATINA, FLIP, BLOOM, noms de travail) et choisir | Répondre « Tu peux en acheter un seul à 29 €, lequel ? » + e-mail pour être prévenu | Une démo par concept | v1, **temporaire** (2026-12-20 au 2027-01-17), puis retirée |
-| `/plugins/[plugin]` | Page d'un plugin payant | Léo | Comprendre, entendre, acheter | Acheter (paiement Paddle) | Démo ; prix ; licence perpétuelle ; compatibilité ; manuel | Plus tard (2027-09-15) |
-| `/plugins/licence`, `/plugins/support` | Licences, support, remboursement | Léo client | Retrouver sa licence, réinstaller, obtenir de l'aide | Retrouver sa licence | Conditions claires ; contact | Plus tard (avec la boutique, avril-mai 2027) |
-| `/news` | Kinda News (entrée) | Camille | Comprendre ce qu'est Kinda News (l'actu électro et festivals en France, prise à la source, et les artistes qui arrivent avant tout le monde), voir qu'il est vivant | **Suivre `@kindanewsfrance`** | Derniers posts avec leur crédit photo ; la ligne (« jamais les visuels des autres médias ») ; comment travaille le robot, relu par un humain | v1 |
-| `/news/le-fauteuil-rose` | Le fauteuil rose | Camille, Nadia | Comprendre le format d'interview (un invité, on parle de la personne ; « Qui es-tu ? » ; « Tu connais qui ? ») | Regarder un épisode (après le pilote de janvier 2027) ; avant : suivre sur Instagram | Le décor réel (fond rose, fauteuil) ; un épisode | v1 en annonce (section de `/news`), page propre après le pilote |
-| `/news/articles/[slug]`, `/news/archives` | Articles et archives | Camille | Lire l'actu sur le site | Lire l'article suivant / suivre | Source citée, crédit photo, mention IA si nécessaire | Plus tard (octobre-novembre 2027) |
-| `/news/artistes/[slug]` | Page d'un artiste émergent | Camille, Nadia | Découvrir un artiste repéré par KINDA | Écouter l'artiste (lien sortant) | Citations dans la mémoire du robot ; liens officiels | Plus tard (octobre-novembre 2027) |
-| `/artistes` | KINDA et les artistes émergents | Nadia | Comprendre que KINDA existe pour ceux qui émergent et comment il les met en avant aujourd'hui | **Se faire connaître** (canal à décider, question 7) | Les valeurs ; le format régulier consacré aux émergents ; la règle « Tu connais qui ? » | v1 (peut être une section de `/kinda`) |
-| `/kinda` | KINDA (manifeste, équipe, ce qui arrive) | Partenaires, presse, Nadia | Savoir qui porte KINDA, pourquoi, et ce qui arrive (boutique, site d'actualité, label, événements, communauté) | Écrire à KINDA | Les trois associés et leurs rôles ; les valeurs ; un calendrier daté et honnête ; le robot (144 sources, 4 893 artistes en mémoire, au 2026-10-31) | v1 |
-| `/presse` | Presse | Presse | Avoir KINDA en une phrase et de quoi écrire | Télécharger le kit (logos, photos, communiqué) | Communiqué daté ; contact presse | v1 |
-| `/contact` | Contact | Partenaires, presse, Nadia, Léo | Trouver le bon interlocuteur | Écrire (aiguillage : artiste, partenaire, presse, support) | Délai de réponse annoncé honnêtement | v1 |
-| `/mentions-legales`, `/confidentialite` | Pages légales | Tous | Savoir qui édite le site et ce que deviennent les e-mails | (aucune) | Éditeur, hébergeur, finalité et durée de conservation des e-mails | v1 |
-| `/cgv`, `/licence-utilisateur` | Conditions de vente, licence | Léo client | Conditions d'achat et d'usage | (aucune) | Rédigées avec Paddle (vendeur légal) | Plus tard (avec la boutique) |
-| `/label`, `/evenements` | Branches futures | Nadia, Camille | | | | Plus tard (pas de date dans le dossier) |
+| `/` | Portail | **Partenaires rencontrés par Théo** (festivals, clubs, marques, artistes, labels, presse, financeurs et institutions), puis tous | En une lecture sur téléphone : **qui** est KINDA (un écosystème pour les artistes qui émergent) ; **pourquoi** (l'outil, la visibilité, l'accès au marché, et comment les branches se renforcent) ; **aujourd'hui** (Kinda Plugin, avec Kinda Mini à télécharger ; Kinda News, l'actu électro) ; **demain** (des plugins pour aller plus loin, un label, des événements, une communauté) ; **avec qui** (trois associés et leurs métiers) | **Écrire à KINDA** | Deux portes vers des choses réelles (Kinda Mini, derniers posts de Kinda News) ; photo du studio (fond rose, fauteuil) ; l'équipe nommée | v1 |
+| `/manifeste` | Manifeste et équipe | Partenaires, presse, Nadia | Approfondir : les valeurs (« les grands noms sont le moyen, les émergents sont le but », « grandir avec les artistes », « être une source, pas un intermédiaire »), qui porte KINDA et ce que chacun apporte, aujourd'hui / demain plus détaillé | Écrire à KINDA | Valeurs ; les trois associés et leurs métiers ; le studio | v1 (fusionnable dans le portail) |
+| `/presse` | Presse | Presse | Avoir KINDA en une phrase et de quoi écrire sur KINDA et ses deux marques | **Télécharger le kit** | Texte de présentation sans date à venir ni prix (question 8) ; logos des trois marques ; photos de l'équipe et du studio ; contact presse | v1 (réductible à une adresse e-mail) |
+| `/contact` | Contact | Partenaires d'abord, puis presse, Nadia, Léo | Savoir ce que KINDA cherche (festivals, clubs, marques, labels, artistes, presse) et à qui écrire | **Écrire** (aiguillage : partenariat, presse, artiste, aide Kinda Mini) | Une personne nommée ou une adresse par sujet ; délai de réponse annoncé seulement s'il est tenu | v1 |
+| `/mentions-legales`, `/confidentialite` | Légal commun | Tous | Qui édite les trois sites, ce que deviennent les données (liste d'e-mails de Kinda Mini) | (aucune) | Éditeur, hébergeur, finalité et durée de conservation | v1 |
+| `/label`, `/evenements` | Branches futures | Nadia, Camille, partenaires | | | | Plus tard (pas de date dans le dossier) ; en v1, une phrase chacune dans « Demain » |
 
-**Nombre de pages v1** : 9 durables (le fauteuil rose étant une section de `/news`) + 1 temporaire + 2 légales.
+**Ordre des blocs du portail** (proposition, à éprouver en fil de fer) : 1. qui est KINDA, en une phrase ; 2. aujourd'hui : les deux portes, de même rang ; 3. pourquoi : les trois murs et comment les branches se renforcent ; 4. demain ; 5. l'équipe ; 6. écrire à KINDA.
+
+**Retiré du portail et du manifeste par cette révision** : le calendrier daté (« ce qui existe et ce qui arrive, daté », « calendrier honnête ») ; les chiffres du robot et de l'audience comme preuve. Remplacés par le bloc **Aujourd'hui / Demain**, sans aucune date.
+
+### Kinda Plugin `plugins.kinda.xx` (FR + EN)
+
+| URL | Page | Public | Rôle (vu de l'extérieur) | Action principale | Preuve publique | v1 / plus tard (interne) |
+|---|---|---|---|---|---|---|
+| `/` | Accueil Kinda Plugin | Léo (arrive souvent directement) ; partenaire de passage | Comprendre la promesse (« du caractère tout de suite, de la marge pour grandir » ; des raccourcis créatifs, peu de réglages) et ce qui existe : Kinda Mini, gratuit. Bloc **« La suite »** : d'autres raccourcis créatifs arrivent, pour aller plus loin ; être prévenu. Sans nom de concept, sans prix, sans date | Ouvrir Kinda Mini | Démo avant/après ; ce qui distingue KINDA (un studio qui a aussi un média) | v1 |
+| `/kinda-mini` | Kinda Mini | Léo | Entendre ce que fait le plugin, savoir s'il tourne chez lui, le télécharger | **Télécharger** contre e-mail (case newsletter séparée, non cochée) | Démo avant/après ; formats et systèmes (formulation de Windows : question 6) ; interface de Tiphaine | v1, en ligne le 2026-12-20 (W-004). Remplacée après G3 sans que le visiteur le voie : **jamais « provisoire » à l'écran** |
+| `/kinda-mini/merci` | Confirmation | Léo | Savoir que le lien arrive (ou le recevoir ici) et comment installer | **Installer Kinda Mini** (guide d'installation) | Instructions pas à pas ; contact d'aide | v1. Le test d'intention d'achat n'y apparaît pas (question 3) |
+| `/a-propos` | Le studio | Léo, partenaires | Qui fait ces plugins et pourquoi leur faire confiance : un goût sonore travaillé à la main, une interface dessinée (le dossier note une méfiance possible envers les plugins « faits par IA ») | Télécharger Kinda Mini | Théo (son et code), Tiphaine (interface) ; photos du studio | v1 |
+| `/[plugin]` | Plugin payant | Léo | Comprendre, entendre, acheter | Acheter (Paddle) | Démo, prix, licence perpétuelle, compatibilité | Plus tard (première vente le 2027-09-15) |
+| `/compte`, `/support`, `/cgv`, `/licence-utilisateur` | Services de la boutique | Léo client | Licence, aide, conditions | Retrouver sa licence | Conditions, contact | Plus tard (boutique construite en avril et mai 2027) |
+
+**Retiré de l'univers des plugins par cette révision** : la page `/concepts` (test d'intention d'achat). C'est une phase de travail (trois concepts sous noms de travail, prix posé en question) : elle ne figure ni dans la navigation, ni dans les liens du site, ni dans les maquettes. Le test tourne **hors du site** (recommandé : un formulaire envoyé par l'e-mail de Kinda Mini, Instagram et les communautés de producteurs) ou, au plus, sur une adresse non listée et non indexée. Décision : question 3.
+
+### Kinda News `news.kinda.xx` (FR)
+
+| URL | Page | Public | Rôle (vu de l'extérieur) | Action principale | Preuve publique | v1 / plus tard (interne) |
+|---|---|---|---|---|---|---|
+| `/` | Accueil Kinda News | Camille ; partenaires (festivals) | Comprendre le média (« l'actu électro française, prise à la source, et les artistes qui arrivent avant tout le monde ») et voir qu'il vit | **Suivre `@kindanewsfrance`** | Derniers posts avec crédit photo (question 11) ; la ligne : jamais les visuels des autres médias, toujours la source | v1 |
+| `/le-fauteuil-rose` | Le fauteuil rose | Camille, Nadia, partenaires | Comprendre le format d'interview : un invité, on parle de la personne ; « Qui es-tu ? » ; « Tu connais qui ? » (l'invité désigne un émergent qu'il admire). Annoncé comme « bientôt », **sans date** | Suivre sur Instagram pour voir le premier épisode | Le décor réel (fond rose, fauteuil) | v1 en annonce ; page pleine quand un épisode existe (pilote prévu en janvier 2027) |
+| `/artistes` | Artistes émergents | Nadia | Savoir que KINDA existe pour ceux qui émergent, comment Kinda News les met en avant, et comment se faire connaître | **Se faire connaître** (canal : question 4) | Les valeurs ; le format régulier consacré aux émergents ; « Tu connais qui ? » | v1 |
+| `/a-propos` | Le média | Camille, partenaires | Comment Kinda News travaille : ce qu'il couvre (électro et festivals, toute la France, la Bretagne en bonus), ses règles (source citée, crédit photo obligatoire, jamais les visuels des autres médias, mention « publicité » pour tout contenu payé) | Suivre `@kindanewsfrance` | Les règles écrites ; ce que le média dit du robot et de la relecture humaine (question 7) ; **aucune mesure de travail** | v1 |
+| `/[article]`, `/archives`, `/artistes/[slug]` | Articles, archives, pages d'artistes | Camille, Nadia | Lire, découvrir | Lire la suite / écouter | Source, crédit photo, mention IA | Plus tard (octobre et novembre 2027) |
+
+**Retiré de l'univers du média par cette révision** : les chiffres « 144 sources, 4 893 artistes (2026-10-31) » sur `/a-propos` ; la date du pilote du fauteuil rose.
+
+### Nombre de pages v1
+
+Portail 4 + univers des plugins 4 (en deux langues) + univers du média 4 = **12 pages durables + 2 légales**, aucune page temporaire. Trois accueils à écrire et à dessiner, dont le portail en premier.
+
+### Ce que cette révision change pour les autres rôles
+
+| Rôle | Ce qui change |
+|---|---|
+| `web-content` (WEB-003) | Textes à repasser au contrôle W-005 (brief, § 8 point 6) ; bloc « Aujourd'hui / Demain » à écrire pour le portail et le manifeste ; bloc « La suite » sur l'accueil des plugins ; plus de texte pour `/concepts` |
+| `web-art-director` (WEB-004) | Fils de fer de la section 494:2 : retirer de la nouvelle version tout bloc calendrier, chiffres du robot, concepts du test, et la mention « provisoire » sur Kinda Mini (par ajout d'une nouvelle version, sans modifier l'existant si Théo préfère garder l'ancienne) |
+| `web-platform-engineer` (WEB-010) | La page de Kinda Mini du 2026-12-20 ne porte aucun marqueur « provisoire » visible ; si le test passe par une adresse non listée, elle est en `noindex` et hors du plan du site |
 
 ---
 
-## Option B : deux univers distincts, reliés par un portail KINDA
+## Option A, non retenue : un seul site, deux univers sous l'enseigne KINDA
 
-**L'idée.** Trois adresses : un **portail** `kinda.xx` qui raconte KINDA et aiguille, et deux sites qui se suffisent à eux-mêmes : `plugins.kinda.xx` (Kinda Plugin) et `news.kinda.xx` (Kinda News). Chacun a sa navigation, son identité propre et pourrait être visité sans jamais passer par le portail : un producteur qui arrive d'un forum sur la page de Kinda Mini ne voit que l'univers des plugins ; une festivalière qui arrive d'Instagram ne voit que le média. Le lien entre les deux passe par une barre KINDA discrète en haut de chaque site et par le portail.
+Conservée pour mémoire (Théo a choisi B le 2026-12-07, W-004). **Écrite avant W-005** : sa page `/plugins/concepts`, le « calendrier daté et honnête » et les chiffres du robot sur `/kinda` contreviennent à la règle et ne seraient pas repris si A revenait.
 
-**Navigation** : sur chaque univers, une barre fine « KINDA › Plugin | News » au-dessus de la navigation propre de l'univers.
+**L'idée.** Un seul domaine, `kinda.xx`. L'accueil raconte KINDA et ouvre deux portes. Kinda Plugin vit sous `/plugins`, Kinda News sous `/news`, chacun avec sa page d'entrée, sa sous-navigation et son traitement visuel dans la même charte.
 
-### Pages
-
-**Portail `kinda.xx`**
-
-| URL | Page | Public | Rôle | Action principale | Preuve nécessaire | v1 / plus tard |
-|---|---|---|---|---|---|---|
-| `kinda.xx/` | Portail | Partenaires, presse, curieux | Comprendre KINDA en entier (trois murs, branches, comment elles se renforcent) et choisir un univers | Entrer dans un univers (deux portes de même rang) | L'équipe ; ce qui existe et ce qui arrive, daté | v1 |
-| `kinda.xx/manifeste` | Manifeste et équipe | Partenaires, presse, Nadia | Savoir qui porte KINDA et pourquoi | Écrire à KINDA | Valeurs, associés, calendrier honnête | v1 (peut être fondu dans le portail) |
-| `kinda.xx/presse` | Presse | Presse | Avoir de quoi écrire sur KINDA et ses deux marques | Télécharger le kit | Communiqué daté, logos des trois marques | v1 |
-| `kinda.xx/contact` | Contact | Tous | Trouver le bon interlocuteur | Écrire | Aiguillage | v1 |
-| `kinda.xx/mentions-legales`, `/confidentialite` | Légal commun | Tous | Qui édite les trois sites, ce que deviennent les données | (aucune) | Une politique couvrant les trois domaines | v1 |
-| `kinda.xx/label`, `/evenements` | Branches futures | | | | | Plus tard (pas de date) |
-
-**Kinda Plugin `plugins.kinda.xx`**
-
-| URL | Page | Public | Rôle | Action principale | Preuve nécessaire | v1 / plus tard |
-|---|---|---|---|---|---|---|
-| `/` | Accueil Kinda Plugin | Léo | Comprendre la promesse et la gamme sans contexte préalable (il arrive souvent directement) | Ouvrir Kinda Mini | Démo avant/après ; ce qui distingue KINDA (un studio qui a aussi un média) | v1 |
-| `/kinda-mini` | Kinda Mini | Léo | Entendre, vérifier la compatibilité, télécharger | **Télécharger** contre e-mail | Démo ; formats et systèmes ; interface | v1 |
-| `/kinda-mini/merci` | Confirmation | Léo | Recevoir le lien, savoir installer | Répondre au test d'intention d'achat | Instructions ; support | v1 |
-| `/concepts` | Test d'intention d'achat | Léo | Choisir un concept | Répondre + e-mail | Une démo par concept | v1, temporaire (jusqu'au 2027-01-17) |
-| `/[plugin]` | Plugin payant | Léo | Comprendre, entendre, acheter | Acheter (Paddle) | Démo, prix, licence, compatibilité | Plus tard (2027-09-15) |
-| `/compte`, `/support`, `/cgv`, `/licence-utilisateur` | Services de la boutique | Léo client | Licence, aide, conditions | Retrouver sa licence | Conditions, contact | Plus tard (avril-mai 2027) |
-| `/a-propos` | Le studio | Léo | Qui fait ces plugins, pourquoi on peut leur faire confiance (méfiance possible envers des plugins « faits par IA », risque noté par le dossier) | Télécharger Kinda Mini | Théo (son et code), Tiphaine (interface) ; goût sonore travaillé à la main | v1 |
-
-**Kinda News `news.kinda.xx`**
-
-| URL | Page | Public | Rôle | Action principale | Preuve nécessaire | v1 / plus tard |
-|---|---|---|---|---|---|---|
-| `/` | Accueil Kinda News | Camille | Comprendre le média et voir qu'il est vivant | **Suivre `@kindanewsfrance`** | Derniers posts, crédits photo, la ligne éditoriale | v1 |
-| `/le-fauteuil-rose` | Le fauteuil rose | Camille, Nadia | Comprendre le format, regarder | Regarder / suivre | Décor réel ; épisode | v1 en annonce, page pleine après le pilote (janvier 2027) |
-| `/artistes` | Artistes émergents | Nadia | Savoir que Kinda News met en avant ceux qui émergent et comment se faire connaître | Se faire connaître | Format régulier « émergents », règle « Tu connais qui ? » | v1 |
-| `/a-propos` | Le média | Camille, partenaires | Comment Kinda News travaille (robot, sources, relecture humaine, règles) | Suivre ; partenaires : écrire | 144 sources, 4 893 artistes (2026-10-31) ; garde-fous du robot | v1 |
-| `/[article]`, `/archives`, `/artistes/[slug]` | Articles, archives, pages d'artistes | Camille, Nadia | Lire, découvrir | Lire la suite / écouter | Source, crédit photo, mention IA | Plus tard (octobre-novembre 2027) |
-
-**Nombre de pages v1** : 4 (portail) + 4 durables et 1 temporaire (plugins) + 4 (news), soit 12 durables + 1 temporaire + 2 légales, avec trois accueils à écrire et à dessiner.
+**Pages v1** : `/` (accueil), `/plugins`, `/plugins/kinda-mini`, `/plugins/kinda-mini/merci`, `/news` (avec « Le fauteuil rose » en section), `/artistes`, `/kinda`, `/presse`, `/contact`, pages légales. Plus tard : `/plugins/[plugin]`, services de la boutique, `/news/articles/[slug]`, `/news/archives`, `/news/artistes/[slug]`, `/label`, `/evenements`.
 
 ---
 
-## Comparaison
+## Comparaison (rédigée avant la décision W-004)
 
 | Critère | Option A : un site, deux univers | Option B : portail + deux sites |
 |---|---|---|
-| **Marque** | KINDA est la marque mère, visible partout ; le lien plugins-média, qui est la thèse du dossier, se voit à chaque page. Risque : que les deux univers se fondent en un site générique. Il se traite par le design (deux traitements visuels nets) et se mesure au test de cinq secondes de G2. | Chaque univers peut avoir sa personnalité forte et parler à son public sans détour. Risque : on retombe sur « un éditeur de plus » et « un compte de 16 abonnés », exactement ce que le dossier veut éviter ; trois accueils à rendre originaux au lieu d'un. |
-| **Référencement** | Avis courant (à vérifier) : un seul domaine concentre l'autorité ; les liens gagnés par les articles de Kinda News profitent aussi aux pages des plugins. | Avis courant (à vérifier) : les sous-domaines sont souvent traités comme des sites à part ; chaque univers part de zéro. Avantage : des pages très ciblées par public. |
-| **Effort pour l'équipe** | Un projet Astro, un déploiement, une navigation, un pied de page, une politique de confidentialité, un bandeau ou une absence de bandeau de mesure d'audience. Le plus léger. Rappel du dossier : Théo dispose d'environ 10 heures par semaine en période d'école ou d'entreprise (estimation). | Trois points d'entrée à concevoir, écrire, maquetter (en G3, chaque piste devrait montrer trois accueils), déployer et tenir à jour ; configuration multi-domaine à confirmer par `web-platform-engineer`. Nettement plus lourd. |
-| **Boutique (2027-09-15)** | La boutique vit sous `/plugins` ; un seul domaine à déclarer à Paddle (règle exacte à vérifier) ; le parcours média → plugin reste sur le même site. | La boutique vit sur `plugins.kinda.xx`, propre et isolée ; le passage depuis un article de Kinda News change de site. |
-| **Articles (automne 2027)** | Les articles arrivent sous `/news/articles/...` sans toucher au reste ; un article peut citer un plugin et inversement. Si un jour Kinda News doit devenir indépendant (revente, autre équipe), il faudra déménager avec des redirections. | Kinda News est déjà autonome : le jour où il publie six fois par jour, il ne pèse pas sur le site des plugins. Le plus simple à séparer plus tard. |
-| **Gestion du contenu** | Un seul modèle de contenu (plugins, articles, épisodes, équipe) ; un article et un plugin peuvent se référencer. | Même modèle possible dans un seul projet, mais les références croisées deviennent des liens entre sites. |
-| **Données personnelles** | Une liste d'e-mails, une politique, un registre. | Une politique qui couvre trois domaines ; consentement à reposer d'un domaine à l'autre si un outil de mesure en demande. |
-| **Langues** | `/en/plugins/...` possible pour l'univers des plugins seul (le média reste en français). | Naturellement séparé : `plugins.kinda.xx` peut être en anglais et `news.kinda.xx` en français. **C'est le meilleur argument de B.** |
-
-### Option écartée : « le site, c'est la boutique »
-
-Un site centré sur les plugins, avec le média en simple lien vers Instagram. Écartée parce qu'elle ne répond pas à la demande de Théo (« expliquer le projet dans sa globalité ») et qu'elle fait disparaître la thèse de KINDA (le média distribue les outils, le label prolongera le tout).
-
-## Recommandation
-
-**Option A, un seul site avec deux univers nettement distincts**, pour trois raisons :
-
-1. **La thèse de KINDA est le lien entre les branches.** Le site doit montrer ce lien, pas le cacher derrière un portail. Une page de Kinda News qui renvoie vers la démo de Kinda Mini, sur le même site, est exactement « le média comme canal de distribution ».
-2. **La capacité de l'équipe.** Un site au lieu de trois, un accueil au lieu de trois, une politique de données au lieu d'une politique pour trois domaines. Avec Kinda Mini le 2026-12-20, la société en janvier et la boutique au printemps, l'effort compte.
-3. **La croissance est prévue sans refonte** : `/plugins/[plugin]` accueille la boutique en 2027, `/news/articles` le site d'actualité, `/label` et `/evenements` les branches futures.
-
-**Ce qu'on prend à l'option B** : chaque univers a sa page d'entrée qui tient seule (un visiteur qui arrive directement sur `/plugins/kinda-mini` depuis un forum n'a pas besoin de l'accueil), sa sous-navigation et son traitement visuel propre, à définir en G3. Et si l'anglais est retenu, il ne concerne que l'univers des plugins.
-
-**Ce qui ferait changer d'avis** : si Théo veut que Kinda News puisse un jour vivre sans KINDA (autre équipe, autre propriétaire), ou si le volume d'articles de l'automne 2027 l'exige, B devient meilleure ; mieux vaut alors le décider maintenant que déménager en 2027.
+| **Marque** | KINDA visible partout ; le lien plugins-média se voit à chaque page. Risque : deux univers fondus en un site générique. | Chaque univers a sa personnalité. Risque : « un éditeur de plus » et « un compte de 16 abonnés », ce que le dossier veut éviter ; trois accueils à rendre originaux. Depuis W-005, **le portail devient un atout** : une page entièrement écrite pour les partenaires. |
+| **Référencement** | Avis courant (à vérifier) : un seul domaine concentre l'autorité. | Avis courant (à vérifier) : les sous-domaines sont souvent traités comme des sites à part. |
+| **Effort pour l'équipe** | Un projet, un déploiement, une navigation. Le plus léger. | Trois points d'entrée à concevoir, écrire, maquetter et tenir ; configuration multi-domaine à confirmer par `web-platform-engineer`. |
+| **Boutique** | Sous `/plugins` ; parcours média → plugin sur le même site. | Sur `plugins.kinda.xx`, isolée ; passer d'un article à un plugin change de site. |
+| **Articles** | Sous `/news/articles/...` ; déménagement si Kinda News devient indépendant. | Kinda News déjà autonome ; le plus simple à séparer. |
+| **Données personnelles** | Une politique, un registre. | Une politique couvrant trois domaines. |
+| **Langues** | `/en/plugins/...` possible. | Naturellement séparé : plugins en FR + EN, média en FR. |
 
 ---
 
 ## Comment les pages seront gérées
 
-Trois manières de produire une page, chacune pour un usage. Les rôles qui écrivent chaque partie sont ceux de W-001.
-
 | Type de page | Manière | Qui écrit quoi | Pages concernées |
 |---|---|---|---|
-| **Pages uniques** (une seule de leur espèce) | Gabarit Astro (`src/pages/*.astro`) dont le **texte est dans un fichier de contenu à part** (Markdown ou données), jamais dans le gabarit | `web-design-engineer` : le gabarit ; `web-content` : le texte | Accueil, entrées Kinda Plugin et Kinda News, KINDA, artistes, presse, contact, légal |
-| **Pages d'une même espèce** | **Collections de contenu Astro** (une entrée Markdown ou MDX par élément, avec un schéma vérifié à la compilation) et un gabarit par espèce | `web-platform-engineer` : le schéma ; `web-content` : les entrées ; `web-design-engineer` : le gabarit | Plugins (Kinda Mini, puis le payant), concepts du test, épisodes du fauteuil rose, membres de l'équipe, communiqués de presse |
-| **Pages alimentées par le robot du média** | Plus tard : le site **lit** ce que le robot publie (flux de données exposé par le robot, chargé à la compilation par le système de contenu d'Astro, reconstruction déclenchée à chaque publication). Le robot n'écrit pas dans le dépôt du site. | `web-platform-engineer` : le contrat de données, écrit avec Théo (qui développe le robot) | v1 : les derniers posts sur `/news` (si Théo accepte que le robot expose une petite liste) ; automne 2027 : articles, archives, pages d'artistes |
+| **Pages uniques** | Gabarit Astro dont le **texte est dans un fichier de contenu à part**, jamais dans le gabarit | `web-design-engineer` : le gabarit ; `web-content` : le texte | Portail, manifeste, accueils des univers, artistes, « le studio », « le média », presse, contact, légal |
+| **Pages d'une même espèce** | **Collections de contenu Astro** avec un schéma vérifié à la compilation | `web-platform-engineer` : le schéma ; `web-content` : les entrées ; `web-design-engineer` : le gabarit | Plugins (Kinda Mini, puis les payants), épisodes du fauteuil rose, membres de l'équipe, communiqués de presse. **Plus de collection « concepts du test »** |
+| **Pages alimentées par le robot du média** | Plus tard : le site **lit** ce que le robot publie (flux exposé par le robot, chargé à la compilation). Le robot n'écrit pas dans le dépôt du site. | `web-platform-engineer` : le contrat de données, avec Théo | v1 : derniers posts sur l'accueil de Kinda News (question 11) ; plus tard : articles, archives, pages d'artistes |
 
-**Champs à prévoir dès maintenant** (exigés par le dossier, pour ne pas les découvrir en 2027) :
+**Champs à prévoir dès maintenant** (exigés par le dossier) :
 
-- **Plugin** : nom, statut (gratuit, à venir, en vente, retiré), prix, formats, systèmes, démos avant/après, version, identifiant de produit Paddle (vide en v1), lien du manuel.
-- **Article ou post** : source d'origine, **crédit photo obligatoire**, droits de l'image (photo de presse ou accord de l'artiste ou du label), **mention IA** quand le texte n'a pas été relu par un humain, **mention « publicité »** pour un contenu payé, artistes cités (lien vers la mémoire A&R).
-- **Épisode** : invité, date, liens vidéo, invité suivant désigné (« Tu connais qui ? »).
+- **Plugin** : nom, statut (gratuit, à venir, en vente, retiré), prix, formats, systèmes, démos avant/après, version, identifiant de produit Paddle (vide en v1), lien du manuel. Le statut « à venir » ne s'affiche jamais avec une date ni un prix.
+- **Article ou post** : source d'origine, **crédit photo obligatoire**, droits de l'image, **mention IA** quand le texte n'a pas été relu par un humain, **mention « publicité »** pour un contenu payé, artistes cités. Le lien vers la mémoire A&R est un champ **interne, jamais affiché**.
+- **Épisode** : invité, date de diffusion (affichée seulement une fois l'épisode diffusé), liens vidéo, invité suivant désigné (« Tu connais qui ? »).
 
-**Pas d'outil d'édition (CMS) en v1** : le contenu vit dans le dépôt, versionné, relu comme le code. Si Tiphaine ou Kévin doivent modifier des textes sans passer par l'équipe, un éditeur branché sur le dépôt pourra s'ajouter plus tard sans changer le modèle (question 8).
-
-**Pas d'intégration Instagram par script tiers** (fil Instagram embarqué) : chargement lent, traceurs, consentement à demander. Les posts affichés viennent du robot (qui les connaît déjà) ou d'une sélection écrite à la main.
+**Pas d'outil d'édition (CMS) en v1** (question 10). **Pas de fil Instagram par script tiers** : lent, traceurs, consentement ; les posts affichés viennent du robot ou d'une sélection écrite à la main.
 
 ---
 
 ## Questions pour Théo
 
-1. **Kinda Mini le 2026-12-20** : le dossier prévoit sa page de téléchargement sur le site (« Site de KINDA, première version », du 30/11 au 18/12/2026), mais la méthode de l'équipe demande trois pistes visuelles avant tout code. Choisis-tu la **voie 1** (une page provisoire de Kinda Mini sur la charte, à son adresse définitive, remplacée après G3) ou la **voie 2** (téléchargement et e-mails dans un outil externe le 20/12, site complet après G3) ? Une page de téléchargement existe-t-elle déjà ailleurs ?
-2. **Arborescence** : option A (un site `kinda.xx` avec `/plugins` et `/news`, deux univers distincts sous KINDA, recommandée) ou option B (un portail et deux sous-domaines `plugins.` et `news.`) ?
-3. **Noms affichés** : les deux univers s'appellent-ils « Kinda Plugin » et « Kinda News » sur le site (avec quelle graphie : KINDA, Kinda) ? Garde-t-on `/plugins` et `/news` dans les adresses, ou des mots français ?
-4. **Nom de domaine** : lequel as-tu ou vises-tu ? Le dossier rappelle que la disponibilité de la marque « KINDA » n'était pas vérifiée (mot courant de l'anglais) ; le choix du domaine en dépend.
-5. **Langues** : (a) français seul en v1 ; (b) français partout et **anglais pour l'univers des plugins** (Kinda Mini compris), le média restant en français ; (c) tout en deux langues. Je recommande (b), avec au minimum la structure prête dès la v1 et l'anglais des plugins en ligne avant le plugin payant du 2027-09-15. Kinda Mini doit-il être en anglais dès le 20/12, vu que tu le diffuses dans des communautés de producteurs ?
-6. **Le test d'intention d'achat** (2026-12-20 au 2027-01-17) : sur une page du site, ou dans un outil de formulaire relié depuis la page de Kinda Mini ?
-7. **Nadia** : veux-tu ouvrir un canal pour que les artistes émergents proposent leur musique (formulaire, adresse e-mail dédiée, messages Instagram) ? Si oui, qui lit les envois, et faut-il annoncer qu'on ne répond pas à tous ?
-8. **Qui modifie le site après la mise en ligne** : uniquement toi et l'équipe d'agents (contenu dans le dépôt), ou aussi Tiphaine et Kévin sans passer par le code (il faudra alors un éditeur en ligne) ?
-9. **Derniers posts de Kinda News sur le site** : acceptes-tu que le robot expose une petite liste de ses posts publiés (titre, date, image et son crédit, lien Instagram) que le site lit à chaque reconstruction ? Sinon, une sélection écrite à la main.
-10. **Chiffres affichés** : peut-on montrer sur le site les chiffres du robot (144 sources, 4 893 artistes en mémoire, au 2026-10-31) ? Et l'audience d'Instagram, tant qu'elle est faible : la montrer (honnêteté) ou la taire (pas de valeur affichée) ?
-11. **Comptes et outils** (actions qui sont les tiennes) : quel outil d'e-mail pour la liste de Kinda Mini, où sont hébergés les installeurs, quel hébergeur pour le site, et veux-tu une mesure d'audience (sans bandeau de cookies si possible) pour suivre l'objectif de 1 000 téléchargements au 2027-06-30 ?
-12. **Date de la v1 complète** : après Kinda Mini, y a-t-il une date cible (par exemple avant le pilote du fauteuil rose en janvier 2027, ou avant le bilan J6 du 2027-06-30) ?
+Questions closes depuis la première version : la voie pour Kinda Mini (page construite avant G3, W-004), l'arborescence (B, W-004), les langues (FR + EN plugins, W-004). La question sur l'affichage des chiffres du robot et de l'audience est tranchée par W-005 : ils ne s'affichent pas.
+
+1. **Portail minimal dès le 2026-12-20 ?** Si tu rencontres des gens avant la v1 complète, `kinda.xx` doit-il déjà montrer une page (qui est KINDA, aujourd'hui / demain, l'équipe, écrire) à côté de la page de Kinda Mini ? Cela étend l'exception W-004 à une page de plus. Je recommande oui : c'est la page que tu donnes.
+2. **Noms affichés** : « Kinda Plugin » et « Kinda News » (graphie : KINDA ou Kinda) ? Les sous-domaines `plugins.` et `news.` te conviennent-ils ?
+3. **Le test d'intention d'achat** : (a) **hors du site**, un formulaire envoyé par l'e-mail de Kinda Mini, Instagram et les communautés de producteurs (recommandé) ; ou (b) une adresse sur `plugins.kinda.xx`, non listée et non indexée. Dans les deux cas, le site public ne montre ni les concepts, ni le prix, ni le mot « test » ; l'accueil des plugins dit seulement que d'autres plugins arrivent et propose d'être prévenu. D'accord ?
+4. **Nadia** : veux-tu un canal pour que les artistes émergents proposent leur musique (formulaire, adresse e-mail dédiée, messages Instagram) ? Si oui, qui lit, et dit-on qu'on ne répond pas à tous ?
+5. **Nom de domaine** : lequel as-tu ou vises-tu ? (Le dossier note que la disponibilité de la marque « KINDA » n'était pas vérifiée.)
+6. **Windows pour Kinda Mini** : le dossier prévoit une version Windows non signée au lancement. Sur la page publique, que dit-on : « macOS et Windows » avec une note d'installation pour Windows, ou « Windows : bientôt » ? (Le mot « bêta » relève des phases de test et serait à éviter.)
+7. **Ce qu'on dit publiquement de l'équipe et du média** : (a) peut-on écrire que Kévin a fondé Dancing Dead Records ? (b) sur « le média », dit-on que Kinda News est préparé par un robot éditorial et relu par l'équipe, ou seulement ses règles (source, crédit photo, jamais les visuels des autres) ?
+8. **Kit presse** : le communiqué du 2026-11-14 annonce des dates à venir et le prix de 29 €. Pour le kit public, préfères-tu un texte de présentation sans dates ni prix (recommandé), ou un communiqué de sortie de Kinda Mini, daté du jour de sa publication ?
+9. **Comptes et outils** (actions qui sont les tiennes) : outil d'e-mail pour Kinda Mini, hébergement des installeurs, hébergeur du site, et mesure d'audience (sans bandeau de cookies si possible, pour un suivi interne seulement).
+10. **Qui modifie le site après la mise en ligne** : toi et l'équipe d'agents seulement, ou aussi Tiphaine et Kévin sans passer par le code (il faudrait alors un éditeur en ligne) ?
+11. **Derniers posts de Kinda News sur le site** : le robot expose-t-il une petite liste de ses posts publiés (titre, date, image et crédit, lien Instagram), ou une sélection écrite à la main ?
+12. **Date cible de la v1 complète** (interne) : après Kinda Mini, en as-tu une, par exemple avant tes prochains rendez-vous avec des festivals ?

@@ -167,7 +167,7 @@
   - 2026-12-07 lead: created from W-004.
 
 ### WEB-011 Revise the brief for W-005 (partners first, vision not planning)
-- status: claimed
+- status: done
 - role: web-product
 - claim: web-product, run 2, 2026-12-07, tree: main
 - mission: MSN-01
@@ -177,6 +177,24 @@
 - ask: none
 - done when:
   - docs/product/brief.md and sitemap-options.md (option B part) put partners met in person first, state W-005 as a rule with a G2 check, and drop public pages or blocks whose job is internal (dated timeline, test-phase pages shown as such)
-- evidence: none
+- evidence: docs/product/brief.md (144 lines: W-005 rule §2, partner feeling §3, partners first §4, G2 check §8.6 a/b/c, G3 §9.8); sitemap-options.md (option B rewritten, /concepts off the public site, Aujourd'hui/Demain, 12 questions). Lead checked headings; robot figures appear once, only in the list of removals.
 - history:
   - 2026-12-07 lead: created from W-005.
+  - 2026-12-07 web-product run 2: brief and option B revised for W-005.
+  - 2026-12-07 lead: verified, done.
+
+
+### WEB-012 Run the W-005 public-content check on content/ and the Figma wireframes
+- status: proposed
+- role: web-qa
+- claim: none
+- mission: MSN-01
+- gate: G2
+- depends: WEB-003 run 3
+- theo: none
+- ask: none
+- done when:
+  - brief §8.6 a/b term and date list run on content/ and the wireframe text; every match listed with its category; 0 unallowed match
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-011 delta.

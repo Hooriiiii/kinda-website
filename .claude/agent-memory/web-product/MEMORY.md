@@ -1,2 +1,3 @@
 - 2026-12-07: The dossier's J1 criterion (2026-12-20) includes « page de téléchargement et liste d'e-mails ouvertes »; check deadlines in the dossier's Jalons table against the gate method early. Evidence: dossier v6 line ~809.
 - 2026-12-07: SEO claims in sitemap-options.md were written before the benchmark landed and are marked « à vérifier » (unverified).
+- 2026-12-07: "Proof" columns in page tables leak into copy and wireframes; fill them only with publicly showable items (W-005), keep dates in a separate internal column. Evidence: run 1 robot metrics and dated timeline reached WEB-003/WEB-004 and were rejected by Théo.
