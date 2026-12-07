@@ -218,3 +218,19 @@
 - history:
   - 2026-12-07 Théo: « va faire un moodboard peut être avant », « en te basant sur des images pinterest », « et claude in chrome ».
   - 2026-12-07 lead: built via Claude in Chrome (read-only Pinterest search) and Figma upload.
+
+### WEB-014 Colour mock-ups: portal (A) and Kinda Plugin (B, Lilt style)
+- status: waiting-theo
+- role: lead (Figma only reaches the main session)
+- claim: lead, 2026-12-07
+- mission: MSN-01
+- gate: G3
+- depends: W-007
+- theo: decide
+- ask: Le portail rose (A) et Kinda Plugin façon Lilt (B) te plaisent-ils ? À montrer à Tiphaine.
+- done when:
+  - Figma page « 🗃️ Annexes & pistes », section 505:124: portal home desktop 505:126 + mobile 505:220; Kinda Plugin home desktop 506:166 + mobile 506:1358; reuse Goutte (439:4) and Logo KINDA (413:1926); W-005 copy (no dates, no metrics); Théo and Tiphaine approve or ask changes
+- evidence: screenshots checked; portal nav fixed to pale so the logo shows; mobile caption row wrapped.
+- history:
+  - 2026-12-07 Théo: « A c'est cool. B pour kinda plugin et fait qu'il fit avec le desig de Kinda mini lilt. »
+  - 2026-12-07 lead: built portal and Kinda Plugin home in colour.
