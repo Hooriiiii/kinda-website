@@ -1,0 +1,45 @@
+---
+// Based on the Elias Vent Astro template (MIT, Alex Prokhorov / Startfrom), see LICENSE-elias-vent-template.
+// KINDA: no analytics, no vendor badge, French, Archivo Narrow, KINDA logo.
+import "@fontsource/archivo-narrow/400.css";
+import "@fontsource/archivo-narrow/500.css";
+import "@fontsource/archivo-narrow/600.css";
+import "@fontsource/archivo-narrow/700.css";
+import "../styles/global.css";
+import { site } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const defaultTitle = `${site.name} · ${site.role}`;
+const { title = defaultTitle, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/kinda/kinda.png", Astro.site);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/kinda-logo.svg" />
+    <meta name="theme-color" content="#2a0a1b" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import "../scripts/entry";
+    </script>
+  </body>
+</html>
