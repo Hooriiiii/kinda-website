@@ -352,19 +352,21 @@
   - 2026-12-07 lead: created from WEB-021.
 
 ### WEB-023 ui keys and sentence-case roadmap titles (M2, m2, m10)
-- status: claimed
+- status: waiting-theo
 - role: web-content
 - claim: web-content, run 5, 2026-12-07, tree: proto/elias-vent
 - mission: MSN-02
 - gate: G4
 - depends: none
 - theo: listen
-- ask: none
+- ask: Valides-tu « Notre raison d'être », « Cinq murs, une branche pour chacun », « Ce qui existe déjà, ce qui arrive », « Ce qu'on nous demande », « Plugin gratuit · bientôt » ?
 - done when:
   - site.json has ui.manifesteEyebrow, ui.branchesHeading, ui.roadmapHeading, ui.faqHeading, ui.miniTag, ui.sourcePrefix, ui.heroSecondary, ui.contactCta, ui.aria.{main,menu,footer}; awards[].project in sentence case; JSON valid
-- evidence: none
+- evidence: site.json ui keys (11) + awards in sentence case; lead ran JSON.parse OK and build OK.
 - history:
   - 2026-12-07 lead: created from WEB-021.
+  - 2026-12-07 web-content run 5: keys written.
+  - 2026-12-07 lead: verified JSON and build.
 
 ### WEB-024 Prune dangling asset paths and unused images (m9)
 - status: proposed

@@ -59,42 +59,42 @@
   },
   "awards": [
     {
-      "project": "KINDA PLUGIN",
+      "project": "Kinda Plugin",
       "award": "Des plugins audio qui ont du caractère dès qu'on les ouvre",
       "year": "AUJOURD'HUI",
       "cover": "/kinda/plugin-led.png",
       "alt": "Logo Kinda Plugin en LED"
     },
     {
-      "project": "KINDA MINI",
+      "project": "Kinda Mini",
       "award": "La gamme gratuite : le premier plugin travaille la voix",
       "year": "BIENTÔT",
       "cover": "/kinda/kinda-mini.png",
       "alt": "Interface de Kinda Mini, lumières roses sur fond nuit"
     },
     {
-      "project": "KINDA NEWS",
+      "project": "Kinda News",
       "award": "L'actu électro et festivals en France, prise à la source",
       "year": "AUJOURD'HUI",
       "cover": "/kinda/news.png",
       "alt": "Logo Kinda News"
     },
     {
-      "project": "D'AUTRES PLUGINS",
+      "project": "D'autres plugins",
       "award": "Dont les premiers payants, choisis avec les producteurs",
       "year": "DEMAIN",
       "cover": "/kinda/pixel-rose.png",
       "alt": "Interface d'un plugin Kinda Plugin en rose pâle"
     },
     {
-      "project": "LE FAUTEUIL ROSE",
+      "project": "Le fauteuil rose",
       "award": "L'interview filmée de Kinda News, où l'invité choisit le suivant",
       "year": "DEMAIN",
       "cover": "/kinda/licorne.png",
       "alt": "La licorne KINDA"
     },
     {
-      "project": "UN LABEL, DES ÉVÉNEMENTS",
+      "project": "Un label, des événements",
       "award": "Et un réseau, pour accompagner les artistes jusqu'à leur public",
       "year": "DEMAIN",
       "cover": "/kinda/kinda.png",
@@ -285,6 +285,19 @@
   },
   "ui": {
     "principlesHeading": "Quatre principes qu'on tient, toujours",
+    "manifesteEyebrow": "Notre raison d'être",
+    "branchesHeading": "Cinq murs, une branche pour chacun",
+    "roadmapHeading": "Ce qui existe déjà, ce qui arrive",
+    "faqHeading": "Ce qu'on nous demande",
+    "miniTag": "Plugin gratuit · bientôt",
+    "sourcePrefix": "Source :",
+    "heroSecondary": "Voir la vision",
+    "contactCta": "Écrire à KINDA",
+    "aria": {
+      "main": "Navigation principale",
+      "menu": "Menu",
+      "footer": "Navigation du pied de page"
+    },
     "notFound": {
       "title": "Rien ici.",
       "text": "Le lien est cassé, ou la page n'existe plus.",
