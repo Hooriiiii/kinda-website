@@ -1,11 +1,12 @@
 ---
 // Kinda Mini band: the only night block on the site and its one real visual (the Lilt interface).
 // « Bientôt » (W-010), no download button until the download exists.
-import { getCollection } from "astro:content";
+import { getEntry } from "astro:content";
 import ScrollFade from "../ScrollFade.astro";
 import { fr } from "../typo";
+import { ui } from "../ui";
 
-const mini = (await getCollection("projects")).find((p) => p.id === "kinda-mini");
+const mini = await getEntry("projects", "kinda-mini");
 const d = mini?.data;
 const widths = [480, 800, 1200];
 const srcset = (ext: string) => widths.map((w) => `/kinda/kinda-mini-${w}.${ext} ${w}w`).join(", ");
@@ -16,7 +17,7 @@ const sizes = "(min-width: 1200px) 680px, (min-width: 810px) 92vw, 100vw";
     <div class="container mini-grid">
       <div class="mini-text">
         <div class="mini-tags">
-          <span class="etiquette">Kinda Plugin</span>
+          <span class="etiquette">{ui.miniTag}</span>
           <span class="etiquette etiquette--fill">{d.year}</span>
         </div>
         <h2 id="mini-title" class="h2">{d.title}</h2>

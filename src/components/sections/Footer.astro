@@ -3,6 +3,7 @@
 // logo at full container width, bleeding off the bottom (brandboard 06). No shader.
 import { site } from "../../lib/site";
 import Logo from "../Logo.astro";
+import { ui } from "../ui";
 ---
 <footer class="footer" data-surface="rose">
   <div class="container">
@@ -11,7 +12,7 @@ import Logo from "../Logo.astro";
         <a href={`mailto:${site.email}`}>{site.email}</a>
         {site.socials.map((s) => <a href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
       </div>
-      <nav class="footer-col" aria-label="Pied de page">
+      <nav class="footer-col" aria-label={ui.aria.footer}>
         {site.footerNav.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
     </div>

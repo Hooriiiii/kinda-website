@@ -1,14 +1,17 @@
 ---
 // Mission (#vision): the statement and the bio, type only, on pale.
+// The eyebrow (ui.manifesteEyebrow) is left out when the key is empty.
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import ScrollFade from "../ScrollFade.astro";
 import { fr } from "../typo";
+import { ui } from "../ui";
 const { about } = site;
+const eyebrow = ui.manifesteEyebrow.trim();
 ---
 <section id="vision" class="section" data-surface="pale" aria-labelledby="vision-title">
   <div class="container mission-grid">
-    <p class="label mission-eyebrow">Le manifeste</p>
+    {eyebrow && <p class="label mission-eyebrow">{eyebrow}</p>}
     <ScrollWords as="h2" id="vision-title" class="h1 mission-statement" text={about.statement} />
     <div class="mission-bio">
       <ScrollFade><p class="corps">{fr(about.bio)}</p></ScrollFade>

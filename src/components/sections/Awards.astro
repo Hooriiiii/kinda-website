@@ -1,20 +1,23 @@
 ---
 // Aujourd'hui / Demain (#ou-on-va), on pale. Each row carries an Étiquette
-// (word + style, never colour alone). The row gap tightens on hover / focus (CSS).
+// (word + style, never colour alone): filled for a product status that is
+// live or announced (aujourd'hui, bientôt, the same filled « Bientôt » as the
+// Kinda Mini band), outline for demain. The row gap tightens on hover / focus (CSS).
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
-const isToday = (y: string) => /aujourd/i.test(y);
+import { ui } from "../ui";
+const isStatus = (y: string) => /aujourd|bient/i.test(y);
 ---
 <section id="ou-on-va" class="section" data-surface="pale" aria-labelledby="ou-on-va-title">
   <div class="container roadmap-grid">
-    <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text="Où on va" mark={["on va"]} />
+    <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text={ui.roadmapHeading} mark={["on va"]} />
     <ul class="roadmap-rows">
       {site.awards.map((r) => (
         <li class="roadmap-row">
-          <p><span class:list={["etiquette", { "etiquette--fill": isToday(r.year) }]}>{r.year}</span></p>
+          <p><span class:list={["etiquette", { "etiquette--fill": isStatus(r.year) }]}>{r.year}</span></p>
           <div>
-            <h3 class="h3">{r.project}</h3>
+            <h3 class="h3 roadmap-name">{r.project}</h3>
             <p class="body roadmap-text">{fr(r.award)}</p>
           </div>
         </li>

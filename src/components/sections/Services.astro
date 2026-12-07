@@ -1,35 +1,38 @@
 ---
 // Five walls -> five branches (#branches), on soft. Text only.
-// Phone: five Cartes stacked, each under its own H3. >= 810 px: the stage pins,
-// scroll picks the branch (scripts/fx/services.ts), names on the left, one Carte on the right.
+// Phone, and any width without JS: five Cartes stacked, each under its own H3.
+// >= 810 px with JS (html.js): the stage pins, scroll picks the branch
+// (scripts/fx/services.ts), names on the left, one Carte on the right.
+// The names are real buttons: click or Enter scrolls to that branch's slice.
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
+import { ui } from "../ui";
 
 const services = site.services;
 const n = services.length;
 const pad = (v: number) => String(v).padStart(2, "0");
-// Section H2: no dedicated key yet, the nav label is the nearest (« Ce qu'on fait »).
-const heading = site.nav.find((l) => l.href.endsWith("#branches"))?.label ?? "";
 const isToday = (s: string) => /aujourd/i.test(s);
 ---
 <section id="branches" class="section" data-surface="soft" aria-labelledby="branches-title">
   <div class="container branches-scroll" style={`--n: ${n}`} data-services>
     <div class="branches-stage">
       <div class="branches-head">
-        <ScrollWords as="h2" id="branches-title" class="h2" text={heading} />
+        <ScrollWords as="h2" id="branches-title" class="h2" text={ui.branchesHeading} />
       </div>
       <div class="branches-body">
-        <ol class="branches-names" aria-hidden="true">
+        <ol class="branches-names">
           {services.map((s, i) => (
-            <li class:list={[{ "is-active": i === 0 }]} data-name={i}>
-              <mark class="surlignage">{s.name}</mark>
+            <li class:list={[{ "is-active": i === 0 }]}>
+              <button type="button" class="branches-name" data-name={i} aria-controls={`branch-${i}`} aria-current={i === 0 ? "true" : undefined}>
+                <mark class="surlignage">{s.name}</mark>
+              </button>
             </li>
           ))}
         </ol>
         <div class="branches-panels">
           {services.map((s, i) => (
-            <article class:list={["branch", { "is-active": i === 0 }]} data-branch={i}>
+            <article class:list={["branch", { "is-active": i === 0 }]} id={`branch-${i}`} data-branch={i}>
               <h3 class="h3 branch-name">{s.name}</h3>
               <div class="carte--pleine branch-card" data-surface="rose">
                 <span class:list={["etiquette", { "etiquette--fill": isToday(s.captions[0]) }]}>{s.captions[0]}</span>

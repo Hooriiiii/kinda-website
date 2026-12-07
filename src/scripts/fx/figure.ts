@@ -1,6 +1,7 @@
 // The sourced figure counts up from 0 to its value once, when it enters the
 // viewport (1.2 s, ease-out). The final value is already in the HTML (SEO, no JS);
-// skipped under reduced motion. fr-FR decimal comma.
+// skipped under reduced motion. fr-FR decimal comma. The counting copy is
+// aria-hidden; screen readers only ever get the sr-only final value (Gallery.astro).
 import { reducedMotion } from "../lib";
 
 const EASE = (p: number) => 1 - Math.pow(1 - p, 3);
@@ -20,16 +21,12 @@ document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      el.setAttribute("aria-label", raw);
       const start = performance.now();
       const tick = (t: number) => {
         const p = Math.min(1, (t - start) / 1200);
         render(target * EASE(p));
         if (p < 1) requestAnimationFrame(tick);
-        else {
-          el.textContent = raw;
-          el.removeAttribute("aria-label");
-        }
+        else el.textContent = raw;
       };
       requestAnimationFrame(tick);
     },

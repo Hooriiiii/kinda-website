@@ -4,11 +4,11 @@
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
-const heading = "Questions fréquentes";
+import { ui } from "../ui";
 ---
 <section id="questions" class="section" data-surface="soft" aria-labelledby="questions-title">
   <div class="container faq-grid">
-    <ScrollWords as="h2" id="questions-title" class="h2" text={heading} />
+    <ScrollWords as="h2" id="questions-title" class="h2" text={ui.faqHeading} />
     <div class="faq-list" data-faq>
       {site.faq.map((it, i) => (
         <div class="faq-item is-open">

@@ -2,8 +2,9 @@
 import { onScrollFrame, scrollToY } from "../lib";
 
 // >= 810 px the wrapper is --n x 60vh tall and pins a stage; scroll progress
-// selects the branch. Clicking a name scrolls to that branch's slice, so scroll
-// stays the source of truth. Below 810 px nothing pins: the Cartes stack.
+// selects the branch. A name is a button: click / Enter scrolls to that branch's
+// slice, so scroll stays the source of truth. Below 810 px (or without JS)
+// nothing pins: the Cartes stack and the name buttons are not rendered.
 const el = document.querySelector<HTMLElement>("[data-services]");
 if (el) {
   const wide = window.matchMedia("(min-width: 810px) and (min-height: 641px)");
@@ -16,7 +17,11 @@ if (el) {
   const apply = (i: number) => {
     if (i === idx) return;
     idx = i;
-    names.forEach((nm, k) => nm.classList.toggle("is-active", k === i));
+    names.forEach((nm, k) => {
+      nm.parentElement?.classList.toggle("is-active", k === i);
+      if (k === i) nm.setAttribute("aria-current", "true");
+      else nm.removeAttribute("aria-current");
+    });
     panels.forEach((p, k) => p.classList.toggle("is-active", k === i));
     if (fill) fill.style.transform = `scaleX(${(i + 1) / n})`;
     if (counter) counter.textContent = String(i + 1).padStart(2, "0");

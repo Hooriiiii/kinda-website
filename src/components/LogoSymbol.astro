@@ -1,0 +1,11 @@
+---
+// The KINDA bubble logo, inlined once per page as a <symbol> (Base.astro);
+// every <Logo /> draws it with <use>. Paths fill with currentColor, so the
+// logo takes the colour of where it is used (rose on pale, pâle on rose).
+import raw from "../../public/brand/logo-kinda-rose.svg?raw";
+const inner = raw
+  .replace(/^[\s\S]*?<svg[^>]*>/, "")
+  .replace(/<\/svg>\s*$/, "")
+  .replace(/fill="#FD8BC3"/gi, 'fill="currentColor"');
+---
+<svg class="logo-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" set:html={`<symbol id="kinda-logo" viewBox="0 0 314 142">${inner}</symbol>`} />

@@ -1,8 +1,10 @@
 ---
 // Statement on rose (« Le talent ne manque pas. La place, si. ») and its proof:
 // the one sourced figure (W-010), always shown with its source.
-// The final value is in the HTML; scripts/fx/figure.ts counts up to it once.
+// The final value is in the HTML; scripts/fx/figure.ts counts up to it once on
+// the aria-hidden visual copy, while screen readers get the sr-only final value.
 import { site } from "../../lib/site";
+import { sourceLine } from "../ui";
 import ScrollWords from "../ScrollWords.astro";
 import Star from "../Star.astro";
 import { fr } from "../typo";
@@ -21,9 +23,9 @@ const stars = [
   <div class="container statement-inner">
     <ScrollWords as="h2" id="statement-title" class="display statement-title" text={statement} mark={["La place"]} />
     <figure class="figure">
-      <p class="figure-value" data-count={figure.value}>{figure.value}</p>
+      <p class="figure-value"><span aria-hidden="true" data-count={figure.value}>{figure.value}</span><span class="sr-only">{fr(figure.value)}</span></p>
       <p class="corps figure-label">{fr(figure.label)}</p>
-      <figcaption>{fr(`Source : ${figure.source}`)}</figcaption>
+      <figcaption>{fr(sourceLine(figure.source))}</figcaption>
     </figure>
   </div>
 </section>
