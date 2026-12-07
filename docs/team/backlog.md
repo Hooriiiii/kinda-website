@@ -337,7 +337,7 @@
 
 
 ### WEB-022 Review fixes in components (M1, M2 wiring, m1, m4–m8, m10)
-- status: claimed
+- status: done
 - role: web-design-engineer
 - claim: web-design-engineer, run 2, 2026-12-07, tree: worktree from proto/elias-vent
 - mission: MSN-02
@@ -347,9 +347,11 @@
 - ask: none
 - done when:
   - no-JS 1440 shows all five branches; no visible French literal in src/components outside site.json keys; Bientôt Étiquette identical in both places; switcher names keyboard-reachable or not interactive; figure accessible value; logo SVG once via symbol/use; dead helpers removed; build + dist checks green
-- evidence: none
+- evidence: commit 0468bd8 merged (9fe00b7). Lead re-ran build 2 pages, dist checks 0 failures; new ui keys render; Chrome check of roadmap and switcher. Engineer: astro check 0/0/0, no-JS 1440 5/5 Cartes, no-JS 390 nav tabbable.
 - history:
   - 2026-12-07 lead: created from WEB-021.
+  - 2026-12-07 web-design-engineer run 2: review fixes.
+  - 2026-12-07 lead: verified and merged.
 
 ### WEB-023 ui keys and sentence-case roadmap titles (M2, m2, m10)
 - status: waiting-theo
@@ -382,3 +384,33 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from WEB-021.
+
+### WEB-025 Surlignage phrases come from content
+- status: proposed
+- role: web-content + web-design-engineer
+- claim: none
+- mission: MSN-02
+- gate: G4
+- depends: WEB-023
+- theo: listen
+- ask: Quels mots surligner dans « Ce qui existe déjà, ce qui arrive » ?
+- done when:
+  - highlighted phrases live in site.json (ui.marks.<section>); build warns when a phrase is not found; roadmap heading has its highlight again
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from WEB-022 open point (roadmap heading lost its mark).
+
+### WEB-026 QA re-check of the redesign vs baseline
+- status: claimed
+- role: web-qa
+- claim: web-qa, run 2, 2026-12-07, tree: proto/elias-vent
+- mission: MSN-02
+- gate: G4
+- depends: WEB-022, WEB-023
+- theo: none
+- ask: none
+- done when:
+  - tests/redesign-2026-12-07.md compares every baseline check (Lighthouse x4, SEO, weight, contrast, English leftovers) and adds screenshots at 375/768/1440
+- evidence: none
+- history:
+  - 2026-12-07 lead: created from MSN-02 wave 3.
