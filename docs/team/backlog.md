@@ -549,7 +549,7 @@
   - 2026-12-08 lead: created from WEB-030 report and lead verification.
 
 ### WEB-035 Rebuild the Lilt block on the kinda-ecran engine; the plugin drawn clean, like the real one
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer, run WEB-035, 2026-12-08, tree: worktree
 - mission: MSN-03
@@ -561,9 +561,11 @@
   - the block's LED screen is drawn with kinda-ecran's own pieces (src/panneau.js LED render, src/kit.js theme « nuit », 256 x 144 scene space, police-pixel 5 x 7, the letter-by-letter logo from src/formes.js), with scenes written for Mini Lilt
   - the interactive plugin has no LED mask over it: side by side with ~/CLionProjects/kinda-mini/docs/images/organic-motion-stutter-on.png at the same size, knobs are flat pink discs with a soft glow, text is crisp, no element overlaps (Character / Wide today overlap)
   - build, e2e at 375/768/1440, axe serious/critical 0, Lighthouse mobile perf >= 95, no third-party request, no getUserMedia, no sound
-- evidence: none
+- evidence: c8e3a8b merged e2f415b; lead re-ran tests/web-035-checks.mjs (all pass at 375@3/768@2/1440@1/1440@2), redesign-e2e (axe 0, no overflow, only WEB-034 target-size false positive), build OK; lead looked at 12 frames of the title band and at design/web-035/plugin-vs-reference.png
 - history:
   - 2026-12-08 lead: created from Théo's words « pour la partie lilt reprendre le repo "kinda-ecran" pour faire le bloc » and « pour le plugin le rendu n'est pas bon » (2026-12-08).
+  - 2026-12-08 web-design-engineer: block rebuilt on kinda-ecran (src/scripts/ecran/), plugin drawn crisp at integer scale; Lighthouse mobile 100.
+  - 2026-12-08 lead: verified and merged; waits for Théo to look.
 
 ### WEB-036 Three directions for the « Cinq murs » block that look professional
 - status: done
@@ -585,9 +587,9 @@
   - 2026-12-08 lead: Théo chose B: « on part sur la B » (2026-12-08). Build in WEB-037.
 
 ### WEB-037 Build « Cinq murs » as direction B, le plateau
-- status: ready
+- status: claimed
 - role: web-design-engineer
-- claim: none
+- claim: web-design-engineer, run WEB-037, 2026-12-08, tree: worktree
 - mission: MSN-03
 - gate: G4
 - depends: WEB-035 (same role; avoid global.css conflicts)
