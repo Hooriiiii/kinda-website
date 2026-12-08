@@ -8,7 +8,7 @@ const pad = (v: number) => String(v).padStart(2, "0");
 ---
 <section id="principes" class="section" data-surface="pale" aria-labelledby="principes-title">
   <div class="container">
-    <ScrollWords as="h2" id="principes-title" class="h1 principles-title" text={site.ui.principlesHeading} mark={["tient"]} />
+    <ScrollWords as="h2" id="principes-title" class="h1 principles-title" text={site.ui.principlesHeading} />
     <ol class="principles-list">
       {site.principles.map((p, i) => (
         <li>

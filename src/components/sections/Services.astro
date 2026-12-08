@@ -3,7 +3,9 @@
 // Phone, and any width without JS: five Cartes stacked, each under its own H3.
 // >= 810 px with JS (html.js): the stage pins, scroll picks the branch
 // (scripts/fx/services.ts), names on the left, one Carte on the right.
-// The names are real buttons: click or Enter scrolls to that branch's slice.
+// The names are real buttons: focus, click or Enter scrolls to that branch's slice.
+// Hierarchy: section title .h1, names .h2 (a list, not titles), Carte lead .corps.
+// The active name is prune with a rose-500 rule, not a surlignage (page budget: three).
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
@@ -11,21 +13,20 @@ import { ui } from "../ui";
 
 const services = site.services;
 const n = services.length;
-const pad = (v: number) => String(v).padStart(2, "0");
 const isToday = (s: string) => /aujourd/i.test(s);
 ---
 <section id="branches" class="section" data-surface="soft" aria-labelledby="branches-title">
   <div class="container branches-scroll" style={`--n: ${n}`} data-services>
     <div class="branches-stage">
       <div class="branches-head">
-        <ScrollWords as="h2" id="branches-title" class="h2" text={ui.branchesHeading} />
+        <ScrollWords as="h2" id="branches-title" class="h1" text={ui.branchesHeading} />
       </div>
       <div class="branches-body">
         <ol class="branches-names">
           {services.map((s, i) => (
             <li class:list={[{ "is-active": i === 0 }]}>
               <button type="button" class="branches-name" data-name={i} aria-controls={`branch-${i}`} aria-current={i === 0 ? "true" : undefined}>
-                <mark class="surlignage">{s.name}</mark>
+                <span class="branches-word">{s.name}</span>
               </button>
             </li>
           ))}
@@ -33,7 +34,7 @@ const isToday = (s: string) => /aujourd/i.test(s);
         <div class="branches-panels">
           {services.map((s, i) => (
             <article class:list={["branch", { "is-active": i === 0 }]} id={`branch-${i}`} data-branch={i}>
-              <h3 class="h3 branch-name">{s.name}</h3>
+              <h3 class="h2 branch-name">{s.name}</h3>
               <div class="carte--pleine branch-card" data-surface="rose">
                 <span class:list={["etiquette", { "etiquette--fill": isToday(s.captions[0]) }]}>{s.captions[0]}</span>
                 {s.wall && <p class="branch-wall">{s.wall}</p>}
@@ -45,8 +46,7 @@ const isToday = (s: string) => /aujourd/i.test(s);
         </div>
       </div>
       <div class="branches-meta" aria-hidden="true">
-        <p class="branches-counter"><span data-counter>01</span> / {pad(n)}</p>
-        <div class="branches-progress"><div class="branches-fill" style={`transform: scaleX(${1 / n})`} data-fill></div></div>
+        <div class="branches-progress"><div class="branches-fill" style="transform: scaleX(0)" data-fill></div></div>
       </div>
     </div>
   </div>

@@ -1,37 +1,56 @@
-import { onScrollFrame, reducedMotion } from "./lib";
-
-const EASE = (p: number) => 1 - Math.pow(1 - p, 3);
-// C2-continuous smootherstep: eases in and out so a scrubbed reveal has no abrupt onset.
-const SMOOTH = (p: number) => p * p * p * (p * (p * 6 - 15) + 10);
+import { reducedMotion } from "./lib";
 
 /**
- * ScrollWords: each word span (.sw) reveals (opacity 0->1, blur 26px->0) by its
- * own viewport position between 95% and 52% of the viewport height.
- * ScrollFade: blocks (.sf) fade in, un-blur from 14px and drift up 14px between
- * 102% and 42% of the viewport height (smootherstep). Both reverse on scroll up.
+ * One-shot, time-based reveals (design/audit-2026-12-08/ines.md, finding 1).
+ * A ScrollWords heading ([data-reveal]) or a ScrollFade block (.sf) gets `.is-in`
+ * once, when it crosses 92 % of the viewport height; CSS runs the transition
+ * (global.css « Reveals »). Never scrubbed, never reversed, so nothing parks
+ * half-revealed when the reader stops. Anything already above the viewport
+ * (reload mid-page, anchor jump) is revealed at once. A `reveal:in` event lets
+ * the surlignage chain after the words.
  */
-const words = Array.from(document.querySelectorAll<HTMLElement>(".sw"));
-const blocks = Array.from(document.querySelectorAll<HTMLElement>(".sf"));
+const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], .sf"));
 
-if (!reducedMotion() && (words.length || blocks.length)) {
-  onScrollFrame(() => {
-    const vh = window.innerHeight || 1;
-    const ws = vh * 0.95;
-    const we = vh * 0.52;
-    for (const s of words) {
-      const r = s.getBoundingClientRect();
-      const e = EASE(Math.max(0, Math.min(1, (ws - r.top) / (ws - we))));
-      s.style.opacity = String(e);
-      s.style.filter = e < 0.999 ? "blur(" + ((1 - e) * 26).toFixed(2) + "px)" : "none";
-    }
-    const bs = vh * 1.02;
-    const be = vh * 0.42;
-    for (const el of blocks) {
-      const r = el.getBoundingClientRect();
-      const e = SMOOTH(Math.max(0, Math.min(1, (bs - r.top) / (bs - be))));
-      el.style.opacity = e.toFixed(3);
-      el.style.transform = e < 0.999 ? "translate3d(0," + ((1 - e) * 14).toFixed(2) + "px,0)" : "none";
-      el.style.filter = e < 0.999 ? "blur(" + ((1 - e) * 14).toFixed(2) + "px)" : "none";
-    }
-  });
+const show = (el: HTMLElement) => {
+  if (el.classList.contains("is-in")) return;
+  el.classList.add("is-in");
+  el.dispatchEvent(new CustomEvent("reveal:in"));
+};
+
+if (items.length) {
+  if (reducedMotion() || !("IntersectionObserver" in window)) items.forEach(show);
+  else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting || e.boundingClientRect.bottom < 0) {
+            show(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 }
+    );
+    items.forEach((el) => io.observe(el));
+    // A long programmatic jump can carry an element from below to above the
+    // viewport between two observer checks; settle those once scrolling stops.
+    let t = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        clearTimeout(t);
+        t = window.setTimeout(() => {
+          const vh = window.innerHeight;
+          for (const el of items) {
+            if (el.classList.contains("is-in")) continue;
+            if (el.getBoundingClientRect().top < vh * 0.92) {
+              show(el);
+              io.unobserve(el);
+            }
+          }
+        }, 160);
+      },
+      { passive: true }
+    );
+  }
 }

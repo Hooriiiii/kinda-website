@@ -2,7 +2,8 @@
 // Statement on rose (« Le talent ne manque pas. La place, si. ») and its proof:
 // the one sourced figure (W-010), always shown with its source.
 // The final value is in the HTML; scripts/fx/figure.ts counts up to it once on
-// the aria-hidden visual copy, while screen readers get the sr-only final value.
+// the aria-hidden visual copy (an invisible copy holds the width), while screen
+// readers get the sr-only final value.
 import { site } from "../../lib/site";
 import { sourceLine } from "../ui";
 import ScrollWords from "../ScrollWords.astro";
@@ -10,20 +11,20 @@ import Star from "../Star.astro";
 import { fr } from "../typo";
 const { gallery, figure } = site;
 const statement = `${gallery.heading.trim()} ${gallery.headingMuted.trim()}`;
+// Three stars, two sizes (24, 44), small tilts (global.css « Étoile »).
 const stars = [
-  { size: 30, rotate: 18, style: "top:12%;left:7%;--dur:10s", desk: true },
-  { size: 20, rotate: -12, style: "top:22%;right:10%;--dur:8s", desk: true },
-  { size: 40, rotate: -22, style: "bottom:16%;left:12%;--dur:11s", desk: true },
-  { size: 18, rotate: 10, style: "top:8%;right:30%;--dur:9s", desk: true },
+  { size: 24, rotate: 10, style: "top:12%;left:7%;--depth:0.1;--sway:-3s", desk: true },
+  { size: 24, rotate: -12, style: "top:20%;right:10%;--depth:0.06;--sway:-9s", desk: true },
+  { size: 44, rotate: -8, style: "bottom:16%;left:12%;--depth:0.14;--sway:-5s", desk: true },
 ];
 ---
 <section class="section statement" data-surface="rose" aria-labelledby="statement-title">
-  {stars.map((s) => <Star class={`star float${s.desk ? " star--desk" : ""}`} size={s.size} rotate={s.rotate} style={s.style} />)}
+  {stars.map((s) => <Star class={`star${s.desk ? " star--desk" : ""}`} size={s.size} rotate={s.rotate} style={s.style} />)}
   <img class="statement-licorne" src="/brand/licorne-contour-pale.webp" alt="" width="269" height="297" loading="lazy" decoding="async" />
   <div class="container statement-inner">
     <ScrollWords as="h2" id="statement-title" class="display statement-title" text={statement} mark={["La place"]} />
     <figure class="figure">
-      <p class="figure-value"><span aria-hidden="true" data-count={figure.value}>{figure.value}</span><span class="sr-only">{fr(figure.value)}</span></p>
+      <p class="figure-value"><span aria-hidden="true" data-count={figure.value}>{figure.value}</span><span class="figure-ghost" aria-hidden="true">{figure.value}</span><span class="sr-only">{fr(figure.value)}</span></p>
       <p class="corps figure-label">{fr(figure.label)}</p>
       <figcaption>{fr(sourceLine(figure.source))}</figcaption>
     </figure>
