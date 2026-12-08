@@ -1,0 +1,905 @@
+{
+ "fold_375": [
+  "A [6-50] ",
+  "BUTTON [6-50] Ouvrir le menu",
+  "H1 [105-419] KINDA fait grandir les artistes électro qui émergent : des plugins pour leur son, un média",
+  "A [459-511] Écrire à KINDA →",
+  "A [527-579] Voir la vision"
+ ],
+ "sections_375": {
+  "pageHeight": 8768,
+  "screens": 10.8,
+  "list": [
+   {
+    "id": "top",
+    "h": "KINDA fait grandir les artistes électro qui émergent : des p",
+    "top": 57,
+    "height": 847,
+    "screens": 1.04,
+    "topScreens": 0.07
+   },
+   {
+    "id": "vision",
+    "h": "Aider les artistes qui émergent à créer, être découverts, se",
+    "top": 904,
+    "height": 638,
+    "screens": 0.79,
+    "topScreens": 1.11
+   },
+   {
+    "id": "branches",
+    "h": "Cinq murs, une branche pour chacun",
+    "top": 1542,
+    "height": 1919,
+    "screens": 2.36,
+    "topScreens": 1.9
+   },
+   {
+    "id": "ou-on-va",
+    "h": "Ce qui existe déjà, ce qui arrive",
+    "top": 3460,
+    "height": 1371,
+    "screens": 1.69,
+    "topScreens": 4.26
+   },
+   {
+    "id": "section",
+    "h": "Lilt",
+    "top": 4831,
+    "height": 679,
+    "screens": 0.84,
+    "topScreens": 5.95
+   },
+   {
+    "id": "section statement",
+    "h": "Le talent ne manque pas. La place, si.",
+    "top": 5511,
+    "height": 493,
+    "screens": 0.61,
+    "topScreens": 6.79
+   },
+   {
+    "id": "principes",
+    "h": "Quatre principes qu'on tient, toujours",
+    "top": 6004,
+    "height": 1076,
+    "screens": 1.32,
+    "topScreens": 7.39
+   },
+   {
+    "id": "questions",
+    "h": "Ce qu'on nous demande",
+    "top": 7080,
+    "height": 678,
+    "screens": 0.84,
+    "topScreens": 8.72
+   },
+   {
+    "id": "contact",
+    "h": "On construit KINDA avec celles et ceux qui y croient",
+    "top": 7758,
+    "height": 593,
+    "screens": 0.73,
+    "topScreens": 9.55
+   },
+   {
+    "id": "footer",
+    "h": "",
+    "top": 8351,
+    "height": 417,
+    "screens": 0.51,
+    "topScreens": 10.28
+   }
+  ],
+  "mailtos": [
+   459,
+   8091,
+   8415
+  ]
+ },
+ "hero_375": {
+  "fontSize": "48px",
+  "lineHeight": "52.32px",
+  "height": 314,
+  "lines": 6,
+  "bottom": 419
+ },
+ "axe_375": [],
+ "tab_375": [
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/#top",
+   "sec": "topbar",
+   "inView": true,
+   "w": 62,
+   "h": 44,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Ouvrir le menu",
+   "href": null,
+   "sec": "topbar",
+   "inView": true,
+   "w": 101,
+   "h": 44,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Écrire à KINDA →",
+   "href": "mailto:team.at.kinda@gmail.com",
+   "sec": "top",
+   "inView": true,
+   "w": 185,
+   "h": 52,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Voir la vision",
+   "href": "/#vision",
+   "sec": "top",
+   "inView": true,
+   "w": 142,
+   "h": 52,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 0
+  },
+  {
+   "tag": "BUTTON",
+   "text": "KINDA, c'est quoi ? +",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 335,
+   "h": 78,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 6870
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Pourquoi des plugins et un média ensembl",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 335,
+   "h": 96,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 6870
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Qui est derrière KINDA ? +",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 335,
+   "h": 78,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 6870
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Festival, marque, label : on peut travai",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 335,
+   "h": 96,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 6870
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Je suis un artiste qui émerge, comment m",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 335,
+   "h": 96,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 6873
+  },
+  {
+   "tag": "A",
+   "text": "Écrire à KINDA →",
+   "href": "mailto:team.at.kinda@gmail.com",
+   "sec": "contact",
+   "inView": true,
+   "w": 185,
+   "h": 52,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "INSTAGRAM Kinda News",
+   "href": "https://www.instagram.com/kindanewsfrance/",
+   "sec": "contact",
+   "inView": true,
+   "w": 170,
+   "h": 44,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "team.at.kinda@gmail.com",
+   "href": "mailto:team.at.kinda@gmail.com",
+   "sec": "footer",
+   "inView": true,
+   "w": 149,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "Instagram · Kinda News",
+   "href": "https://www.instagram.com/kindanewsfrance/",
+   "sec": "footer",
+   "inView": true,
+   "w": 149,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "La vision",
+   "href": "/#vision",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "Ce qu'on fait",
+   "href": "/#branches",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "Où on va",
+   "href": "/#ou-on-va",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7711
+  },
+  {
+   "tag": "A",
+   "text": "Questions",
+   "href": "/#questions",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 7739
+  }
+ ],
+ "errors_375": [],
+ "fold_1440": [
+  "A [10-54] ",
+  "A [9-55] La vision",
+  "A [9-55] Ce qu'on fait",
+  "A [9-55] Où on va",
+  "A [10-54] Écrire à KINDA",
+  "H1 [217-600] KINDA fait grandir les artistes électro qui émergent : des plugins pour leur son, un média",
+  "A [640-692] Écrire à KINDA →",
+  "A [640-692] Voir la vision"
+ ],
+ "sections_1440": {
+  "pageHeight": 11787,
+  "screens": 13.1,
+  "list": [
+   {
+    "id": "top",
+    "h": "KINDA fait grandir les artistes électro qui émergent : des p",
+    "top": 65,
+    "height": 836,
+    "screens": 0.93,
+    "topScreens": 0.07
+   },
+   {
+    "id": "vision",
+    "h": "Aider les artistes qui émergent à créer, être découverts, se",
+    "top": 901,
+    "height": 871,
+    "screens": 0.97,
+    "topScreens": 1
+   },
+   {
+    "id": "branches",
+    "h": "Cinq murs, une branche pour chacun",
+    "top": 1772,
+    "height": 3816,
+    "screens": 4.24,
+    "topScreens": 1.97
+   },
+   {
+    "id": "ou-on-va",
+    "h": "Ce qui existe déjà, ce qui arrive",
+    "top": 5589,
+    "height": 1250,
+    "screens": 1.39,
+    "topScreens": 6.21
+   },
+   {
+    "id": "section",
+    "h": "Lilt",
+    "top": 6839,
+    "height": 764,
+    "screens": 0.85,
+    "topScreens": 7.6
+   },
+   {
+    "id": "section statement",
+    "h": "Le talent ne manque pas. La place, si.",
+    "top": 7603,
+    "height": 804,
+    "screens": 0.89,
+    "topScreens": 8.45
+   },
+   {
+    "id": "principes",
+    "h": "Quatre principes qu'on tient, toujours",
+    "top": 8407,
+    "height": 1133,
+    "screens": 1.26,
+    "topScreens": 9.34
+   },
+   {
+    "id": "questions",
+    "h": "Ce qu'on nous demande",
+    "top": 9540,
+    "height": 756,
+    "screens": 0.84,
+    "topScreens": 10.6
+   },
+   {
+    "id": "contact",
+    "h": "On construit KINDA avec celles et ceux qui y croient",
+    "top": 10297,
+    "height": 664,
+    "screens": 0.74,
+    "topScreens": 11.44
+   },
+   {
+    "id": "footer",
+    "h": "",
+    "top": 10960,
+    "height": 827,
+    "screens": 0.92,
+    "topScreens": 12.18
+   }
+  ],
+  "mailtos": [
+   640,
+   10724,
+   11024
+  ]
+ },
+ "hero_1440": {
+  "fontSize": "87.9864px",
+  "lineHeight": "95.9052px",
+  "height": 384,
+  "lines": 4,
+  "bottom": 600
+ },
+ "axe_1440": [],
+ "tab_1440": [
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/#top",
+   "sec": "topbar",
+   "inView": true,
+   "w": 62,
+   "h": 44,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "La vision",
+   "href": "/#vision",
+   "sec": "topbar",
+   "inView": true,
+   "w": 52,
+   "h": 46,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Ce qu'on fait",
+   "href": "/#branches",
+   "sec": "topbar",
+   "inView": true,
+   "w": 72,
+   "h": 46,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Où on va",
+   "href": "/#ou-on-va",
+   "sec": "topbar",
+   "inView": true,
+   "w": 52,
+   "h": 46,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Écrire à KINDA",
+   "href": "/#contact",
+   "sec": "topbar",
+   "inView": true,
+   "w": 136,
+   "h": 44,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "barOpacity": "1",
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Écrire à KINDA →",
+   "href": "mailto:team.at.kinda@gmail.com",
+   "sec": "top",
+   "inView": true,
+   "w": 185,
+   "h": 52,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 0
+  },
+  {
+   "tag": "A",
+   "text": "Voir la vision",
+   "href": "/#vision",
+   "sec": "top",
+   "inView": true,
+   "w": 142,
+   "h": 52,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 0
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Créer",
+   "href": null,
+   "sec": "branches",
+   "inView": true,
+   "w": 145,
+   "h": 80,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 1717
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Être vu",
+   "href": null,
+   "sec": "branches",
+   "inView": true,
+   "w": 181,
+   "h": 80,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 1717
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Sortir",
+   "href": null,
+   "sec": "branches",
+   "inView": true,
+   "w": 140,
+   "h": 80,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 1717
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Se rencontrer",
+   "href": null,
+   "sec": "branches",
+   "inView": true,
+   "w": 338,
+   "h": 80,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 1717
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Jouer",
+   "href": null,
+   "sec": "branches",
+   "inView": true,
+   "w": 145,
+   "h": 80,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 1717
+  },
+  {
+   "tag": "BUTTON",
+   "text": "KINDA, c'est quoi ? +",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 710,
+   "h": 94,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 9278
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Pourquoi des plugins et un média ensembl",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 710,
+   "h": 94,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 9278
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Qui est derrière KINDA ? +",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 710,
+   "h": 94,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 9278
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Festival, marque, label : on peut travai",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 710,
+   "h": 94,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 9278
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Je suis un artiste qui émerge, comment m",
+   "href": null,
+   "sec": "questions",
+   "inView": true,
+   "w": 710,
+   "h": 94,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 9278
+  },
+  {
+   "tag": "A",
+   "text": "Écrire à KINDA →",
+   "href": "mailto:team.at.kinda@gmail.com",
+   "sec": "contact",
+   "inView": true,
+   "w": 185,
+   "h": 52,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "INSTAGRAM Kinda News",
+   "href": "https://www.instagram.com/kindanewsfrance/",
+   "sec": "contact",
+   "inView": true,
+   "w": 170,
+   "h": 44,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "team.at.kinda@gmail.com",
+   "href": "mailto:team.at.kinda@gmail.com",
+   "sec": "footer",
+   "inView": true,
+   "w": 149,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "Instagram · Kinda News",
+   "href": "https://www.instagram.com/kindanewsfrance/",
+   "sec": "footer",
+   "inView": true,
+   "w": 149,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "La vision",
+   "href": "/#vision",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "Ce qu'on fait",
+   "href": "/#branches",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "Où on va",
+   "href": "/#ou-on-va",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  },
+  {
+   "tag": "A",
+   "text": "Questions",
+   "href": "/#questions",
+   "sec": "footer",
+   "inView": true,
+   "w": 72,
+   "h": 28,
+   "outline": "solid 2px",
+   "effOpacity": 1,
+   "scrollY": 10300
+  }
+ ],
+ "errors_1440": [],
+ "reduced": {
+  "hiddenRevealNodes": 0,
+  "runningAnimations": [],
+  "lenis": false
+ },
+ "zoom200-1280x800": {
+  "overflowX": false,
+  "barH": 57,
+  "barPctOfViewport": 14,
+  "h1Bottom": 358,
+  "vh": 400,
+  "pageScreens": 22
+ },
+ "zoom200-1440x900": {
+  "overflowX": false,
+  "barH": 57,
+  "barPctOfViewport": 13,
+  "h1Bottom": 371,
+  "vh": 450,
+  "pageScreens": 20.3
+ },
+ "textZoom": {
+  "before": [
+   [
+    "h1",
+    "48px"
+   ],
+   [
+    ".corps",
+    "20.0212px"
+   ],
+   [
+    ".btn-label",
+    "15px"
+   ],
+   [
+    ".faq-btn",
+    "18.0112px"
+   ],
+   [
+    ".body",
+    "17px"
+   ],
+   [
+    ".label",
+    "12px"
+   ],
+   [
+    ".etiquette",
+    "12px"
+   ]
+  ],
+  "after": [
+   [
+    "h1",
+    "48px"
+   ],
+   [
+    ".corps",
+    "20.0212px"
+   ],
+   [
+    ".btn-label",
+    "15px"
+   ],
+   [
+    ".faq-btn",
+    "18.0112px"
+   ],
+   [
+    ".body",
+    "17px"
+   ],
+   [
+    ".label",
+    "12px"
+   ],
+   [
+    ".etiquette",
+    "12px"
+   ]
+  ]
+ },
+ "branchesPin": {
+  "height": 3816,
+  "screens": 4.24,
+  "panelsAriaHidden": [
+   [
+    "branch",
+    "0",
+    "visible",
+    false
+   ],
+   [
+    "branch is-active",
+    "1",
+    "visible",
+    false
+   ],
+   [
+    "branch",
+    "0",
+    "visible",
+    false
+   ],
+   [
+    "branch",
+    "0",
+    "visible",
+    false
+   ],
+   [
+    "branch",
+    "0",
+    "visible",
+    false
+   ]
+  ]
+ },
+ "mobileTargets": [
+  [
+   "",
+   335,
+   37
+  ],
+  [
+   "",
+   335,
+   37
+  ],
+  [
+   "",
+   335,
+   37
+  ],
+  [
+   "",
+   335,
+   37
+  ],
+  [
+   "team.at.kinda@gmail.com",
+   149,
+   28
+  ],
+  [
+   "Instagram · Kinda News",
+   149,
+   28
+  ],
+  [
+   "La vision",
+   72,
+   28
+  ],
+  [
+   "Ce qu'on fait",
+   72,
+   28
+  ],
+  [
+   "Où on va",
+   72,
+   28
+  ],
+  [
+   "Questions",
+   72,
+   28
+  ]
+ ]
+}
