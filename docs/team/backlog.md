@@ -566,7 +566,7 @@
   - 2026-12-08 lead: created from Théo's words « pour la partie lilt reprendre le repo "kinda-ecran" pour faire le bloc » and « pour le plugin le rendu n'est pas bon » (2026-12-08).
 
 ### WEB-036 Three directions for the « Cinq murs » block that look professional
-- status: waiting-theo
+- status: done
 - role: web-art-director
 - claim: web-art-director, run WEB-036, 2026-12-08, tree: main (design/ only)
 - mission: MSN-03
@@ -582,3 +582,23 @@
 - history:
   - 2026-12-08 lead: created from Théo's words « "Cinq murs, une branche pour chacun" bonne idée ce bloc mais le rendu est pas pro » (2026-12-08). Lead captures: design/web-036 brief.
   - 2026-12-08 web-art-director: 3 directions + comparatif delivered (no Bash); lead ran shoot.mjs and looked at all six shots. B recommended.
+  - 2026-12-08 lead: Théo chose B: « on part sur la B » (2026-12-08). Build in WEB-037.
+
+### WEB-037 Build « Cinq murs » as direction B, le plateau
+- status: ready
+- role: web-design-engineer
+- claim: none
+- mission: MSN-03
+- gate: G4
+- depends: WEB-035 (same role; avoid global.css conflicts)
+- theo: listen — ask: does the built plateau match the mock and feel pro?
+- ask: none
+- done when:
+  - Services.astro rebuilt from design/web-036/b-plateau/index.html: rose-500 stage, LED screen with the kinda-ecran 5 x 7 font spelling the verb, lower-third with branch, programme list 01-05 as buttons (aria-current), progress bar
+  - screen, lower-third and programme always in sync (one index); the old desync and ghost text gone, shown failing first
+  - phone: sticky screen, lower-thirds scroll under; no-JS and reduced motion readable; étoile not clipped
+  - if the dark screen doubles the Lilt night block once WEB-035 lands, use the kinda-ecran « rose » theme and show both to Théo
+  - build, e2e 375/768/1440, axe serious/critical 0, Lighthouse mobile perf >= 95
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from Théo's choice of B (2026-12-08); waits for WEB-035 to finish (one item per role).
