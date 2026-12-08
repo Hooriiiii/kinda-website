@@ -3,14 +3,14 @@
 //
 // A switch has two phases. Exit (EXIT ms): the shown bandeau wipes out to the left; nothing else
 // changes, so everything still names the old branch. Commit: the index moves for all four at once,
-// the new bandeau wipes in from the left, the old verb slides up out of the panel and the new one
-// slides in from below (CSS, 0.35 s). Scroll that moves on during an exit only changes the target;
+// the new bandeau wipes in from the left, the old verb slides out of the panel and the new one in,
+// both in the scroll's direction (CSS, 0.35 s). Scroll that moves on during an exit only changes the target;
 // the commit takes the latest one. So a name never sits next to another branch's card, and two
 // bandeaux are never readable at once. Reduced motion: commit at once, no wipe, no slide.
 //
 // Desktop (>= 810 x 600, JS): the stage pins, scroll progress picks the target; programme buttons
 // scroll to their slice (click, or keyboard focus). Phone / tablet: no pin; the panel is sticky and
-// the bandeau that reaches its bottom edge is the target. Without JS nothing here runs: every
+// the first bandeau still readable under it is the target. Without JS nothing here runs: every
 // bandeau is shown under its verb and the panel shows the first verb.
 import { onScrollFrame, scrollToY, reducedMotion } from "../lib";
 
@@ -36,9 +36,22 @@ if (root) {
   let onScreen = false; // the panel in the viewport: only then do the wipe and the slide run
 
   const commit = (i: number) => {
-    // the verb that leaves slides up (only if it was showing and the panel is seen)
+    // the slide follows the scroll: forward, the old verb leaves up and the new one comes from below;
+    // back, both move down. Only the leaving verb keeps a slide class (no stale is-up / is-down).
+    const back = i < shown;
+    const slide = onScreen && !calme && i !== shown;
     mots.forEach((m, k) => {
-      m.classList.toggle("is-up", k === shown && k !== i && onScreen && !calme);
+      const leaving = slide && k === shown;
+      if (k === i && slide) {
+        // set the entering verb on its start side without a transition, then let it slide in
+        m.style.transition = "none";
+        m.classList.remove("is-on", "is-up", "is-down");
+        m.classList.add(back ? "is-up" : "is-down");
+        void m.offsetWidth;
+        m.style.transition = "";
+      }
+      m.classList.toggle("is-up", leaving && !back);
+      m.classList.toggle("is-down", leaving && back);
       m.classList.toggle("is-on", k === i);
     });
     shown = i;
@@ -75,21 +88,23 @@ if (root) {
     return { rect, total, p: Math.min(Math.max(-rect.top, 0), total) / total };
   };
   const sticky = root.querySelector<HTMLElement>("[data-mast]")!;
+  const tiersBox = root.querySelector<HTMLElement>("[data-tiers]")!;
   onScrollFrame(() => {
     if (pin.matches) {
       request(Math.max(0, Math.min(n - 1, Math.floor(progress().p * n * 0.999))));
     } else {
-      // the bandeau whose top has passed the screen's bottom edge (plus a little) is the target
       const mr = sticky.getBoundingClientRect();
-      const line = mr.bottom + 24;
-      const bar = parseFloat(getComputedStyle(sticky).top) || 0;
-      sticky.classList.toggle("is-stuck", mr.top <= bar + 0.5 && root.getBoundingClientRect().bottom > mr.bottom);
-      let i = 0;
+      // the last bandeau hangs out of the sticky panel's box (CSS --plateau-fin): the panel lets go
+      // before that bandeau reaches it, so it is never faded nor cut (WEB-040)
+      const fin = `${Math.ceil(tiers[n - 1].getBoundingClientRect().height + (parseFloat(getComputedStyle(tiersBox).paddingBottom) || 0)) + FADE_FROM}px`;
+      if (root.style.getPropertyValue("--plateau-fin") !== fin) root.style.setProperty("--plateau-fin", fin);
+      // the target is the first bandeau still readable (opacity > 0.5)
+      let i = -1;
       tiers.forEach((t, k) => {
         const top = t.getBoundingClientRect().top;
-        if (top <= line) i = k;
         const o = Math.max(0, Math.min(1, (top - mr.bottom - FADE_TO) / (FADE_FROM - FADE_TO)));
         t.style.opacity = o >= 1 ? "" : o.toFixed(3);
+        if (i < 0 && o > 0.5) i = k;
       });
       request(i);
     }

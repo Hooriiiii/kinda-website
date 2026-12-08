@@ -2,7 +2,7 @@
  * Page side of the #lilt LED screen (WEB-030, WEB-035, WEB-039). Loaded with import() only when the
  * block is about one viewport away (section.ts). The drawing runs in a Worker on an OffscreenCanvas
  * (moteur.js); this file only sizes the screen to the block, runs it while it is near and the tab is
- * shown, forwards the pass button, and mirrors the current scene (data-scene, data-plugin-rect) for
+ * shown, forwards the pass button, and mirrors the current scene (data-scene, data-plugin-rect, data-indice) for
  * the cursor and the tests. Browsers without transferControlToOffscreen run the same engine here,
  * capped at 24 fps. Never asks for the microphone, never plays sound.
  */
@@ -43,6 +43,9 @@ export async function monter(root: HTMLElement) {
   let textes: unknown = null;
   try { textes = JSON.parse(root.dataset.liltTextes || "null"); } catch { textes = null; }
   if (!canvas || !textes) return;
+  // the pass hint: « TOUCHE » wording on touch screens (WEB-040)
+  const tx = textes as { pluginInvite?: string; pluginInviteTouch?: string };
+  if (tx.pluginInviteTouch && window.matchMedia("(pointer: coarse)").matches) tx.pluginInvite = tx.pluginInviteTouch;
 
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator as Navigator & { deviceMemory?: number };
@@ -54,6 +57,7 @@ export async function monter(root: HTMLElement) {
     if (m.type === "pret") root.classList.add("is-live");
     else if (m.type === "scene") root.dataset.scene = String(m.id);
     else if (m.type === "plugin") root.dataset.pluginRect = JSON.stringify(m.r);
+    else if (m.type === "indice") root.dataset.indice = JSON.stringify(m.r);
   };
 
   if ("transferControlToOffscreen" in canvas && typeof Worker === "function") {

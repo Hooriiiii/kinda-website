@@ -1,0 +1,21 @@
+PASS 375 panel verb = first readable bandeau at 27/27 steps 
+PASS 375 last bandeau never left faded 
+PASS 375 no strip above the stuck panel, bar hidden (bar bottom 0, panel top 0)
+PASS 390 panel verb = first readable bandeau at 26/26 steps 
+PASS 390 last bandeau never left faded 
+PASS 390 no strip above the stuck panel, bar hidden (bar bottom 0, panel top 0)
+PASS 768 panel verb = first readable bandeau at 27/27 steps 
+PASS 768 last bandeau never left faded 
+PASS 768 no strip above the stuck panel, bar hidden (bar bottom 0, panel top 0)
+PASS 1440 verb ink centred in the visible panel (offsets 0, 1, 0, 1, 0 px, <= 6)
+PASS 1440 no two verbs moving in opposite directions (587 frames, 0 bad) 
+PASS 1440 at rest one verb on, no stale slide class (- | - | - | is-on | -)
+PASS 1440 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant > nom)
+PASS 1440 steady pass hint « CLIQUE POUR CONTINUER » (fine) on every scene: nom 24/24%, plugin 24/24%, but 24/24%, gamme 24/24%, premier 24/24%, gestes 24/24%, payant 24/24%
+PASS 1440 focus frame on four sides clear of the seams (104-796 vs seams 96-804, 3px)
+PASS 1440 label « Passer à la scène suivante » as a visible pill on focus (216x32)
+PASS 375 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant > nom)
+PASS 375 steady pass hint « TOUCHE POUR CONTINUER » (coarse) on every scene: nom 20/20%, plugin 20/20%, but 20/20%, gamme 20/20%, premier 20/20%, gestes 20/20%, payant 20/20%
+PASS 375 plugin readable: 1.51 css px per plugin px (>= 1.4), piece 97 % of the block width (>= 60)
+PASS poster copy = site.json (KINDA PLUGIN / LES PLUGINS AUDIO DE KINDA / KINDA MINI / NOTRE GAMME DE PLUGINS GRATUITS)
+all pass

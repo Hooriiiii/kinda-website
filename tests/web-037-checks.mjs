@@ -232,14 +232,15 @@ for (const [w, h] of [[375, 812], [768, 1024]]) {
       if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
       await new Promise((r) => setTimeout(r, 400));
       const r2 = scr.getBoundingClientRect();
-      out.push({ i, screen: Number(scr.dataset.index), top: Math.round(r2.top), h: Math.round(r2.height), cardTop: Math.round(cards[i].getBoundingClientRect().top), sb: Math.round(r2.bottom) });
+      // WEB-040: the panel sticks under the bar's visible part (top 0 when the bar has slid away)
+      const barBottom = Math.max(0, document.querySelector("[data-topbar]").getBoundingClientRect().bottom);
+      out.push({ i, screen: Number(scr.dataset.index), top: Math.round(r2.top - barBottom), h: Math.round(r2.height), cardTop: Math.round(cards[i].getBoundingClientRect().top), sb: Math.round(r2.bottom) });
     }
     return out;
   });
   if (!res) ck(false, `${w} sticky screen (no [data-ecran])`);
   else {
-    const bar = w < 810 ? 56 : 64;
-    const notStuck = res.filter((r) => r.i > 0 && Math.abs(r.top - bar) > 24);
+    const notStuck = res.filter((r) => r.i > 0 && Math.abs(r.top) > 24);
     ck(notStuck.length === 0, `${w} screen sticks under the top bar (${res.map((r) => r.top).join(",")})`);
     const off = res.filter((r) => r.screen !== r.i);
     ck(off.length === 0, `${w} screen follows the lower-third under it (${res.map((r) => r.i + "->" + r.screen).join(" ")})`);

@@ -7,7 +7,7 @@
 // (lilt.ecran.scenes : { id, grand, petit, liste? }) ; chaque scène a son geste :
 //   nom : les lettres tombent et rebondissent ; but : tapé puis surligné ; gamme : le logo KINDA tombe
 //   lettre par lettre et « mini » se pose (le logo de la gamme) ; premier : allumé en trame sur le tempo ;
-//   plugin : Mini Lilt lui-même, passé par les LED ; gestes : les cinq réglages animés ; payant : vague.
+//   plugin (en deuxième) : Mini Lilt lui-même, passé par les LED ; gestes : les cinq réglages animés ; payant : vague.
 // Couleurs : seulement les rôles du thème « nuit » (P) ; le texte sur le rose est prune (charte).
 import { P, C, E, fen, clamp, hasard, logo, positionsLettres, ratioLogo, etoile, eclat, point, textePixel, largeurPixel, bayer } from './kit.js';
 import { MINI } from '../lilt/lilt-n3.js';
@@ -109,11 +109,26 @@ function tramer(ctx, x, y, w, h, p) {
 const nb = (b) => b.lignes.join(' ').length;
 
 // La zone du texte : la grille moins une marge (les joints tramés du bloc mordent sur les bords haut et
-// bas) ; fonds, poussière, égaliseur et cadre prennent toute la grille.
+// bas) et moins la ligne de l'invitation en bas (WEB-040, indice()) ; fonds, poussière, égaliseur et
+// cadre prennent toute la grille. bas : les rangées réservées sous la zone (ecran.js, selon le joint).
+let bas = 0;
+export const reserver = (rangs) => { bas = rangs; };
 export function zone(W, H) {
   const mx = Math.max(3, Math.round(W * 0.05)), my = Math.max(3, Math.round(H * 0.085));
-  return { x: mx, y: my, w: W - 2 * mx, h: H - 2 * my };
+  return { x: mx, y: my, w: W - 2 * mx, h: H - my - Math.max(my, bas) };
 }
+// L'invitation à passer (WEB-040) : petite, fixe, sous la zone, sur toutes les scènes ; rend sa place.
+const INDICE = 10; // une ligne de texte pixel à la taille 1 (accents compris)
+const ECART_INDICE = 6; // LED entre le joint et le pied des lettres : le cadre du focus passe dessous
+export function indice(ctx, txt, W, H, joint) {
+  if (!txt) return null;
+  const b = bloc(txt, W - 6, INDICE, 1), cx = Math.round(W / 2), y = H - joint - ECART_INDICE - INDICE, x = Math.round(cx - b.w / 2);
+  // une plaque de fond sous le texte : l'égaliseur de « premier » ou la poussière ne le brouillent pas
+  ctx.fillStyle = P.fond; ctx.fillRect(x - 2, y, b.w + 4, b.h + 1);
+  ecrire(ctx, b, cx, y, P.doux);
+  return { x, y, w: b.w, h: b.h };
+}
+export const reserveIndice = (joint) => joint + ECART_INDICE + INDICE + 4;
 // Grand texte + petit texte : le grand le plus gros possible sur part de la hauteur, le petit au plus
 // à la moitié de sa taille ; les deux centrés ensemble.
 function paire(sc, Z, part = 0.62, haut = 0) {
@@ -353,27 +368,42 @@ function payant(sc) {
 
 // plugin : Mini Lilt lui-même (lilt-n3.js, dessiné par moteur.js dans sa fenêtre de 456 x 352), réduit
 // sur la grille de LED : chaque LED prend la couleur moyenne de ce qu'elle couvre, comme la maquette
-// d'origine vue à travers le masque. Il vit (démo automatique). Dessous, l'invitation clignote. Il
-// reste jusqu'au clic (ou ~12 s) : ecran.js le dissout alors en trame vers la scène suivante.
-function plugin(invite, fenetre) {
+// d'origine vue à travers le masque. Il vit (démo automatique). Il reste jusqu'au clic (ou ~12 s) :
+// ecran.js le dissout alors en trame vers la scène suivante.
+// Portrait (WEB-040) : la fenêtre entière y serait illisible ; seule la rangée Voice + Texture
+// (y 44 à 192), coupée en deux avant le losange de TEXTURE (x 243) et empilée (Voice dessus, Texture
+// dessous), à peu près 2x plus grande.
+const RANGEE = { y: 44, h: 148, voix: [0, 242], texture: [238, 456] };
+function plugin(fenetre) {
   return {
     id: 'plugin', duree: 12, plugin: true,
     dessin(ctx, t, { W, H, place }) {
       const Z = zone(W, H);
-      const b = bloc(invite, Z.w, Math.max(7, Z.h * 0.06), 3);
-      const k = Math.min(Z.w / fenetre.W, (Z.h - b.h - 4) / fenetre.H);
-      const w = Math.round(fenetre.W * k), h = Math.round(fenetre.H * k);
-      const x = Math.round(Z.x + (Z.w - w) / 2), y = Math.round(Z.y + (Z.h - b.h - 4 - h) / 2);
       const c = fenetre.dessiner(t);
-      if (c) {
+      const dessiner = (sx, sy, sw, sh, x, y, k) => {
+        if (!c) return;
         ctx.save();
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(c, x, y, w, h);
+        ctx.drawImage(c, sx, sy, sw, sh, x, y, Math.round(sw * k), Math.round(sh * k));
         ctx.restore();
+      };
+      if (H > W) {
+        const { y: sy, h: sh, voix: [a0, a1], texture: [b0, b1] } = RANGEE, wa = a1 - a0, wb = b1 - b0, ecart = 6;
+        const k = Math.min((W - 4) / wa, (Z.h - ecart) / (2 * sh));
+        const ha = Math.round(sh * k), y = Math.round(Z.y + (Z.h - 2 * ha - ecart) / 2);
+        const xa = Math.round((W - wa * k) / 2), xb = Math.round((W - wb * k) / 2);
+        dessiner(a0, sy, wa, sh, xa, y, k);
+        dessiner(b0, sy, wb, sh, xb, y + ha + ecart, k);
+        // la place de la fenêtre entière à cette échelle (origine de Voice) ; dw : la largeur dessinée
+        place?.({ x: xa - a0 * k, y: y - sy * k, w: fenetre.W * k, h: fenetre.H * k, dw: Math.round(wa * k) });
+        return;
       }
+      const k = Math.min(Z.w / fenetre.W, Z.h / fenetre.H);
+      const w = Math.round(fenetre.W * k), h = Math.round(fenetre.H * k);
+      const x = Math.round(Z.x + (Z.w - w) / 2), y = Math.round(Z.y + (Z.h - h) / 2);
+      dessiner(0, 0, fenetre.W, fenetre.H, x, y, k);
       place?.({ x, y, w, h });
-      if (t > 1.2 && (t % 1.4) < 1.0) ecrire(ctx, b, Math.round(Z.x + Z.w / 2), y + h + 4, P.logo);
     },
   };
 }
@@ -402,11 +432,10 @@ export function affiche(textes) {
 }
 
 const FAITES = { nom, but, gamme, premier, gestes, payant };
-// La boucle : les scènes de site.json dans leur ordre, le plugin glissé après « premier » (Mini Lilt
-// annoncé, puis montré), sinon au milieu.
+// La boucle : les scènes de site.json dans leur ordre, le plugin glissé en deuxième, juste après le nom
+// (WEB-040 : il se voit tout de suite).
 export function scenes(textes, fenetre) {
   const liste = textes.scenes.map((sc) => (FAITES[sc.id] || nom)(sc));
-  const i = liste.findIndex((s) => s.id === 'premier');
-  liste.splice(i >= 0 ? i + 1 : Math.ceil(liste.length / 2), 0, plugin(textes.pluginInvite, fenetre));
+  liste.splice(1, 0, plugin(fenetre));
   return liste;
 }
