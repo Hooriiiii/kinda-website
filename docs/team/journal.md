@@ -23,3 +23,4 @@
 - MSN-02 wave 3: WEB-021 review, WEB-022/023 fixes merged (9fe00b7), WEB-026 QA re-check: no regression, G4 QA pass. Waiting for Théo/Tiphaine feel verdict.
 - 2026-12-08 MSN-03 opened from Théo's 6/10 feedback; WEB-029 copy done and verified; WEB-031 three auditors running.
 - 2026-12-08 WEB-031 done (Margaux 6.5, Yann 6, Inès 5.5); WEB-029 naming Mini Lilt/Kinda Lilt verified; Notion naming line added (Plugins & outils créatifs) at Théo's request; WEB-030 and WEB-032 launched in worktrees.
+- 2026-12-08 WEB-032 merged (fa6accb) and verified by lead (build, e2e all PASS); waiting for Théo's feel verdict.

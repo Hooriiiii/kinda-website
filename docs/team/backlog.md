@@ -499,7 +499,7 @@
 
 
 ### WEB-032 Visual and motion polish from the audits (non-structural)
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer (2nd), 2026-12-08, tree: worktree
 - mission: MSN-03
@@ -509,6 +509,24 @@
 - ask: feel after polish
 - done when:
   - section titles one hierarchy; surlignage as a low marker stroke, at most 3 on the page, drawn in sequence; hairlines in palette; reveals one-shot with no lingering blur; switcher crossfade without ghosting; smooth anchor scroll; rem type tokens; axe 0, Lighthouse mobile perf >= 95
-- evidence: none
+- evidence: b0349d9 merged (fa6accb). Engineer: marks 10→3, parked blur 22/9/2→0, ghost frames 12/24→0, anchors smooth, rem tokens, Lighthouse mobile 100/100 LCP 1.4 s. Lead re-run: build OK, 3 marks in dist, redesign-e2e all PASS at 375/768/1440 (axe 0, no overflow, no errors, no-JS OK)
 - history:
   - 2026-12-08 lead: created from Margaux 1-5, Inès 1-4, Yann (rem tokens, focus follows switcher).
+  - 2026-12-08 web-design-engineer: non-structural findings applied; structural ones wait for Théo.
+  - 2026-12-08 lead: merged and verified; Théo to judge the feel.
+
+
+### WEB-033 Ticker and roadmap years in sentence case; skip link
+- status: proposed
+- role: web-content + web-design-engineer
+- claim: none
+- mission: MSN-03
+- gate: G5
+- depends: WEB-032
+- theo: none
+- ask: none
+- done when:
+  - site.json ticker and awards[].year not all-caps; ui.skipLink exists and the first Tab stop jumps to #vision; axe 0
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from WEB-032 proposals.
