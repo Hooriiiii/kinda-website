@@ -630,7 +630,7 @@
   - 2026-12-08 lead: both parts verified and merged; Théo to look (phone plateau verbs 28 px caps; programme highlight without rose-50 row). Next: ui.skipLink and Lilt hint keys to site.json (web-content).
 
 ### WEB-039 Pixels only for Kinda Plugin: plateau without LEDs; Kinda Plugin block as a full-height pixel motion screen with the pixelated plugin inside
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer (+ web-content for the scene copy)
 - claim: web-design-engineer run WEB-039 (tree: worktree) + web-content run WEB-039-copy (main, uncommitted), 2026-12-08
 - mission: MSN-03
@@ -643,6 +643,7 @@
   - #lilt is one LED screen whose scenes fill the whole block height: name, features, Kinda Mini = free range, Kinda + plugin name = paid version later, goal = accessible tools for young artists; the plugin appears in the same LED grid, pixelated like the original mockup render; clicking it (or Enter) dissolves it to the next scene
   - all scene text also in HTML for screen readers; reduced motion and no-JS readable; no sound, no mic, no third-party
   - build, e2e 375/768/1440, axe 0, Lighthouse mobile >= 95
-- evidence: none
+- evidence: 3cb76f6 merged; copy 1a0284b, 2f01560 (Théo: « A pour 6, et ok pour s2 »); pluginPasser relabelled « Passer à la scène suivante » (button skips any scene); lead re-ran web-039/037/038 checks and redesign-e2e on the merged build: all pass (target-size false positive gone); design/web-039/
 - history:
   - 2026-12-08 lead: created from Théo's words (2026-12-08): « les pixels sont réservés à kinda plugin … trouver une autre idée … rester sur quelque chose de graphiquement cool » ; « que tout soit pixelisé en mode animé, comme dans … kinda-ecran … sur toute la hauteur du bloc … que le plugin apparaisse aussi entre ces motions … pixelisé comme sur le rendu de base … que je puisse cliquer dessus et qu'il disparaisse pour laisser place à d'autres animations … explique la gamme kinda mini … version payante … outils accessibles pour les jeunes artistes ». Open: the name « Kinda Plugin » itself (Théo unsure).
+  - 2026-12-08 lead: verified and merged; Théo to look (phone scene density, outline weight).
