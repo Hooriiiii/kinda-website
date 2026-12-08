@@ -1,0 +1,12 @@
+FAIL no canvas or LED sign outside #lilt (branches:svg, branches:circle, branches:circle, branches:g, branches:g, branches:path, branches:g, branches:path, branches:g, branches:path, branches:g, branches:path, branches:g, branches:path, branches:g, branches:g, branches:path, branches:g, branches:path, branches:g, branches:path, branches:g, branches:path, branches:g, branches:path, branches:canvas)
+FAIL no canvas in #branches (1)
+FAIL 1440 panel verb in sync with the programme (one index) slice 0: name 0, index 0, panel  «  » vs « CRÉER » | slice 1: name 1, index 1, panel  «  » vs « ÊTRE VU » | slice 2: name 2, index 2, panel  «  » vs « SORTIR » | slice 3: name 3, index 3, panel  «  » vs « SE RENCONTRER » | slice 4: name 4, index 4, panel  «  » vs « JOUER » | slice 2: name 2, index 2, panel  «  » vs « SORTIR »
+FAIL 1440 the five verbs at one size ()
+FAIL 1440 plateau: Cannot read properties of undefined (reading 'fs')
+FAIL 375 sticky panel follows the lower-third, one size card 0: index 0, on , sizes  | card 1: index 1, on , sizes  | card 3: index 3, on , sizes 
+FAIL 1440 lilt: page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+FAIL 375 lilt: page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+FAIL reduced motion: locator.screenshot: Error: strict mode violation: locator('#lilt canvas') resolved to 2 elements:
+FAIL no-JS: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+PASS no third-party request 
+10 FAIL

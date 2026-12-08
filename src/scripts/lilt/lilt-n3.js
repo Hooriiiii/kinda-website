@@ -118,7 +118,7 @@ function fondEtDisques(env) {
     ctx.beginPath(); ctx.arc(g.cx, g.cy, r, 0, Math.PI * 2);
     ctx.fillStyle = corps; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = C.doux;
-    ctx.beginPath(); ctx.arc(g.cx, g.cy, r - 1, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, Math.max(0, r - 1), 0, Math.PI * 2); ctx.stroke();
   }
 }
 

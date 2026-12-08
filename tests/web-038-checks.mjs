@@ -3,13 +3,14 @@
 // sourceRoot (default: the repo root) is where the code-level checks read src/ and public/ (to run
 // them on a copy of an older tree).
 // Every numeric criterion of the item, measured on the built site (run from the repo root):
-//  plateau: verb cap height ratio <= 1.7, LED pitch >= 4 px (375) / >= 6 px (1440), ~40svh per branch,
-//    no cut card / empty rose-50 strip under the sticky screen (375, 768), lit LEDs read prune on phone,
+//  plateau: one font size for the five verbs (WEB-039: the LED screen became a type panel; was: cap
+//    ratio <= 1.7, LED pitch, lit LEDs prune), ~40svh per branch,
+//    no cut card / empty rose-50 strip under the sticky screen (375, 768),
 //    kicker on the section rhythm, étoile 44 px inside the container, programme étiquettes one style
 //    per row, active verb not SemiBold;
-//  Mini Lilt: seams rest at a 4-5 row dither band across the width, phone side margins = --pad-x,
-//    Tab reaches a control before the engine, a horizontal touch drag changes Pitch without scrolling
-//    (a vertical one still scrolls), plugin header scripts without #FFFFFF, « BIENTÔT » keeps its Ô;
+//  Mini Lilt: seams rest at a 4-5 row dither band across the width, plugin header scripts without
+//    #FFFFFF, the pixel font keeps « BIENTÔT »'s Ô (WEB-039 rebuilt the block as one LED screen and
+//    removed the text column, the controls and the drag: see tests/web-039-checks.mjs);
 //  grid spine at column 7, roadmap cols 1-3 / 4-9, measures in em on the text, one eyebrow rule,
 //    ticker edge, socials under the address and the same pattern in the footer, text-wrap;
 //  fr(): U+202F in « 82,6 % » and « 1 000 », U+2011 in « -nous »; figure = « 82,6 % » in every frame;
@@ -136,12 +137,10 @@ await safe("1440", async () => {
     const per = (root.offsetHeight - (innerHeight - 64)) / n / innerHeight;
     const star = document.querySelector("[data-etoile]").getBoundingClientRect();
     const cont = root.querySelector(".container"); const cr = cont.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(cont).paddingRight);
-    return { pas: Number(scr.dataset.ledPas || 0), caps: (scr.dataset.ledCaps || "").split(",").filter(Boolean).map(Number), per,
+    return { sizes: [...new Set([...scr.querySelectorAll("[data-mot]")].map((m) => getComputedStyle(m).fontSize))], per,
       star: { w: star.width, h: star.height, inside: star.right <= cr.right - pad + 0.5 && star.left >= cr.left + pad - 0.5 } };
   });
-  const ratio = pl.caps.length ? Math.max(...pl.caps) / Math.min(...pl.caps) : Infinity;
-  ck(pl.caps.length === 5 && ratio <= 1.7, `1440 verb cap height ratio ${ratio.toFixed(2)} <= 1.7 (caps ${pl.caps.map(Math.round).join("/")} px)`);
-  ck(pl.pas >= 6, `1440 LED pitch ${pl.pas} px >= 6`);
+  ck(pl.sizes.length === 1, `1440 the five verbs at one size (${pl.sizes.join(", ")})`);
   ck(pl.per >= 0.35 && pl.per <= 0.45, `1440 scroll per branch ${(pl.per * 100).toFixed(0)} svh (~40)`);
   ck(Math.abs(pl.star.w - 44) <= 1 && Math.abs(pl.star.h - 44) <= 1 && pl.star.inside, `plateau étoile 44 px inside the container (${pl.star.w} x ${pl.star.h}, inside ${pl.star.inside})`);
   // programme: one style per row, active verb Regular
@@ -169,14 +168,12 @@ await safe("1440", async () => {
     const m = (sel) => { const e = document.querySelector(sel); const s = getComputedStyle(e); return { mw: parseFloat(s.maxWidth), fs: parseFloat(s.fontSize) }; };
     const wrap = getComputedStyle(document.querySelector(".mission-bio")).maxWidth;
     return { bio: L(".mission-bio .corps"), princ: L(".principle-text"), faq: L(".faq-list"), col7: colX(7), col4: colX(4), col1: colX(1),
-      body: L(".roadmap-body"), tag: L(".roadmap-tag"), bioM: m(".mission-bio .corps"), liltM: m(".lilt-body"), wrap,
-      liltWrap: getComputedStyle(document.querySelector(".lilt-texte")).maxWidth };
+      body: L(".roadmap-body"), tag: L(".roadmap-tag"), bioM: m(".mission-bio .corps"), wrap };
   });
   ck([grid.bio, grid.princ, grid.faq].every((x) => Math.abs(x - grid.col7) <= 1), `second column at column 7: mission bio ${Math.round(grid.bio)}, principles ${Math.round(grid.princ)}, FAQ ${Math.round(grid.faq)} (col 7 = ${Math.round(grid.col7)})`);
   ck(Math.abs(grid.tag - grid.col1) <= 1 && Math.abs(grid.body - grid.col4) <= 1, `roadmap tag at col 1 (${Math.round(grid.tag)}/${Math.round(grid.col1)}), body at col 4 (${Math.round(grid.body)}/${Math.round(grid.col4)})`);
   const em = (m) => m.mw / m.fs;
   ck(em(grid.bioM) >= 24 && em(grid.bioM) <= 36 && grid.wrap === "none", `mission bio measure on the text: ${em(grid.bioM).toFixed(1)} em of its own size (wrapper max-width ${grid.wrap})`);
-  ck(em(grid.liltM) >= 24 && em(grid.liltM) <= 36 && grid.liltWrap === "none", `Lilt text measure on the text: ${em(grid.liltM).toFixed(1)} em (wrapper max-width ${grid.liltWrap})`);
 
   // eyebrows, ticker, contact, footer, text-wrap
   const misc = await p.evaluate(() => {
@@ -254,36 +251,9 @@ for (const [w, h] of [[375, 812], [768, 1024]]) await safe(`${w} plateau`, async
     return bad;
   });
   ck(sampled.length === 0, `${w} no cut card or empty rose-50 strip under the sticky screen (${sampled.length} frames${sampled[0] ? "; e.g. " + sampled[0] : ""})`);
-  // pitch, caps and prune LEDs, with the screen in view
-  await goEl(p, "#branches [data-ecran]", -0.2);
-  await p.waitForTimeout(1500);
-  const led = await p.evaluate(() => {
-    const scr = document.querySelector("#branches [data-ecran]"); const c = scr.querySelector("canvas");
-    const pas = Number(scr.dataset.ledPas || 0), caps = (scr.dataset.ledCaps || "").split(",").filter(Boolean).map(Number);
-    let contrast = null;
-    if (c && scr.classList.contains("is-live") && c.width) {
-      const x = c.getContext("2d"); const d = x.getImageData(0, 0, c.width, c.height).data;
-      const dp = Math.max(1, Math.round((pas || 1.5) * Math.min(2, devicePixelRatio)));
-      const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
-      const L = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-      const Lrose = L(0xfd, 0x8b, 0xc3), Lprune = L(0x3a, 0x0f, 0x26);
-      const lit = [];
-      for (let cy = 0; cy + dp <= c.height; cy += dp) for (let cx = 0; cx + dp <= c.width; cx += dp) {
-        let r = 0, g = 0, bb = 0, n = 0;
-        for (let yy = cy; yy < cy + dp; yy++) for (let xx = cx; xx < cx + dp; xx++) { const i = (yy * c.width + xx) * 4; r += d[i]; g += d[i + 1]; bb += d[i + 2]; n++; }
-        const l = L(r / n, g / n, bb / n);
-        if (l < (Lrose + Lprune) / 2) lit.push(l);
-      }
-      lit.sort((a, z) => a - z);
-      const med = lit.length ? lit[Math.floor(lit.length / 2)] : null;
-      contrast = med === null ? null : (Lrose + 0.05) / (med + 0.05);
-    }
-    return { pas, caps, contrast };
-  });
-  const ratio = led.caps.length ? Math.max(...led.caps) / Math.min(...led.caps) : Infinity;
-  ck(led.caps.length === 5 && ratio <= 1.7, `${w} verb cap height ratio ${ratio.toFixed(2)} <= 1.7 (caps ${led.caps.map(Math.round).join("/")} px)`);
-  ck(led.pas >= 4, `${w} LED pitch ${led.pas} px >= 4`);
-  if (w === 375) ck(led.contrast !== null && led.contrast >= 4.5, `375 lit LEDs read prune on rose-500 (median lit LED contrast ${led.contrast ? led.contrast.toFixed(2) : "n/a"}:1 >= 4.5)`);
+  // one size for the five verbs (WEB-039: type panel, no LEDs)
+  const sizes = await p.evaluate(() => [...new Set([...document.querySelectorAll("#branches [data-mot]")].map((m) => getComputedStyle(m).fontSize))]);
+  ck(sizes.length === 1, `${w} the five verbs at one size (${sizes.join(", ")})`);
   await ctx.close();
 });
 
@@ -316,62 +286,6 @@ for (const w of [375, 1440]) await safe(`${w} seams`, async () => {
     }, side));
   }
   for (const r of res) ck(r.rows >= 4 && r.rows <= 5 && r.full, `${w} ${r.side} seam rests at a ${r.rows}-row dither band across the full width (${r.full ? "full width" : "not full width"})`);
-  if (w === 375) {
-    const m = await p.evaluate(() => {
-      const t = document.querySelector(".lilt-texte").getBoundingClientRect();
-      const win = document.querySelector("[data-lilt-box]").getBoundingClientRect();
-      const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pad-x"));
-      return { l: t.left, r: innerWidth - t.right, pad, wl: win.left };
-    });
-    ck(Math.abs(m.l - m.pad) <= 0.5 && Math.abs(m.r - m.pad) <= 0.5, `375 Lilt text side margins ${m.l} / ${m.r} px = --pad-x ${m.pad} (plugin window at ${Math.round(m.wl)} px may bleed)`);
-  }
-  await ctx.close();
-});
-
-await safe("375 Tab", async () => {
-  const { ctx, p } = await open(375, 812);
-  const pre = await p.evaluate(() => ({ hidden: document.querySelector("[data-lilt-controls]").hidden, live: document.querySelector("#lilt").classList.contains("is-live") }));
-  let reached = null;
-  for (let i = 0; i < 30 && !reached; i++) {
-    await p.keyboard.press("Tab");
-    reached = await p.evaluate(() => { const a = document.activeElement; return a && a.closest("[data-lilt-controls]") ? `${a.tagName.toLowerCase()}[data-k=${a.dataset.k}] after scrollY ${Math.round(scrollY)}` : null; });
-  }
-  ck(!pre.hidden && !pre.live && !!reached, `Tab reaches a Lilt control before the engine loads (controls hidden at load: ${pre.hidden}; ${reached || "never reached in 30 Tabs"})`);
-  await ctx.close();
-});
-
-await safe("375 touch", async () => {
-  const { ctx, p } = await open(375, 812, { hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-  await goEl(p, "#lilt [data-lilt-box]", -0.25);
-  await p.waitForFunction(() => document.querySelector("#lilt").classList.contains("is-live"), null, { timeout: 8000 });
-  await p.waitForTimeout(1500);
-  const cdp = await ctx.newCDPSession(p);
-  const knob = await p.evaluate(() => { const r = document.querySelector("[data-lilt-canvas]").getBoundingClientRect(); return { x: r.left + (65 / 456) * r.width, y: r.top + (120 / 352) * r.height }; });
-  const touch = async (pts) => {
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: pts[0][0], y: pts[0][1] }] });
-    for (const [x, y] of pts.slice(1)) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] }); await p.waitForTimeout(16); }
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  };
-  const before = await p.evaluate(() => ({ v: document.querySelector('[data-k="pitch"]').value, y: scrollY }));
-  const path = Array.from({ length: 13 }, (_, i) => [knob.x + i * 6, knob.y + (i % 2)]);
-  await touch(path);
-  await p.waitForTimeout(800);
-  const after = await p.evaluate(() => ({ v: document.querySelector('[data-k="pitch"]').value, y: scrollY }));
-  ck(after.v !== before.v && Math.abs(after.y - before.y) < 1, `375 horizontal touch drag on Pitch changes it without scrolling (value ${before.v} -> ${after.v}, scrollY ${Math.round(before.y)} -> ${Math.round(after.y)})`);
-  const vpath = Array.from({ length: 13 }, (_, i) => [knob.x + 40, knob.y + 120 - i * 12]);
-  const y0 = await p.evaluate(() => scrollY);
-  await touch(vpath);
-  await p.waitForTimeout(900);
-  const y1 = await p.evaluate(() => scrollY);
-  ck(y1 - y0 > 40, `375 vertical swipe on the window still scrolls the page (scrollY +${Math.round(y1 - y0)})`);
-  await ctx.close();
-});
-
-await safe("BIENTÔT in the page", async () => {
-  const { ctx, p } = await open(1440, 900, { javaScriptEnabled: false });
-  const vb = await p.evaluate(() => document.querySelector(".lilt-tag svg.led-sign")?.getAttribute("viewBox") || "");
-  const h = Number(vb.split(" ")[3]);
-  ck(h === 12, `the « … bientôt » LED sign has room for the Ô accent (viewBox ${vb})`);
   await ctx.close();
 });
 

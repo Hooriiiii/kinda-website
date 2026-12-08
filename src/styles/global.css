@@ -50,7 +50,7 @@
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
   --space-section: clamp(72px, 48px + 6.4vw, 144px);
   --radius-card: 8px;
-  --radius-ecran: 4px; /* the plateau LED screen's corners */
+  --radius-ecran: 4px; /* the plateau panel's corners */
   --radius-pill: 999px;
   --border: 1.5px;
   --hairline: 1px;
@@ -376,7 +376,7 @@ mark.surlignage::before {
 @media (max-width: 1199px) { .mission-head, .mission-bio { grid-column: 1 / -1; } }
 
 /* ---------- Branches: « Le plateau » (WEB-037, mock design/web-036/b-plateau) ----------
-   Rose-500 studio backdrop; LED screen (16:9) spelling the verb; rose-50 lower-third (bandeau);
+   Rose-500 studio backdrop; rose-100 panel (16:9) holding the verb; rose-50 lower-third (bandeau);
    programme 01-05; ticks. All text prune on rose (7.57:1) or prune / mauve on rose-50.
    Base = phone and no-JS: screen, then the five bandeaux in the flow, each under its verb.
    html.js < 810 px: the screen sticks under the top bar, the bandeaux scroll beneath it.
@@ -389,23 +389,28 @@ mark.surlignage::before {
 .plateau-etoile > span, .plateau-etoile svg { display: block; width: 100%; height: 100%; }
 .plateau-set { margin-top: var(--s-6); max-width: 52rem; }
 
-/* The LED screen: an object on the wall, 4 px corners as in the mock, no shadow. */
-.plateau-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-ecran); }
-.plateau-ecran--nuit { background: var(--prune-950); color: var(--rose-500); }
-.plateau-ecran--rose { background: var(--rose-500); color: var(--prune-900); border: var(--s-2) solid var(--prune-900); }
-.plateau-led { display: block; width: 100%; height: 100%; }
-/* two build-time grids, as the live LED pitch comes from the box width: 84 x 47 on phones, 128 x 72 wide */
-.plateau-led--l { display: none; }
-@media (min-width: 810px) { .plateau-led--s { display: none; } .plateau-led--l { display: block; } }
-.plateau-led-off { fill: currentColor; opacity: 0.1; }
-.plateau-led-on { fill: currentColor; }
-.plateau-led-glow { fill: currentColor; opacity: 0.16; }
-.plateau-ecran--rose .plateau-led-glow { display: none; }
-.plateau-sign { display: none; }
-.plateau-sign.is-on { display: inline; }
-.plateau-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; }
-.plateau-ecran.is-live .plateau-canvas { opacity: 1; }
-.plateau-ecran.is-live .plateau-led { visibility: hidden; }
+/* The panel (WEB-039, no pixels: they are Kinda Plugin's): an object on the wall, rose-100 in a prune
+   frame, the radius token, no shadow. The verb fills it in Archivo Narrow, one size for the five (the
+   longest line, --mot-ch characters, sets the width; two lines set the height). Today = solid prune
+   letters, tomorrow = outlined (Carte Pleine / Contour). Switch: the old verb slides up out of the
+   panel, the new one in from below (0.35 s, the panel is the mask); reduced motion: instant. */
+.plateau-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-ecran); background: var(--rose-100); border: var(--s-2) solid var(--prune-900); container-type: size; }
+.plateau-mots {
+  /* 0.55 em per capital (Archivo Narrow, RENCONTRER measured 790 px at 144 px): the longest line in 88 % of the width; 2 lines at 0.92 in 80 % of the height */
+  --mot: min(calc(88cqw / (var(--mot-ch) * 0.55)), calc(80cqh / 1.84));
+  position: absolute; inset: 0; margin: 0;
+  font: 400 var(--mot) / 0.92 var(--font); letter-spacing: var(--tr-display); text-transform: uppercase; color: var(--prune-900);
+}
+.plateau-mot {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform: translateY(100%); visibility: hidden; white-space: nowrap;
+}
+.plateau-ligne { display: block; }
+.plateau-mot--demain { color: transparent; -webkit-text-stroke: max(var(--border), 0.016em) var(--prune-900); }
+.plateau-mot.is-on { transform: none; visibility: visible; }
+.plateau-mot.is-up { transform: translateY(-100%); }
+.js .plateau-mot.is-on { transition: transform 0.35s var(--ease-out); }
+.js .plateau-mot.is-up { visibility: visible; transition: transform 0.35s var(--ease-out), visibility 0s 0.35s; }
 
 /* The bandeau (lower-third, Kinda News « Invité »): rose-50, a prune bar on the left, square. */
 .tiers { border-left: var(--s-2) solid var(--prune-900); padding: var(--s-4) var(--s-5) var(--s-5); margin-top: var(--s-5); }
@@ -452,7 +457,7 @@ mark.surlignage::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--bar-h); background: var(--bg);
   }
   .js .plateau-ecran { width: min(100%, 40svh * 16 / 9); margin-inline: auto; }
-  .plateau-ecran--rose { border-width: var(--s-1); }
+  .plateau-ecran { border-width: var(--s-1); }
   .js .plateau-tiers { position: relative; z-index: 1; padding-bottom: var(--s-5); }
 }
 
@@ -489,10 +494,9 @@ mark.surlignage::before {
   .js .plateau-ticks { flex: none; display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: var(--s-2); padding-top: var(--s-4); align-items: end; height: calc(var(--s-4) + 4px); }
   .js .plateau-tick { height: 2px; background: var(--rose-50); transition: height 0.2s var(--ease-out), background-color 0.2s var(--ease-out); }
   .js .plateau-tick.is-done { height: 4px; background: var(--prune-900); }
-  .js .plateau-canvas { transition: opacity 0.3s var(--ease-out); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js .tiers.is-on, .js .tiers.is-off, .js .plateau-tick, .js .plateau-canvas { transition: none; }
+  .js .tiers.is-on, .js .tiers.is-off, .js .plateau-tick, .js .plateau-mot { transition: none; }
 }
 
 /* ---------- Où on va ---------- */

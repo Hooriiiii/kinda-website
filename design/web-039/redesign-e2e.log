@@ -1,0 +1,14 @@
+PASS 375px no horizontal overflow (scrollWidth 375)
+PASS 375px no console/page errors 
+PASS 375px axe serious/critical = 0 
+PASS 375px targets >= 24px (0) 
+PASS 768px no horizontal overflow (scrollWidth 768)
+PASS 768px no console/page errors 
+PASS 768px axe serious/critical = 0 
+PASS 768px targets >= 24px (0) 
+PASS 1440px no horizontal overflow (scrollWidth 1440)
+PASS 1440px no console/page errors 
+PASS 1440px axe serious/critical = 0 
+PASS 1440px targets >= 24px (0) 
+PASS no-JS headings visible (hidden: )
+all pass

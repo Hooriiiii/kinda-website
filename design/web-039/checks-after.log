@@ -1,0 +1,30 @@
+PASS no canvas or LED sign outside #lilt (none)
+PASS no canvas in #branches (0)
+PASS 1440 panel verb in sync with the programme (one index) 
+PASS 1440 the five verbs at one size (128px)
+PASS 1440 verb at Display size or larger (128px >= 88px)
+PASS 1440 every verb line inside the panel (widest 702 of 800px)
+PASS 1440 SE RENCONTRER on two lines, the others on one (11121)
+PASS today solid, tomorrow outlined (today:solid today:solid tomorrow:outline tomorrow:outline tomorrow:outline)
+PASS 375 sticky panel follows the lower-third, one size 
+PASS 1440 #lilt about one viewport (900px, min 760)
+PASS 1440 one LED screen covering 100 % of the block height (>= 90 %)
+PASS sr list holds every scene's text (12/12)
+PASS sr-only list and heading « Kinda Plugin »
+PASS 1440 scenes seen: nom > but > gamme > premier > plugin > gestes > payant > nom
+PASS 1440 plugin scene: pixel mask inside the Pitch knob (dark 54 % > 5 %, lit 46 %)
+PASS 1440 click on the plugin moves on within 1 s (gestes after 53 ms)
+PASS 1440 pass button by keyboard (Enter: nom > but in 52 ms; Space: but > gamme in 52 ms)
+PASS 1440 no getUserMedia (0), no AudioContext (0)
+PASS 375 #lilt about one viewport (740px, min 560)
+PASS 375 one LED screen covering 100 % of the block height (>= 90 %)
+PASS 375 scenes seen: nom > but > gamme > premier > plugin > gestes > payant > nom
+PASS 375 plugin scene: pixel mask inside the Pitch knob (dark 48 % > 5 %, lit 58 %)
+PASS 375 click on the plugin moves on within 1 s (gestes after 53 ms)
+PASS 375 pass button by keyboard (Enter: nom > but in 54 ms; Space: but > gamme in 53 ms)
+PASS 375 no getUserMedia (0), no AudioContext (0)
+PASS reduced motion: still poster frame (affiche, unchanged after 2.5 s)
+PASS no-JS poster shown (1440px wide, 900px high)
+PASS no-JS scene text visible (329px), no dead button (none)
+PASS no third-party request 
+all pass
