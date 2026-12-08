@@ -1,7 +1,7 @@
 {
   "name": "KINDA",
   "role": "Plugins et média électro pour ceux qui émergent",
-  "description": "KINDA accompagne les artistes électro, de ceux qui émergent aux plus grands : un média sur toute la musique électronique, et bientôt des plugins.",
+  "description": "KINDA accompagne les artistes électro, de ceux qui émergent aux plus grands : un média électro qui parlera demain de toute la musique électronique, et bientôt des plugins.",
   "tagline": "KINDA fait grandir les artistes électro qui émergent : des plugins pour leur son, un média pour leur scène.",
   "email": "team.at.kinda@gmail.com",
   "phone": {
@@ -74,7 +74,7 @@
     },
     {
       "project": "Kinda News",
-      "award": "L’actu de toute la musique électronique, par passion et prise à la source. Le cap : en devenir un média majeur",
+      "award": "L’actu électro et festivals, par passion et prise à la source. Le cap : parler de toute la musique électronique, et en devenir un média majeur",
       "year": "AUJOURD’HUI",
       "cover": "/kinda/news.png",
       "alt": "Logo Kinda News"
@@ -110,7 +110,7 @@
       "alt": ""
     },
     {
-      "title": "Parler de toute la musique électronique",
+      "title": "Demain, parler de toute la musique électronique",
       "description": "Des têtes d’affiche à ceux qui arrivent : on en parle par passion, pour informer. Et l’audience des grands aide à découvrir les autres.",
       "icon": "sparkles",
       "image": "/kinda/glow-2.png",
@@ -150,7 +150,7 @@
       "alt": "Logo Kinda News",
       "captions": [
         "Kinda News · aujourd’hui",
-        "Informer sur toute l’électro",
+        "Informer, et demain sur toute l’électro",
         "Les grands noms, et ceux qui arrivent"
       ],
       "wall": "Le mur médiatique"
@@ -250,7 +250,7 @@
     },
     {
       "q": "Pourquoi des plugins et un média ensemble ?",
-      "a": "Parce que l’un fait avancer l’autre. Les plugins feront connaître KINDA chez les producteurs ; le média informe sur toute la musique électronique, et son audience aide aussi à découvrir ceux qui arrivent. Séparés, ce serait un éditeur de plus et un compte parmi d’autres."
+      "a": "Parce que l’un fait avancer l’autre. Les plugins feront connaître KINDA chez les producteurs ; le média informe sur l’électro, et demain sur toute la musique électronique ; son audience aide aussi à découvrir ceux qui arrivent. Séparés, ce serait un éditeur de plus et un compte parmi d’autres."
     },
     {
       "q": "Qui est derrière KINDA ?",
@@ -262,7 +262,7 @@
     },
     {
       "q": "Je suis artiste, comment travailler avec KINDA ?",
-      "a": "Écris-nous avec un lien vers ta musique. Tu émerges : on veut t’aider à grandir, puis rester à tes côtés. Tu es déjà installé : Kinda News couvre toute la musique électronique, ton actu nous intéresse aussi."
+      "a": "Écris-nous avec un lien vers ta musique. Tu émerges : on veut t’aider à grandir, puis rester à tes côtés. Tu es déjà installé : Kinda News parlera de toute la musique électronique, ton actu nous intéressera aussi."
     }
   ],
   "contact": {
@@ -273,7 +273,7 @@
   "seo": {
     "home": {
       "title": "KINDA · Un média et des plugins pour la scène électro",
-      "description": "KINDA accompagne les artistes électro, de ceux qui émergent aux plus grands : un média sur toute la musique électronique, et bientôt des plugins."
+      "description": "KINDA accompagne les artistes électro, de ceux qui émergent aux plus grands : un média électro qui parlera demain de toute la musique électronique, et bientôt des plugins."
     },
     "projects": {
       "kinda-plugin": "Kinda Plugin · plugins audio qui ont du caractère",
