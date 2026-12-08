@@ -606,3 +606,23 @@
   - 2026-12-08 lead: created from Théo's choice of B (2026-12-08); waits for WEB-035 to finish (one item per role).
   - 2026-12-08 web-design-engineer: plateau built, one index, desync 88/546 frames -> 0; ghost text never reproduced on old code.
   - 2026-12-08 lead: verified and merged; Théo picks rose or nuit.
+
+### WEB-038 Polish lot from the 2026-12-08b audits (no Théo decision needed)
+- status: proposed
+- role: web-design-engineer (+ web-content for typography)
+- claim: none
+- mission: MSN-03
+- gate: G4
+- depends: none
+- theo: decide — ask: go for the polish lot?
+- ask: none
+- done when:
+  - plateau: verb cap height varies <= 1.7x, LED pitch >= 4 px at 375 and >= 6 px at 1440, ~40svh per branch, no empty card strip at 375/768, prune LEDs on phone, kicker on the section rhythm, star 44 px
+  - Mini Lilt: seams rest at a visible dither band; phone margins 20 px; touch drag changes a knob without scrolling; controls reachable by Tab before engine load; plugin header « Lilt » rose-50 not #FFFFFF, no overlap
+  - grid spine at column 7 (mission bio, roadmap body), measures in em; hero ticker edge; one eyebrow rule; contact link moved, footer same style
+  - typography: ’ apostrophes, U+202F in 82,6 % and 1 000, non-breaking hyphen in -nous/-toi, text-wrap pretty/balance, LED pixel font with É È Ê À Ô Ç (no more BIENTOT)
+  - figure shows its true value at every frame (no count-up from 0); og:image 1200x630 pale logo on rose-500 flat; FAQ + and focus ring fixed
+  - build, e2e, axe 0, Lighthouse mobile >= 95
+- evidence: design/audit-2026-12-08b/{salome-ux,hugo-ui,nora-content,arthur-charte}.md
+- history:
+  - 2026-12-08 lead: created from the four audits (Théo: « lance une équipe de sous-agent en design UX-UI, content managment, design, repect de la charte », 2026-12-08).
