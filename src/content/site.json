@@ -15,7 +15,7 @@
       "href": "/#vision"
     },
     {
-      "label": "Ce qu'on fait",
+      "label": "Ce qu’on fait",
       "href": "/#branches"
     },
     {
@@ -33,7 +33,7 @@
       "href": "/#vision"
     },
     {
-      "label": "Ce qu'on fait",
+      "label": "Ce qu’on fait",
       "href": "/#branches"
     },
     {
@@ -53,15 +53,15 @@
   ],
   "about": {
     "statement": "Aider les artistes qui émergent à créer, être découverts, se développer et rencontrer leur public",
-    "bio": "KINDA est une maison bretonne pour les artistes électro qui commencent à émerger. Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour chacun. Théo pour le son et le code, Tiphaine pour l'image, Kévin pour le réseau.",
+    "bio": "KINDA est une maison bretonne pour les artistes électro qui commencent à émerger. Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour chacun. Théo pour le son et le code, Tiphaine pour l’image, Kévin pour le réseau.",
     "contactLead": "Festival, marque, label, artiste ou presse : écris-nous à",
     "contactTail": "et on en parle."
   },
   "awards": [
     {
       "project": "Kinda Plugin",
-      "award": "Des plugins audio qui ont du caractère dès qu'on les ouvre",
-      "year": "AUJOURD'HUI",
+      "award": "Des plugins audio qui ont du caractère dès qu’on les ouvre",
+      "year": "AUJOURD’HUI",
       "cover": "/kinda/plugin-led.png",
       "alt": "Logo Kinda Plugin en LED"
     },
@@ -74,17 +74,17 @@
     },
     {
       "project": "Kinda News",
-      "award": "L'actu électro et festivals, prise à la source. Le cap : devenir un média majeur de la musique électronique",
-      "year": "AUJOURD'HUI",
+      "award": "L’actu électro et festivals, prise à la source. Le cap : devenir un média majeur de la musique électronique",
+      "year": "AUJOURD’HUI",
       "cover": "/kinda/news.png",
       "alt": "Logo Kinda News"
     },
     {
-      "project": "D'autres plugins",
+      "project": "D’autres plugins",
       "award": "Dont les premiers payants, comme Kinda Lilt, la version complète de notre plugin vocal",
       "year": "DEMAIN",
       "cover": "/kinda/pixel-rose.png",
-      "alt": "Interface d'un plugin Kinda Plugin en rose pâle"
+      "alt": "Interface de Mini Lilt en rose pâle"
     },
     {
       "project": "Interviews et nouveaux formats",
@@ -95,7 +95,7 @@
     },
     {
       "project": "Un label, des événements",
-      "award": "Et un réseau, pour accompagner les artistes jusqu'à leur public",
+      "award": "Et un réseau, pour accompagner les artistes jusqu’à leur public",
       "year": "DEMAIN",
       "cover": "/kinda/kinda.png",
       "alt": "Logo KINDA"
@@ -111,21 +111,21 @@
     },
     {
       "title": "Parler des grands pour montrer les petits",
-      "description": "Les têtes d'affiche ramènent du monde. On s'en sert pour montrer ceux qui arrivent.",
+      "description": "Les têtes d’affiche ramènent du monde. On s’en sert pour montrer ceux qui arrivent.",
       "icon": "sparkles",
       "image": "/kinda/glow-2.png",
       "alt": ""
     },
     {
       "title": "Être une source, pas un intermédiaire",
-      "description": "L'info vient de l'artiste, du label ou du festival. Jamais le visuel d'un autre média, toujours le crédit photo.",
+      "description": "L’info vient de l’artiste, du label ou du festival. Jamais le visuel d’un autre média, toujours le crédit photo.",
       "icon": "compass",
       "image": "/kinda/glow-3.png",
       "alt": ""
     },
     {
       "title": "Dire la vérité ou se taire",
-      "description": "Ce qu'on n'a pas vérifié, on ne l'écrit pas. Plutôt un post manqué qu'une info douteuse.",
+      "description": "Ce qu’on n’a pas vérifié, on ne l’écrit pas. Plutôt un post manqué qu’une info douteuse.",
       "icon": "smile",
       "image": "/kinda/glow-4.png",
       "alt": ""
@@ -138,7 +138,7 @@
       "image": "/kinda/kinda-mini.png",
       "alt": "Interface de Mini Lilt, le plugin vocal",
       "captions": [
-        "Kinda Plugin · aujourd'hui",
+        "Kinda Plugin · aujourd’hui",
         "Des raccourcis créatifs",
         "Peu de réglages, beaucoup de caractère"
       ],
@@ -149,7 +149,7 @@
       "image": "/kinda/news.png",
       "alt": "Logo Kinda News",
       "captions": [
-        "Kinda News · aujourd'hui",
+        "Kinda News · aujourd’hui",
         "Toute la scène électro française",
         "Les grands noms, et ceux qui arrivent"
       ],
@@ -158,11 +158,11 @@
     {
       "name": "Sortir",
       "image": "/kinda/pixel-rose.png",
-      "alt": "Interface d'un plugin Kinda Plugin en rose pâle",
+      "alt": "Interface de Mini Lilt en rose pâle",
       "captions": [
         "Le label · demain",
         "Sortir et développer ses projets",
-        "Utile quand l'artiste grandit"
+        "Utile quand l’artiste grandit"
       ],
       "wall": "Le mur professionnel"
     },
@@ -215,7 +215,7 @@
       },
       {
         "src": "/kinda/pixel-rose.png",
-        "alt": "Interface d'un plugin Kinda Plugin en rose pâle"
+        "alt": "Interface de Mini Lilt en rose pâle"
       },
       {
         "src": "/kinda/glow-1.png",
@@ -245,30 +245,30 @@
   },
   "faq": [
     {
-      "q": "KINDA, c'est quoi ?",
-      "a": "Une maison bretonne pour les artistes électro qui émergent. Aujourd'hui, des plugins audio (Kinda Plugin) et un média (Kinda News). Demain, un label, des événements et un réseau."
+      "q": "KINDA, c’est quoi ?",
+      "a": "Une maison bretonne pour les artistes électro qui émergent. Aujourd’hui, des plugins audio (Kinda Plugin) et un média (Kinda News). Demain, un label, des événements et un réseau."
     },
     {
       "q": "Pourquoi des plugins et un média ensemble ?",
-      "a": "Parce que l'un fait avancer l'autre. Les plugins font connaître KINDA chez les producteurs ; le média construit une audience et la tourne vers ceux qui arrivent. Séparés, ce serait un éditeur de plus et un compte parmi d'autres."
+      "a": "Parce que l’un fait avancer l’autre. Les plugins font connaître KINDA chez les producteurs ; le média construit une audience et la tourne vers ceux qui arrivent. Séparés, ce serait un éditeur de plus et un compte parmi d’autres."
     },
     {
       "q": "Qui est derrière KINDA ?",
-      "a": "Trois associés, entre Lannion, Rennes et Brest. Théo Hervé pour le son et le code, Tiphaine Chanclou pour l'image, Kévin Pasco pour le réseau."
+      "a": "Trois associés, entre Lannion, Rennes et Brest. Théo Hervé pour le son et le code, Tiphaine Chanclou pour l’image, Kévin Pasco pour le réseau."
     },
     {
       "q": "Festival, marque, label : on peut travailler ensemble ?",
-      "a": "C'est pour ça que ce site existe. Dis-nous qui tu es et ce que tu as en tête : on est trois, c'est l'un de nous qui te lit."
+      "a": "C’est pour ça que ce site existe. Dis-nous qui tu es et ce que tu as en tête : on est trois, c’est l’un de nous qui te lit."
     },
     {
       "q": "Je suis un artiste qui émerge, comment me faire connaître ?",
-      "a": "Écris-nous avec un lien vers ta musique. Kinda News veut devenir un média majeur de la musique électronique, et s'en servir pour faire une place aux artistes qui arrivent, à côté des grands noms."
+      "a": "Écris-nous avec un lien vers ta musique. Kinda News veut devenir un média majeur de la musique électronique, et s’en servir pour faire une place aux artistes qui arrivent, à côté des grands noms."
     }
   ],
   "contact": {
     "heading": "On construit KINDA avec celles et ceux qui y croient",
     "label": "ÉCRIRE À KINDA",
-    "text": "Festival, marque, label, artiste ou presse : dis-nous qui tu es, on t'oriente vers la bonne personne."
+    "text": "Festival, marque, label, artiste ou presse : dis-nous qui tu es, on t’oriente vers la bonne personne."
   },
   "seo": {
     "home": {
@@ -284,13 +284,13 @@
     "notFound": "Page introuvable · KINDA"
   },
   "ui": {
-    "principlesHeading": "Quatre principes qu'on tient, toujours",
-    "manifesteEyebrow": "Notre raison d'être",
+    "principlesHeading": "Quatre principes qu’on tient, toujours",
+    "manifesteEyebrow": "Notre raison d’être",
     "branchesHeading": "Cinq murs, une branche pour chacun",
     "roadmapHeading": "Ce qui existe déjà, ce qui arrive",
-    "faqHeading": "Ce qu'on nous demande",
+    "faqHeading": "Ce qu’on nous demande",
     "miniTag": "Kinda Mini · gratuit",
-    "sourcePrefix": "Source :",
+    "sourcePrefix": "Source :",
     "heroSecondary": "Voir la vision",
     "contactCta": "Écrire à KINDA",
     "aria": {
@@ -300,8 +300,8 @@
     },
     "notFound": {
       "title": "Rien ici.",
-      "text": "Le lien est cassé, ou la page n'existe plus.",
-      "action": "Retour à l'accueil"
+      "text": "Le lien est cassé, ou la page n’existe plus.",
+      "action": "Retour à l’accueil"
     },
     "form": {
       "name": "Ton nom",
@@ -310,7 +310,7 @@
       "idle": "Envoyer",
       "loading": "Envoi…",
       "success": "Message envoyé, merci",
-      "error": "Ça n'est pas parti. Réessaie, ou écris-nous directement."
+      "error": "Ça n’est pas parti. Réessaie, ou écris-nous directement."
     },
     "menu": {
       "open": "Ouvrir le menu",
@@ -320,12 +320,12 @@
   "lilt": {
     "eyebrow": "Plugin vocal gratuit",
     "title": "Mini Lilt",
-    "text": "Le premier plugin de Kinda Mini, notre gamme gratuite. Tu poses une voix : Pitch la monte, Gloss la colore, Halo l'entoure, Wide l'élargit, Stutter la découpe en rythme.",
+    "text": "Le premier plugin de Kinda Mini, notre gamme gratuite. Tu poses une voix : Pitch la monte, Gloss la colore, Halo l’entoure, Wide l’élargit, Stutter la découpe en rythme.",
     "tag": "Kinda Mini · gratuit · bientôt",
     "hint": "Touche les réglages : ce sont ceux du plugin.",
-    "screenshotAlt": "Interface de Mini Lilt : boutons roses Pitch, Gloss, Halo et Stutter sur fond nuit",
+    "screenshotAlt": "Interface de Mini Lilt : boutons roses Pitch, Character, Gloss, Halo, Wide et Stutter sur fond nuit",
     "mockupLabel": "Interface de Mini Lilt à manipuler : Pitch, Gloss, Halo, Wide et Stutter",
-    "noJs": "Sans JavaScript, voici l'interface de Mini Lilt en image."
+    "noJs": "Sans JavaScript, voici l’interface de Mini Lilt en image."
   },
   "ring": [
     "/kinda/kinda-mini.png",
@@ -337,8 +337,8 @@
     "/kinda/glow-1.png"
   ],
   "figure": {
-    "value": "82,6 %",
-    "label": "des titres en ligne font moins de 1 000 écoutes.",
+    "value": "82,6 %",
+    "label": "des titres en ligne font moins de 1 000 écoutes.",
     "source": "Cour des comptes, rapport sur le Centre national de la musique, janvier 2025"
   }
 }
