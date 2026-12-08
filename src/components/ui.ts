@@ -16,6 +16,7 @@ type Extra = {
   sourcePrefix?: string;
   heroSecondary?: string;
   contactCta?: string;
+  liltSemitones?: string;
   aria?: Aria;
 };
 const raw = site.ui as typeof site.ui & Extra;
@@ -34,6 +35,8 @@ export const ui = {
   sourcePrefix: raw.sourcePrefix ?? "Source :",
   heroSecondary: raw.heroSecondary ?? site.nav[0].label,
   contactCta: raw.contactCta ?? contactNav.label,
+  // Unit read out by screen readers on the Lilt mockup's Pitch and Character sliders (WEB-030).
+  liltSemitones: raw.liltSemitones ?? "demi-tons",
   aria: {
     main: raw.aria?.main ?? "Principale",
     menu: raw.aria?.menu ?? "Menu",
