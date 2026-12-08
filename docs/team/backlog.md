@@ -608,7 +608,7 @@
   - 2026-12-08 lead: verified and merged; Théo picks rose or nuit.
 
 ### WEB-038 Polish lot from the 2026-12-08b audits (no Théo decision needed)
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer (+ web-content for typography)
 - claim: web-design-engineer run WEB-038 (tree: worktree) + web-content run WEB-038-typo (tree: worktree), 2026-12-08
 - mission: MSN-03
@@ -623,7 +623,8 @@
   - typography: ’ apostrophes, U+202F in 82,6 % and 1 000, non-breaking hyphen in -nous/-toi, text-wrap pretty/balance, LED pixel font with É È Ê À Ô Ç (no more BIENTOT)
   - figure shows its true value at every frame (no count-up from 0); og:image 1200x630 pale logo on rose-500 flat; FAQ + and focus ring fixed
   - build, e2e, axe 0, Lighthouse mobile >= 95
-- evidence: design/audit-2026-12-08b/{salome-ux,hugo-ui,nora-content,arthur-charte}.md
+- evidence: 0e2e334 + 9c5c798 merged (3782c9e, a8bbd09); lead re-ran web-038-checks (all pass), web-037-checks (all pass), redesign-e2e (only the 6 hidden Lilt inputs target-size false positive), build OK; design/web-038/ before/after; Lighthouse mobile 100 (agent). Sources: design/audit-2026-12-08b/{salome-ux,hugo-ui,nora-content,arthur-charte}.md
 - history:
   - 2026-12-08 lead: created from the four audits (Théo: « lance une équipe de sous-agent en design UX-UI, content managment, design, repect de la charte », 2026-12-08).
   - 2026-12-08 lead: Théo: « go pour le lot de finitions » (2026-12-08). Split: content typography in site.json/projects by web-content; the rest by web-design-engineer.
+  - 2026-12-08 lead: both parts verified and merged; Théo to look (phone plateau verbs 28 px caps; programme highlight without rose-50 row). Next: ui.skipLink and Lilt hint keys to site.json (web-content).
