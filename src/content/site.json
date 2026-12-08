@@ -66,11 +66,11 @@
       "alt": "Logo Kinda Plugin en LED"
     },
     {
-      "project": "Lilt",
+      "project": "Mini Lilt",
       "award": "Le premier plugin de Kinda Mini, notre gamme gratuite : il travaille la voix",
       "year": "BIENTÔT",
       "cover": "/kinda/kinda-mini.png",
-      "alt": "Interface de Lilt, boutons roses sur fond nuit"
+      "alt": "Interface de Mini Lilt, boutons roses sur fond nuit"
     },
     {
       "project": "Kinda News",
@@ -81,7 +81,7 @@
     },
     {
       "project": "D'autres plugins",
-      "award": "Dont les premiers payants, choisis avec les producteurs",
+      "award": "Dont les premiers payants, comme Kinda Lilt, la version complète de notre plugin vocal",
       "year": "DEMAIN",
       "cover": "/kinda/pixel-rose.png",
       "alt": "Interface d'un plugin Kinda Plugin en rose pâle"
@@ -131,12 +131,12 @@
       "alt": ""
     }
   ],
-  "ticker": "KINDA PLUGIN · LILT · KINDA NEWS · POUR CEUX QUI ÉMERGENT · DEPUIS LA BRETAGNE · ",
+  "ticker": "KINDA PLUGIN · MINI LILT · KINDA NEWS · POUR CEUX QUI ÉMERGENT · DEPUIS LA BRETAGNE · ",
   "services": [
     {
       "name": "Créer",
       "image": "/kinda/kinda-mini.png",
-      "alt": "Interface de Lilt, le plugin vocal",
+      "alt": "Interface de Mini Lilt, le plugin vocal",
       "captions": [
         "Kinda Plugin · aujourd'hui",
         "Des raccourcis créatifs",
@@ -195,7 +195,7 @@
     "images": [
       {
         "src": "/kinda/kinda-mini.png",
-        "alt": "Interface de Lilt, le plugin vocal"
+        "alt": "Interface de Mini Lilt, le plugin vocal"
       },
       {
         "src": "/kinda/plugin-led.png",
@@ -227,7 +227,7 @@
       },
       {
         "src": "/kinda/kinda-mini.png",
-        "alt": "Interface de Lilt, le plugin vocal"
+        "alt": "Interface de Mini Lilt, le plugin vocal"
       },
       {
         "src": "/kinda/news.png",
@@ -277,7 +277,7 @@
     },
     "projects": {
       "kinda-plugin": "Kinda Plugin · plugins audio qui ont du caractère",
-      "kinda-mini": "Lilt · plugin vocal gratuit Kinda Mini, VST3 et AU (macOS)",
+      "kinda-mini": "Mini Lilt · plugin vocal gratuit, VST3 et AU (macOS)",
       "kinda-news": "Kinda News · actu électro et festivals en France",
       "kinda": "KINDA · la maison des artistes électro qui émergent"
     },
@@ -319,13 +319,13 @@
   },
   "lilt": {
     "eyebrow": "Plugin vocal gratuit",
-    "title": "Lilt",
+    "title": "Mini Lilt",
     "text": "Le premier plugin de Kinda Mini, notre gamme gratuite. Tu poses une voix : Pitch la monte, Gloss la colore, Halo l'entoure, Wide l'élargit, Stutter la découpe en rythme.",
     "tag": "Kinda Mini · gratuit · bientôt",
     "hint": "Touche les réglages : ce sont ceux du plugin.",
-    "screenshotAlt": "Interface de Lilt : boutons roses Pitch, Gloss, Halo et Stutter sur fond nuit",
-    "mockupLabel": "Interface de Lilt à manipuler : Pitch, Gloss, Halo, Wide et Stutter",
-    "noJs": "Sans JavaScript, voici l'interface de Lilt en image."
+    "screenshotAlt": "Interface de Mini Lilt : boutons roses Pitch, Gloss, Halo et Stutter sur fond nuit",
+    "mockupLabel": "Interface de Mini Lilt à manipuler : Pitch, Gloss, Halo, Wide et Stutter",
+    "noJs": "Sans JavaScript, voici l'interface de Mini Lilt en image."
   },
   "ring": [
     "/kinda/kinda-mini.png",
