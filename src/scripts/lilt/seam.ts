@@ -1,14 +1,17 @@
 /**
  * Scrubbed dither seams around the Lilt night block (WEB-030, Inès §4.2 and §4.4).
- * Top: as the section top travels from 100 % to 60 % of the viewport, the night eats
- * the page colour cell by cell. Bottom: as the section bottom travels from 40 % to 0 %,
- * the page colour climbs back up into the night. A strip canvas at 1/8 resolution,
+ * WEB-038 (Hugo 2): both seams rest at a visible 4-5 row dither band (SEAM_REST) across the
+ * full width, no diagonal. Top: as the section top travels from 100 % to 25 % of the viewport,
+ * the band slides from the page side (p 0.3) to its rest. Bottom: as the section bottom travels
+ * from 100 % to 25 %, it slides from the night side (p 0.7) to its rest. A strip canvas at 1/8 resolution,
  * one cell = 8 CSS px, pixelated; redrawn only while its value changes (one path,
  * a few hundred rects). Without JS, or with reduced motion, the static SVG from the
  * build stays (see LiltScreen.astro).
  */
 import { onScrollFrame } from "../lib";
-import { SEAM_CELL, SEAM_ROWS, seuil } from "./seuil";
+import { SEAM_CELL, SEAM_ROWS, SEAM_REST, seuil } from "./seuil";
+
+const SCRUB = 0.2; // how far from rest the band starts
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 type Band = { el: HTMLElement; side: "top" | "bottom"; canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; cols: number; last: number; color: string };
@@ -33,9 +36,9 @@ export function seams(root: HTMLElement) {
     for (let y = 0; y < SEAM_ROWS; y++) {
       const edge = side === "top" ? y / (SEAM_ROWS - 1) : 1 - y / (SEAM_ROWS - 1);
       for (let x = 0; x < cols; ) {
-        if (seuil(x, y, edge, x / cols) <= p) { x++; continue; }
+        if (seuil(x, y, edge, 0.5) <= p) { x++; continue; }
         let n = 1;
-        while (x + n < cols && seuil(x + n, y, edge, (x + n) / cols) > p) n++;
+        while (x + n < cols && seuil(x + n, y, edge, 0.5) > p) n++;
         ctx.rect(x, y, n, 1);
         x += n;
       }
@@ -58,8 +61,8 @@ export function seams(root: HTMLElement) {
     const r = root.getBoundingClientRect();
     for (const b of bands) {
       let p: number;
-      if (b.side === "top") p = clamp((vh - r.top) / (vh * 0.4)) * 0.85;
-      else p = 0.85 - 0.55 * clamp((vh * 0.4 - r.bottom) / (vh * 0.4));
+      if (b.side === "top") p = SEAM_REST - SCRUB * (1 - clamp((vh - r.top) / (vh * 0.75)));
+      else p = SEAM_REST + SCRUB * (1 - clamp((vh - r.bottom) / (vh * 0.75)));
       const q = Math.round(p * 64) / 64;
       if (q === b.last) continue;
       b.last = q;

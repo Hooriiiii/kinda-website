@@ -10,19 +10,24 @@
 //    dans certains navigateurs sur OffscreenCanvas).
 
 // La grille pour une boîte de w x h pixels CSS : partagée par la page (taille du canvas) et le moteur.
-export function grille(w, h, dpr) {
+// pasCss (WEB-038, plateau) : le pas des LED vient de la largeur de la boîte, borné en pixels CSS
+// { colonnes, min, max } ; sans lui, environ 256 LED en largeur (le bloc Mini Lilt).
+export function grille(w, h, dpr, pasCss = null) {
   const d = Math.min(2, dpr || 1);
-  const pas = Math.max(2, Math.round((w * d) / 256));
+  const pas = pasCss
+    ? Math.max(2, Math.round(d * Math.min(pasCss.max, Math.max(pasCss.min, w / pasCss.colonnes))))
+    : Math.max(2, Math.round((w * d) / 256));
   const W = Math.max(1, Math.ceil((w * d) / pas)), H = Math.max(1, Math.ceil((h * d) / pas));
   return { pas, W, H, d, cw: W * pas, ch: H * pas, cssW: (W * pas) / d, cssH: (H * pas) / d };
 }
 
-export function creerPanneau(canvas, creerCanvas, { joint, lueur = 0.3 }) {
+// point : la part du pas prise par une LED (0,8 dans kinda-ecran).
+export function creerPanneau(canvas, creerCanvas, { joint, lueur = 0.3, pasCss = null, point = 0.8 }) {
   const ctx = canvas.getContext('2d', { alpha: false });
   const p = { W: 0, H: 0, pas: 2, d: 1, source: null, sctx: null, motif: null };
 
   p.taille = (w, h, dpr) => {
-    const g = grille(w, h, dpr);
+    const g = grille(w, h, dpr, pasCss);
     if (g.W === p.W && g.H === p.H && g.pas === p.pas) return false;
     Object.assign(p, { W: g.W, H: g.H, pas: g.pas, d: g.d });
     canvas.width = g.cw;
@@ -34,7 +39,7 @@ export function creerPanneau(canvas, creerCanvas, { joint, lueur = 0.3 }) {
     c.fillStyle = joint;
     c.fillRect(0, 0, g.pas, g.pas);
     c.globalCompositeOperation = 'destination-out';
-    const s = g.pas * 0.8, o = (g.pas - s) / 2;
+    const s = g.pas * point, o = (g.pas - s) / 2;
     c.beginPath();
     if (c.roundRect) c.roundRect(o, o, s, s, s * 0.32); else c.rect(o, o, s, s);
     c.fill();

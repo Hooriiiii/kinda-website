@@ -1,0 +1,51 @@
+FAIL fr: « 82,6 % » gets U+202F ("82,6 %")
+FAIL fr: « 1 000 » gets U+202F ("moins de 1 000 écoutes")
+FAIL fr: non-breaking hyphen in -nous/-moi/-toi ("Dis-nous qui tu es, écris-moi, dis-toi")
+FAIL fr: « janvier 2025 » does not break ("rapport, janvier 2025")
+FAIL pixel font: « BIENTÔT » draws its circumflex (0 accent runs, width 41 = 41)
+FAIL pixel font: É È Ê À Ô Ç Ù Î all have their mark ()
+FAIL no #FFFFFF in the Lilt header / kit scripts (src/scripts/lilt/controleur.ts,src/scripts/lilt/lilt-n3.js)
+FAIL dead violet ramp removed from ui.js
+FAIL og:image file: ENOENT: no such file or directory, open '/private/tmp/claude-501/-Users-theoherve-WebstormProjects-kinda-website/d66d6d93-147d-4764-a5a9-bdf507900c21/scratchpad/src-038/public/og-kinda.png'
+FAIL og:image points to og-kinda.png (https://kinda.example/kinda/kinda.png)
+FAIL og:site_name KINDA (none)
+FAIL skip link is the first Tab stop, visible, with a target («  », visible true, target false)
+FAIL figure shows « 82,6 % » in every frame (82,6 %82,6 %82,6 % | 0,0 %82,6 %82,6 % | 3,8 %82,6 %82,6 % | 10,0 %82,6 %82,6 % | 15,8 %82,6 %82,6 % | 21,1 %82,6 %82,6 % | 25,9 %82,6 %82,6 % | 30,4 %82,6 %82,6 % | 34,6 %82,6 %82,6 % | 38,4 %82,6 %82,6 % | 41,9 %82,6 %82,6 % | 45,1 %82,6 %82,6 % | 48,1 %82,6 %82,6 % | 50,8 %82,6 %82,6 % | 53,3 %82,6 %82,6 % | 55,6 %82,6 %82,6 % | 57,8 %82,6 %82,6 % | 59,7 %82,6 %82,6 % | 61,6 %82,6 %82,6 % | 63,2 %82,6 %82,6 % | 64,7 %82,6 %82,6 % | 66,2 %82,6 %82,6 % | 67,5 %82,6 %82,6 % | 68,7 %82,6 %82,6 % | 69,8 %82,6 %82,6 % | 70,8 %82,6 %82,6 % | 71,7 %82,6 %82,6 % | 72,6 %82,6 %82,6 % | 73,4 %82,6 %82,6 % | 74,1 %82,6 %82,6 % | 74,8 %82,6 %82,6 % | 75,4 %82,6 %82,6 % | 76,0 %82,6 %82,6 % | 76,5 %82,6 %82,6 % | 77,0 %82,6 %82,6 % | 77,4 %82,6 %82,6 % | 77,8 %82,6 %82,6 % | 78,2 %82,6 %82,6 % | 78,6 %82,6 %82,6 % | 78,9 %82,6 %82,6 % | 79,2 %82,6 %82,6 % | 79,4 %82,6 %82,6 % | 79,7 %82,6 %82,6 % | 79,9 %82,6 %82,6 % | 80,1 %82,6 %82,6 % | 80,3 %82,6 %82,6 % | 80,5 %82,6 %82,6 % | 80,7 %82,6 %82,6 % | 80,8 %82,6 %82,6 % | 81,0 %82,6 %82,6 % | 81,1 %82,6 %82,6 % | 81,2 %82,6 %82,6 % | 81,3 %82,6 %82,6 % | 81,4 %82,6 %82,6 % | 81,5 %82,6 %82,6 % | 81,6 %82,6 %82,6 % | 81,7 %82,6 %82,6 % | 81,8 %82,6 %82,6 % | 81,9 %82,6 %82,6 % | 82,0 %82,6 %82,6 % | 82,1 %82,6 %82,6 % | 82,2 %82,6 %82,6 % | 82,3 %82,6 %82,6 % | 82,4 %82,6 %82,6 % | 82,5 %82,6 %82,6 %)
+FAIL figure value uses U+202F before % ("82,6 %82,6 %82,6 %")
+FAIL figure label « 1 000 » with U+202F ("des titres en ligne font moins de 1 000 écoutes.")
+FAIL plateau kicker on the section rhythm (104 px from the section top, sections use 140.16 px)
+FAIL 1440 verb cap height ratio Infinity <= 1.7 (caps  px)
+FAIL 1440 LED pitch 0 px >= 6
+FAIL 1440 scroll per branch 70 svh (~40)
+FAIL plateau étoile 44 px inside the container (96 x 96, inside true)
+FAIL programme étiquettes keep one style when the highlight moves (rows changed: 0,1)
+FAIL programme active verb Regular like the others (weights 600,400)
+FAIL second column at column 7: mission bio 630, principles 736, FAQ 736 (col 7 = 736)
+FAIL roadmap tag at col 1 (100/100), body at col 4 (355/418)
+FAIL mission bio measure on the text: NaN em of its own size (wrapper max-width 508.896px)
+FAIL Lilt text measure on the text: NaN em (wrapper max-width 508.896px)
+FAIL one eyebrow rule: gap to title mission ? / plateau 12 px
+FAIL hero ticker has rose-50 edges (0px rgb(58, 15, 38) / 0px rgb(58, 15, 38))
+FAIL contact: the social link sits under the address, aligned
+FAIL footer: the social link uses the same étiquette + name pattern
+FAIL text-wrap balance/pretty (#ou-on-va-title=wrap, .figure figcaption=wrap, .faq-panel p=wrap, .tiers-ligne=pretty)
+FAIL FAQ focus ring inside the row, off the hairlines (offset 4, width 2)
+FAIL 1440: page.screenshot: Clipped area is either empty or outside the resulting image
+FAIL 375 no cut card or empty rose-50 strip under the sticky screen (45 frames; e.g. y276 card 0 43px under, opacity 1.00)
+FAIL 375 verb cap height ratio Infinity <= 1.7 (caps  px)
+FAIL 375 LED pitch 0 px >= 4
+FAIL 375 lit LEDs read prune on rose-500 (median lit LED contrast 3.58:1 >= 4.5)
+FAIL 768 no cut card or empty rose-50 strip under the sticky screen (45 frames; e.g. y276 card 0 36px under, opacity 1.00)
+FAIL 768 verb cap height ratio Infinity <= 1.7 (caps  px)
+FAIL 768 LED pitch 0 px >= 4
+FAIL 375 top seam rests at a 2-row dither band across the full width (not full width)
+FAIL 375 bottom seam rests at a 2-row dither band across the full width (full width)
+FAIL 375 Lilt text side margins 8 / 8 px = --pad-x 20 (plugin window at 8 px may bleed)
+FAIL 1440 top seam rests at a 2-row dither band across the full width (not full width)
+FAIL 1440 bottom seam rests at a 2-row dither band across the full width (full width)
+FAIL Tab reaches a Lilt control before the engine loads (controls hidden at load: true; never reached in 30 Tabs)
+PASS 375 horizontal touch drag on Pitch changes it without scrolling (value 4 -> 12, scrollY 3697 -> 3697)
+PASS 375 vertical swipe on the window still scrolls the page (scrollY +177)
+FAIL the « … bientôt » LED sign has room for the Ô accent (viewBox 0 0 163 9)
+PASS no third-party request 
+47 FAIL

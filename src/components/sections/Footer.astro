@@ -1,8 +1,9 @@
 ---
-// Footer on the rose flat: email, socials, anchor nav, © line, then the pâle
-// logo at full container width, bleeding off the bottom (brandboard 06). No shader.
+// Footer on the rose flat: email, socials (same pattern as the contact block), anchor nav,
+// © line, then the pâle logo at full container width, bleeding off the bottom (brandboard 06). No shader.
 import { site } from "../../lib/site";
 import Logo from "../Logo.astro";
+import Socials from "../Socials.astro";
 import { ui } from "../ui";
 ---
 <footer class="footer" data-surface="rose">
@@ -10,7 +11,7 @@ import { ui } from "../ui";
     <div class="footer-top">
       <div class="footer-col">
         <a href={`mailto:${site.email}`}>{site.email}</a>
-        {site.socials.map((s) => <a href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+        <Socials />
       </div>
       <nav class="footer-col" aria-label={ui.aria.footer}>
         {site.footerNav.map((l) => <a href={l.href}>{l.label}</a>)}

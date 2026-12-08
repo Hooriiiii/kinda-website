@@ -1,0 +1,53 @@
+PASS fr: « 82,6 % » gets U+202F ("82,6 %")
+PASS fr: « 1 000 » gets U+202F ("moins de 1 000 écoutes")
+PASS fr: non-breaking hyphen in -nous/-moi/-toi ("Dis‑nous qui tu es, écris‑moi, dis‑toi")
+PASS fr: « janvier 2025 » does not break ("rapport, janvier 2025")
+PASS pixel font: « BIENTÔT » draws its circumflex (3 accent runs, width 41 = 41)
+PASS pixel font: É È Ê À Ô Ç Ù Î all have their mark (ÉÈÊÀÔÇÙÎ)
+PASS no #FFFFFF in the Lilt header / kit scripts (none)
+PASS dead violet ramp removed from ui.js
+PASS og:image /Users/theoherve/WebstormProjects/kinda-website/.claude/worktrees/agent-a1feeb0a6546b7720/public/og-kinda.png is 1200 x 630 (1200 x 630)
+PASS og:image flat rose-500 background (fd8bc3)
+PASS og:image pale #FFF7FA logo (145 colours sampled)
+PASS og:image points to og-kinda.png (https://kinda.example/og-kinda.png)
+PASS og:site_name KINDA (KINDA)
+PASS skip link is the first Tab stop, visible, with a target (« Aller au contenu », visible true, target true)
+PASS figure shows « 82,6 % » in every frame (82,6 %)
+PASS figure value uses U+202F before % ("82,6 %")
+PASS figure label « 1 000 » with U+202F ("des titres en ligne font moins de 1 000 écoutes.")
+PASS plateau kicker on the section rhythm (140 px from the section top, sections use 140.16 px)
+PASS 1440 verb cap height ratio 1.50 <= 1.7 (caps 126/126/126/84/126 px)
+PASS 1440 LED pitch 6 px >= 6
+PASS 1440 scroll per branch 40 svh (~40)
+PASS plateau étoile 44 px inside the container (44 x 44, inside true)
+PASS programme étiquettes keep one style when the highlight moves 1 -> 3 (rows changed: none)
+PASS programme active verb Regular like the others (weights 400)
+PASS second column at column 7: mission bio 736, principles 736, FAQ 736 (col 7 = 736)
+PASS roadmap tag at col 1 (100/100), body at col 4 (418/418)
+PASS mission bio measure on the text: 28.0 em of its own size (wrapper max-width none)
+PASS Lilt text measure on the text: 28.0 em (wrapper max-width none)
+PASS one eyebrow rule: gap to title mission 12 / plateau 12 px
+PASS hero ticker has rose-50 edges (1px rgb(255, 247, 250) / 1px rgb(255, 247, 250))
+PASS contact: the social link sits under the address, aligned
+PASS footer: the social link uses the same étiquette + name pattern
+PASS text-wrap balance/pretty (#ou-on-va-title=balance, .figure figcaption=balance, .faq-panel p=pretty, .tiers-ligne=balance)
+PASS FAQ focus ring inside the row, off the hairlines (offset -4, width 2)
+PASS FAQ « + » centred on its row (ink centre -1.0 px from the centre)
+PASS 375 no cut card or empty rose-50 strip under the sticky screen (0 frames)
+PASS 375 verb cap height ratio 1.00 <= 1.7 (caps 28/28/28/28/28 px)
+PASS 375 LED pitch 4 px >= 4
+PASS 375 lit LEDs read prune on rose-500 (median lit LED contrast 5.02:1 >= 4.5)
+PASS 768 no cut card or empty rose-50 strip under the sticky screen (0 frames)
+PASS 768 verb cap height ratio 1.50 <= 1.7 (caps 116/116/116/77/116 px)
+PASS 768 LED pitch 5.5 px >= 4
+PASS 375 top seam rests at a 4-row dither band across the full width (full width)
+PASS 375 bottom seam rests at a 5-row dither band across the full width (full width)
+PASS 375 Lilt text side margins 20 / 20 px = --pad-x 20 (plugin window at 8 px may bleed)
+PASS 1440 top seam rests at a 4-row dither band across the full width (full width)
+PASS 1440 bottom seam rests at a 5-row dither band across the full width (full width)
+PASS Tab reaches a Lilt control before the engine loads (controls hidden at load: false; input[data-k=pitch] after scrollY 3458)
+PASS 375 horizontal touch drag on Pitch changes it without scrolling (value 4 -> 12, scrollY 3663 -> 3663)
+PASS 375 vertical swipe on the window still scrolls the page (scrollY +164)
+PASS the « … bientôt » LED sign has room for the Ô accent (viewBox 0 0 163 12)
+PASS no third-party request 
+all pass

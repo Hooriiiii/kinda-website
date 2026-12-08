@@ -53,6 +53,9 @@ const G = Object.fromEntries(GOUTTES.map((g) => [g.k, g]));
 const RING = n(82);
 export const MINI = 'M-6.86646e-05 34.3594V9.46875H3.09368V12.9609C3.78118 11.6641 4.66399 10.6641 5.74212 9.96094C6.82024 9.25781 7.99993 8.90625 9.28118 8.90625C10.7187 8.90625 11.9296 9.28125 12.914 10.0312C13.914 10.7656 14.6249 11.8438 15.0468 13.2656C15.8593 11.8125 16.789 10.7266 17.8359 10.0078C18.8984 9.27344 20.0702 8.90625 21.3515 8.90625C23.3046 8.90625 24.8437 9.57031 25.9687 10.8984C27.0937 12.2266 27.6562 14.3516 27.6562 17.2734V34.3594H24.2109V18.6797C24.2109 16.8984 24.0781 15.6406 23.8124 14.9062C23.5624 14.1562 23.1484 13.5781 22.5702 13.1719C21.9921 12.7656 21.3437 12.5625 20.6249 12.5625C19.1406 12.5625 17.9296 13.1562 16.9921 14.3438C16.0546 15.5156 15.5859 17.3672 15.5859 19.8984V34.3594H12.1171V18.1875C12.1171 16.125 11.7968 14.6719 11.1562 13.8281C10.5312 12.9844 9.66399 12.5625 8.55462 12.5625C6.97649 12.5625 5.72649 13.2031 4.80462 14.4844C3.89837 15.75 3.44524 18.0703 3.44524 21.4453V34.3594H-6.86646e-05ZM29.8856 4.85156V0H33.3309V4.85156H29.8856ZM29.8856 34.3594V9.46875H33.3309V34.3594H29.8856ZM35.7712 34.3594V9.46875H38.8884V13.0078C39.6384 11.6328 40.5524 10.6094 41.6306 9.9375C42.7243 9.25 43.9743 8.90625 45.3806 8.90625C46.4743 8.90625 47.4821 9.125 48.404 9.5625C49.3415 9.98438 50.0915 10.5469 50.654 11.25C51.2321 11.9375 51.6618 12.8359 51.9431 13.9453C52.2243 15.0547 52.3649 16.7578 52.3649 19.0547V34.3594H48.8962V19.2188C48.8962 17.3906 48.7399 16.0547 48.4274 15.2109C48.1149 14.3672 47.6227 13.7188 46.9509 13.2656C46.2946 12.7969 45.529 12.5625 44.654 12.5625C42.9977 12.5625 41.6774 13.1797 40.6931 14.4141C39.7087 15.6484 39.2165 17.7656 39.2165 20.7656V34.3594H35.7712ZM54.7818 4.85156V0H58.2271V4.85156H54.7818ZM54.7818 34.3594V9.46875H58.2271V34.3594H54.7818Z';
 let MINI_P = null;
+// WEB-038 : la ligne de base de « Lilt », en LED sous le bas du logo (police 10 : capitale d'environ 7 LED,
+// donc le haut du « L » une LED sous le logo, sans le chevaucher même quand les lettres rebondissent).
+const LILT_SOUS = 9;
 const PAS = { x: COL_S, y: LIGNE_PAS, w: DROITE - largeur('RESET') - 16 - COL_S };
 const INDICE = '#9A6E84'; // repères discrets, un peu plus clairs que le mauve pour rester lisibles en LED
 
@@ -346,7 +349,8 @@ function poseLettre(env, i, h) {
 
 function cadreHautBas(ctx, env) {
   const { e, t } = env, vivant = env.joue;
-  // En-tête centré (D-048) : le logo KINDA avec son « mini » de côté, et le nom « Lilt » en blanc sous KINDA.
+  // En-tête centré (D-048) : le logo KINDA avec son « mini » de côté, et le nom « Lilt » sous KINDA,
+  // en rose-50 (WEB-038 : jamais de blanc pur), posé sous les lettres sans les toucher, comme la capture.
   const hl = 24, cx = W / 2, cy = 9 + hl / 2, lw = logoVivant(ctx, env, cx, cy, hl, { danse: env.amb, voix: 0, rebond: env.rebond }).w, k = hl / 116;
   const gauche = cx - lw / 2, haut = cy - hl / 2;
   const pm = poseLettre(env, 6, hl), pl = poseLettre(env, 7, hl);
@@ -358,13 +362,13 @@ function cadreHautBas(ctx, env) {
   }
   if (pl) {
     // D-053 : Lilt en police 14, 3 LED sous le logo, trait épaissi de 0,6 LED.
-    const base = haut + hl - 1; // WEB-035 : « Lilt » sous DA, comme la capture
+    const base = haut + hl + LILT_SOUS; // WEB-038 : la ligne de base sous le logo, le haut du « L » sous « DA »
     ctx.save(); ctx.translate(gauche + 146 * (lw / 256) + pl.dx, base + pl.dy); ctx.rotate(pl.rot); ctx.scale(pl.sx, pl.sy);
     const im = env.lilt; // image préparée par la page (Archivo Narrow auto-hébergée), base au point (ox, oy)
     if (im) ctx.drawImage(im.image, -im.ox, -im.oy, im.image.width / im.k, im.image.height / im.k);
     else {
       ctx.font = `${POLICE_LILT}px "Archivo Narrow", "Arial Narrow", sans-serif`; ctx.textAlign = 'center';
-      ctx.textBaseline = 'alphabetic'; ctx.fillStyle = ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.6; ctx.lineJoin = 'round';
+      ctx.textBaseline = 'alphabetic'; ctx.fillStyle = ctx.strokeStyle = C.pale; ctx.lineWidth = 0.6; ctx.lineJoin = 'round';
       ctx.fillText('Lilt', 0, 0); ctx.strokeText('Lilt', 0, 0);
     }
     ctx.restore();

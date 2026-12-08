@@ -8,6 +8,7 @@ import font400 from "@fontsource/archivo-narrow/files/archivo-narrow-latin-400-n
 import "../styles/global.css";
 import { site } from "../lib/site";
 import LogoSymbol from "../components/LogoSymbol.astro";
+import { ui } from "../components/ui";
 
 interface Props {
   title?: string;
@@ -15,7 +16,8 @@ interface Props {
 }
 const { title = site.seo.home.title, description = site.seo.home.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/kinda/kinda.png", Astro.site);
+// Share card (WEB-038): the pale KINDA logo on the rose-500 flat, 1200 x 630 (brandboard 06).
+const ogImage = new URL("/og-kinda.png", Astro.site);
 ---
 <!doctype html>
 <html lang="fr">
@@ -31,15 +33,20 @@ const ogImage = new URL("/kinda/kinda.png", Astro.site);
     <meta name="robots" content="noindex" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#contenu">{ui.skipLink}</a>
     <LogoSymbol />
     <slot />
     <script>

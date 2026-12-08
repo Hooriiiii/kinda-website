@@ -13,7 +13,7 @@
  * plugin) whenever that gives at least 300 CSS px; narrower phones fit the width instead.
  */
 import { BOUTONS } from "./etat.js";
-import { W, H, POLICE_LILT } from "./constantes.js";
+import { W, H, POLICE_LILT, DEPART } from "./constantes.js";
 import { grille } from "../ecran/panneau.js";
 
 /** Largest window <= 912 CSS px (the reference at x2) at an integer device-pixel scale. */
@@ -38,7 +38,9 @@ const dejaVu = () => {
   }
 };
 
-/** « Lilt » under the logo, in the site's self-hosted Archivo Narrow, as a bitmap for the engine. */
+/** « Lilt » under the logo, in the site's self-hosted Archivo Narrow, as a bitmap for the engine.
+ *  WEB-038: rose-50 (the charter's lightest tone, ui.js C.pale), never pure white. */
+const ROSE_50 = "#FFF7FA";
 async function imageLilt() {
   const k = 4;
   try {
@@ -53,7 +55,7 @@ async function imageLilt() {
   x.font = `${POLICE_LILT * k}px "Archivo Narrow", "Arial Narrow", sans-serif`;
   x.textAlign = "center";
   x.textBaseline = "alphabetic";
-  x.fillStyle = x.strokeStyle = "#FFFFFF";
+  x.fillStyle = x.strokeStyle = ROSE_50;
   x.lineWidth = 0.6 * k;
   x.lineJoin = "round";
   x.fillText("Lilt", c.width / 2, oy);
@@ -178,7 +180,15 @@ export async function monter(root: HTMLElement) {
       envoyer({ type: "demarrer", mode: "ouvert" });
     } else attendBoot = true;
     root.classList.add("is-live");
-    controls!.hidden = false;
+    // the native controls work before the engine (WEB-038): a value changed meanwhile is sent now
+    for (const el of inputs) {
+      const k = el.dataset.k!;
+      if (el instanceof HTMLInputElement && el.type === "checkbox") {
+        if (el.checked !== el.defaultChecked) envoyer({ type: "stutter", on: el.checked });
+      } else if (el instanceof HTMLSelectElement) {
+        if (!el.options[el.selectedIndex]?.defaultSelected) envoyer({ type: k, i: Number(el.value) });
+      } else if (Number(el.value) !== (DEPART.v as Record<string, number>)[k]) envoyer({ type: "regler", k, v: Number(el.value) });
+    }
     if (debug) setInterval(() => envoyer({ type: "cout" }), 1000);
   }
   // A worker that never answers leaves the poster in place.
