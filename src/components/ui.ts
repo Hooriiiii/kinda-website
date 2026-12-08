@@ -28,7 +28,7 @@ export const ui = {
   principlesHeading: raw.principlesHeading,
   // An empty string hides the eyebrow.
   manifesteEyebrow: raw.manifesteEyebrow ?? "Le manifeste",
-  branchesHeading: raw.branchesHeading ?? "Ce qu'on fait",
+  branchesHeading: raw.branchesHeading ?? "Cinq murs, une branche pour chacun",
   roadmapHeading: raw.roadmapHeading ?? "Où on va",
   faqHeading: raw.faqHeading ?? "Questions fréquentes",
   miniTag: raw.miniTag ?? "Kinda Plugin",

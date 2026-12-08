@@ -392,8 +392,8 @@ mark.surlignage::before {
 /* The panel (WEB-039, no pixels: they are Kinda Plugin's): an object on the wall, rose-100 in a prune
    frame, the radius token, no shadow. The verb fills it in Archivo Narrow, one size for the five (the
    longest line, --mot-ch characters, sets the width; two lines set the height). Today = solid prune
-   letters, tomorrow = outlined (Carte Pleine / Contour). Switch: the old verb slides up out of the
-   panel, the new one in from below (0.35 s, the panel is the mask); reduced motion: instant. */
+   letters, tomorrow = outlined (Carte Pleine / Contour). Switch: both verbs slide in the scroll's
+   direction, the old out, the new in (0.35 s, the panel is the mask); reduced motion: instant. */
 .plateau-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-ecran); background: var(--rose-100); border: var(--s-2) solid var(--prune-900); container-type: size; }
 .plateau-mots {
   /* 0.55 em per capital (Archivo Narrow, RENCONTRER measured 790 px at 144 px): the longest line in 88 % of the width; 2 lines at 0.92 in 80 % of the height */
@@ -406,11 +406,12 @@ mark.surlignage::before {
   transform: translateY(100%); visibility: hidden; white-space: nowrap;
 }
 .plateau-ligne { display: block; }
-.plateau-mot--demain { color: transparent; -webkit-text-stroke: max(var(--border), 0.016em) var(--prune-900); }
+.plateau-mot--demain { color: transparent; -webkit-text-stroke: max(var(--border), 0.028em) var(--prune-900); }
 .plateau-mot.is-on { transform: none; visibility: visible; }
 .plateau-mot.is-up { transform: translateY(-100%); }
+.plateau-mot.is-down { transform: translateY(100%); }
 .js .plateau-mot.is-on { transition: transform 0.35s var(--ease-out); }
-.js .plateau-mot.is-up { visibility: visible; transition: transform 0.35s var(--ease-out), visibility 0s 0.35s; }
+.js .plateau-mot:is(.is-up, .is-down) { visibility: visible; transition: transform 0.35s var(--ease-out), visibility 0s 0.35s; }
 
 /* The bandeau (lower-third, Kinda News « Invité »): rose-50, a prune bar on the left, square. */
 .tiers { border-left: var(--s-2) solid var(--prune-900); padding: var(--s-4) var(--s-5) var(--s-5); margin-top: var(--s-5); }
@@ -434,31 +435,36 @@ mark.surlignage::before {
   background: none; text-align: left; cursor: pointer; color: var(--ink);
 }
 .prog-btn:focus-visible { outline-offset: -2px; border-radius: 0; }
-.prog-num { font: var(--t-ui-cap); letter-spacing: var(--tr-label); font-variant-numeric: tabular-nums; }
+.prog-num { position: relative; font: var(--t-ui-cap); letter-spacing: var(--tr-label); font-variant-numeric: tabular-nums; }
 .prog-verbe { font: var(--t-ui-m); letter-spacing: var(--tr-corps); text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s var(--ease-out); }
 .prog-etq { grid-column: 3; grid-row: 1; align-self: center; }
 .prog-nom { grid-column: 2; font: var(--t-ui-acc); margin-top: var(--s-1); }
 .prog-btn[aria-current="true"] { border-left-color: var(--prune-900); }
 .prog-btn[aria-current="true"] .prog-verbe { text-decoration-color: var(--prune-900); }
-.prog-btn[aria-current="true"] .prog-num::before { content: "■ " / ""; }
+.prog-btn[aria-current="true"] .prog-num::after { content: "■" / ""; position: absolute; left: 100%; margin-left: var(--s-1); }
+/* hover (fine pointers): the row's bar and underline in rose-50, the current line keeps its prune */
+@media (hover: hover) and (pointer: fine) {
+  .prog-btn:not([aria-current="true"]):hover { border-left-color: var(--rose-50); }
+  .prog-btn:not([aria-current="true"]):hover .prog-verbe { text-decoration-color: var(--rose-50); }
+}
 .plateau-ticks { display: none; }
 
 /* ---- phone / tablet with JS: the screen sticks, the bandeaux pass under it ---- */
 @media (max-width: 809px), (max-height: 599px) {
-  /* the mast (screen + a band of backdrop above and below it) is what sticks */
+  /* the mast (screen + a band of backdrop above and below it) is what sticks, right under the top
+     bar's visible part (--bar-hidden, 0-1, set by topbar.ts as the bar slides away) */
   .js .plateau-mast {
-    position: sticky; top: var(--bar-h); z-index: 2;
+    position: sticky; top: calc(var(--bar-h) * (1 - var(--bar-hidden, 0))); z-index: 2;
     margin-inline: calc(-1 * var(--pad-x)); padding: var(--s-3) var(--pad-x);
     background: var(--bg);
-  }
-  /* stuck: the backdrop also fills the top bar's slot, so nothing shows above the screen when the
-     bar slides away on scroll-down (the bar covers it when shown) */
-  .js .plateau-mast.is-stuck::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--bar-h); background: var(--bg);
   }
   .js .plateau-ecran { width: min(100%, 40svh * 16 / 9); margin-inline: auto; }
   .plateau-ecran { border-width: var(--s-1); }
   .js .plateau-tiers { position: relative; z-index: 1; padding-bottom: var(--s-5); }
+  /* the last bandeau hangs below the panel's box (--plateau-fin = its height + the padding + 8 px, set
+     by services.ts), so the panel lets go just before it arrives; the zone keeps the height */
+  .js .plateau-tiers > .tiers:last-child { margin-bottom: calc(-1 * var(--plateau-fin, 0px)); }
+  .js .plateau-zone { padding-bottom: var(--plateau-fin, 0px); }
 }
 
 /* ---- desktop with JS: the pinned stage ---- */
@@ -481,6 +487,8 @@ mark.surlignage::before {
   /* The screen fills cols 1-8, or the height left minus the bandeau's overhang, whichever is smaller. */
   .js .plateau-zone { grid-column: 1 / 9; container-type: size; min-height: 0; }
   .js .plateau-box { position: relative; width: min(100cqw, (100cqh - var(--plateau-under)) * 16 / 9); }
+  /* the verb centred in the part of the panel the bandeau leaves visible (overlap minus the frame) */
+  .js .plateau-mot { padding-bottom: calc(var(--plateau-overlap) - var(--s-2)); }
   .js .plateau-tiers { position: absolute; left: var(--s-6); top: calc(100% - var(--plateau-overlap)); width: min(42rem, calc(100% - var(--s-6))); display: grid; }
   .js .tiers { grid-area: 1 / 1; margin: 0; padding: var(--s-5) var(--s-6) var(--s-5); }
   .js .tiers-verbe { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }

@@ -18,27 +18,28 @@ import { site } from "../../lib/site";
 import { seamPath, SEAM_ROWS, SEAM_REST } from "../../scripts/lilt/seuil";
 
 type Scene = { id: string; grand: string; petit: string; liste?: string[] };
-type Ecran = { scenes?: Scene[]; pluginInvite?: string; pluginPasser?: string; srTitre?: string };
+type Ecran = { scenes?: Scene[]; pluginInvite?: string; pluginInviteTouch?: string; pluginPasser?: string; srTitre?: string };
 const l = site.lilt as typeof site.lilt & { ecran?: Ecran };
 const e: Ecran = l.ecran ?? {};
 const textes = {
   scenes: e.scenes?.length ? e.scenes : [
-    { id: "nom", grand: "KINDA PLUGIN", petit: "des outils pour créer" },
-    { id: "but", grand: "POUR CEUX QUI ARRIVENT", petit: "des outils accessibles" },
-    { id: "gamme", grand: "KINDA MINI", petit: "la gamme gratuite" },
-    { id: "premier", grand: "MINI LILT", petit: "bientôt, la voix en mieux" },
-    { id: "gestes", grand: "CINQ GESTES", petit: "Pitch, Gloss, Halo, Wide, Stutter" },
-    { id: "payant", grand: "KINDA LILT", petit: "la version complète, plus tard" },
+    { id: "nom", grand: "KINDA PLUGIN", petit: "LES PLUGINS AUDIO DE KINDA" },
+    { id: "but", grand: "POUR CEUX QUI", petit: "ÉMERGENT, DES OUTILS SIMPLES" },
+    { id: "gamme", grand: "KINDA MINI", petit: "NOTRE GAMME DE PLUGINS GRATUITS" },
+    { id: "premier", grand: "MINI LILT", petit: "NOTRE PREMIER PLUGIN, BIENTÔT" },
+    { id: "gestes", grand: "CINQ GESTES", petit: "TU POSES TA VOIX, IL LA TRAVAILLE", liste: ["PITCH", "GLOSS", "HALO", "WIDE", "STUTTER"] },
+    { id: "payant", grand: "ET DEMAIN", petit: "KINDA LILT, LA VERSION COMPLÈTE" },
   ],
   pluginInvite: e.pluginInvite ?? "CLIQUE POUR CONTINUER",
+  pluginInviteTouch: e.pluginInviteTouch ?? "TOUCHE POUR CONTINUER",
 };
-const passer = e.pluginPasser ?? "Passer au motion suivant";
-const srTitre = e.srTitre ?? "Kinda Plugin";
-// the plugin scene comes after « premier » in the loop (scripts/ecran/scenes.js); its text for screen
-// readers is the plugin's description
-const lignes = textes.scenes.flatMap((s) => [
+const passer = e.pluginPasser ?? "Passer à la scène suivante";
+const srTitre = e.srTitre ?? "Kinda Plugin, les plugins audio de KINDA";
+// the plugin scene comes second in the loop, right after the name (scripts/ecran/scenes.js); its text
+// for screen readers is the plugin's description
+const lignes = textes.scenes.flatMap((s, i) => [
   [s.grand, s.petit, ...(s.liste && !s.petit.includes(s.liste[0]) ? [s.liste.join(", ")] : [])],
-  ...(s.id === "premier" ? [[l.screenshotAlt]] : []),
+  ...(i === 0 ? [[l.screenshotAlt]] : []),
 ]);
 
 // Posters: the reduced-motion still of the screen, phone (portrait) and wide.
@@ -65,7 +66,7 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
     {lignes.map((t) => <li>{t.map((x, i) => <span class:list={{ "lilt-grand": i === 0 && t.length > 1 }}>{x}</span>)}</li>)}
   </ol>
 
-  <button type="button" class="lilt-passer" data-lilt-passer><span class="sr-only">{passer}</span></button>
+  <button type="button" class="lilt-passer" data-lilt-passer><span class="lilt-passer-nom">{passer}</span></button>
 
   <div class="lilt-seam lilt-seam--top" data-seam="top" aria-hidden="true">
     <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
@@ -147,7 +148,23 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .lilt-passer:focus-visible { outline: 2px solid var(--focus); outline-offset: calc(-1 * var(--s-2)); }
+  /* keyboard focus (WEB-040): a rose-50 frame inside the seams on all four sides, and the label shown as
+     a pill under the top seam; otherwise the label is for screen readers only */
+  .lilt-passer:focus-visible { outline: none; }
+  .lilt-passer:focus-visible::after {
+    content: ""; position: absolute; inset: calc(var(--seam) + var(--s-2)) var(--s-3);
+    border: 3px solid var(--rose-50); pointer-events: none;
+  }
+  .lilt-passer-nom {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .lilt-passer:focus-visible > .lilt-passer-nom {
+    width: auto; height: auto; margin: 0; overflow: visible; clip: auto;
+    top: calc(var(--seam) + var(--s-5)); left: 50%; transform: translateX(-50%);
+    padding: var(--s-1) var(--s-4); border-radius: var(--radius-pill); white-space: nowrap;
+    background: var(--rose-50); color: var(--prune-900); font: var(--t-ui-s);
+  }
 
   /* ---- seams ---- */
   .lilt-seam {

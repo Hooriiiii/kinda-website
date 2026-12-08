@@ -1,0 +1,21 @@
+FAIL 375 panel verb = first readable bandeau at 5/31 steps y+280: panel 0, readable 1 | y+320: panel 0, readable 1 | y+360: panel 0, readable 1 | y+400: panel 0, readable 1
+FAIL 375 last bandeau never left faded y+1280: 0.091 | y+1320: 0 | y+1360: 0
+FAIL 375 no strip above the stuck panel, bar hidden (bar bottom 0, panel top 56)
+FAIL 390 panel verb = first readable bandeau at 4/30 steps y+280: panel 0, readable 1 | y+320: panel 0, readable 1 | y+360: panel 0, readable 1 | y+400: panel 0, readable 1
+FAIL 390 last bandeau never left faded y+1240: 0.463 | y+1280: 0 | y+1320: 0
+FAIL 390 no strip above the stuck panel, bar hidden (bar bottom 0, panel top 56)
+FAIL 768 panel verb = first readable bandeau at 5/31 steps y+280: panel 0, readable 1 | y+320: panel 0, readable 1 | y+360: panel 0, readable 1 | y+400: panel 0, readable 1
+FAIL 768 last bandeau never left faded y+1240: 0.951 | y+1280: 0 | y+1320: 0
+FAIL 768 no strip above the stuck panel, bar hidden (bar bottom 0, panel top 56)
+FAIL 1440 verb ink centred in the visible panel (offsets 32, 33, 32, 33, 32 px, <= 6)
+FAIL 1440 no two verbs moving in opposite directions (586 frames, 31 bad) frame 183: 0/0/0/91/-91 | frame 184: 0/0/0/79/-79 | frame 185: 0/0/0/67/-67
+PASS 1440 at rest one verb on, no stale slide class (- | - | - | is-on | -)
+FAIL 1440 plugin scene second (nom > but > gamme > premier > plugin > gestes > payant > nom)
+FAIL 1440 steady pass hint « CLIQUE POUR CONTINUER » (fine) on every scene: nom 0/0%, but 0/0%, gamme 0/0%, premier 0/0%, plugin 0/0%, gestes 0/0%, payant 0/0%
+FAIL 1440 focus frame on four sides clear of the seams (none)
+FAIL 1440 label « Passer à la scène suivante » as a visible pill on focus (1x1)
+FAIL 375 plugin scene second (nom > but > gamme > premier > plugin > gestes > payant > nom)
+FAIL 375 steady pass hint « TOUCHE POUR CONTINUER » (coarse) on every scene: nom 0/0%, but 0/0%, gamme 0/0%, premier 0/0%, plugin 0/0%, gestes 0/0%, payant 0/0%
+FAIL 375 plugin readable: 0.73 css px per plugin px (>= 1.4), piece 89 % of the block width (>= 60)
+FAIL poster copy = site.json ((missing))
+19 FAIL
