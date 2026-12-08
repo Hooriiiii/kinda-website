@@ -325,7 +325,20 @@
     "hint": "Touche les réglages : ce sont ceux du plugin.",
     "screenshotAlt": "Interface de Mini Lilt : boutons roses Pitch, Character, Gloss, Halo, Wide et Stutter sur fond nuit",
     "mockupLabel": "Interface de Mini Lilt à manipuler : Pitch, Gloss, Halo, Wide et Stutter",
-    "noJs": "Sans JavaScript, voici l’interface de Mini Lilt en image."
+    "noJs": "Sans JavaScript, voici l’interface de Mini Lilt en image.",
+    "ecran": {
+      "scenes": [
+        { "id": "nom", "grand": "KINDA PLUGIN", "petit": "LES PLUGINS AUDIO DE KINDA" },
+        { "id": "but", "grand": "DES OUTILS", "petit": "ACCESSIBLES AUX JEUNES ARTISTES" },
+        { "id": "gamme", "grand": "KINDA MINI", "petit": "NOTRE GAMME DE PLUGINS GRATUITS" },
+        { "id": "premier", "grand": "MINI LILT", "petit": "PREMIER PLUGIN VOCAL, BIENTÔT" },
+        { "id": "gestes", "grand": "CINQ GESTES", "petit": "TU POSES TA VOIX, IL LA TRAVAILLE", "liste": ["PITCH", "GLOSS", "HALO", "WIDE", "STUTTER"] },
+        { "id": "payant", "grand": "KINDA LILT", "petit": "DEMAIN, COMPLÈTE ET PAYANTE" }
+      ],
+      "pluginInvite": "CLIQUE POUR CONTINUER",
+      "pluginPasser": "Faire disparaître Mini Lilt et voir la suite",
+      "srTitre": "Kinda Plugin, les plugins audio de KINDA"
+    }
   },
   "ring": [
     "/kinda/kinda-mini.png",
