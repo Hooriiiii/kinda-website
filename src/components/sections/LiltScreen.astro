@@ -1,52 +1,71 @@
 ---
-// Mini Lilt (WEB-030, rebuilt in WEB-035): the night block, right after « Ce qu'on fait ».
-// WEB-035 (Théo, 2026-12-08: « reprendre le repo kinda-ecran pour faire le bloc », « pour le plugin le
-// rendu n'est pas bon »): the whole block is ONE LED screen, kinda-ecran's engine (scripts/ecran/:
-// LED panel with round LEDs and glow, theme « nuit », letter-by-letter KINDA logo, 5 x 7 pixel font,
-// Bayer dither transitions), playing short Mini Lilt scenes in the title band (Apparition, Titre,
-// Gestes, Tempo at 124 BPM) and a ticker at the bottom. The plugin sits inside the screen as a clean
-// window, drawn like the real plugin: no LED mask, integer device-pixel scale, crisp.
-// The page dithers into the night (scrubbed Bayer seams). Interactions are unchanged: drag the knobs,
-// double-click to reset, click the stutter steps, change the Gloss character. Never asks for the
-// microphone, never plays sound.
-// Loading: the poster (a frame of the same window) holds the box; the engine is imported about one
-// viewport before (scripts/lilt/section.ts) and draws in a Worker, both canvases.
-// Without JS: the LED signs (LedText) in the title band, the dotted night, the poster + its alt + the
-// noJs line. Reduced motion: still frames, redrawn only after a gesture or a resize.
-import LedText from "../LedText.astro";
+// Kinda Plugin (WEB-030, WEB-035, rebuilt in WEB-039): the night block, right after « Ce qu'on fait ».
+// WEB-039 (Théo, 2026-12-08: « que tout soit pixelisé en mode animé, comme dans kinda-ecran, sur toute la
+// hauteur du bloc … que le plugin apparaisse aussi entre ces motions … pixelisé comme sur le rendu de
+// base … que je puisse cliquer dessus et qu'il disparaisse »): the whole block is ONE LED screen, about
+// one viewport high, kinda-ecran's engine (scripts/ecran/), looping scenes that each fill it: the name,
+// the goal, the free range Kinda Mini, Mini Lilt, its five gestures, the paid version later; Mini Lilt
+// itself is one scene, drawn through the same LEDs, alive. Click, tap, Enter or Space on the pass button
+// (it covers the block) dissolves the scene in Bayer dither and the next one comes. Pixels are reserved
+// for this block (Théo, 2026-12-08).
+// Screen readers: srTitre as the heading, every scene's text as a list in reading order.
+// Loading: the poster (a still of the screen) holds the box; the engine is imported about one viewport
+// before (scripts/lilt/section.ts) and draws in a Worker. No sound, no microphone, no third party.
+// Without JS: the poster, then the scene list as text. Reduced motion: a still poster frame (the name
+// and the range); the pass button steps through still scenes.
+// Copy: site.lilt.ecran (web-content); the fallbacks below keep the build green until it lands.
 import { site } from "../../lib/site";
-import { fr } from "../typo";
-import { ui } from "../ui";
-import { NOMS_MOTIFS, SATURATIONS, BOUTONS, creerEtat } from "../../scripts/lilt/etat.js";
-import { DEPART } from "../../scripts/lilt/constantes.js";
 import { seamPath, SEAM_ROWS, SEAM_REST } from "../../scripts/lilt/seuil";
 
-const l = site.lilt;
-// the starting values of the real plugin, so the sliders start in sync with the window
-const etat = creerEtat();
-Object.assign(etat.v, DEPART.v);
-etat.sat = DEPART.sat;
-const widths = [456, 912, 1368];
-const srcset = (ext: string) => widths.map((w) => `/lilt/mini-lilt-plugin-${w}.${ext} ${w}w`).join(", ");
-const sizes = "(min-width: 1000px) 912px, 100vw";
-// Static seams (no JS, reduced motion): a 32-cell tile repeated across, no diagonal, at the resting
-// coverage of the scrubbed ones (a 4-5 row dither band, WEB-038).
+type Scene = { id: string; grand: string; petit: string; liste?: string[] };
+type Ecran = { scenes?: Scene[]; pluginInvite?: string; pluginPasser?: string; srTitre?: string };
+const l = site.lilt as typeof site.lilt & { ecran?: Ecran };
+const e: Ecran = l.ecran ?? {};
+const textes = {
+  scenes: e.scenes?.length ? e.scenes : [
+    { id: "nom", grand: "KINDA PLUGIN", petit: "des outils pour créer" },
+    { id: "but", grand: "POUR CEUX QUI ARRIVENT", petit: "des outils accessibles" },
+    { id: "gamme", grand: "KINDA MINI", petit: "la gamme gratuite" },
+    { id: "premier", grand: "MINI LILT", petit: "bientôt, la voix en mieux" },
+    { id: "gestes", grand: "CINQ GESTES", petit: "Pitch, Gloss, Halo, Wide, Stutter" },
+    { id: "payant", grand: "KINDA LILT", petit: "la version complète, plus tard" },
+  ],
+  pluginInvite: e.pluginInvite ?? "CLIQUE POUR CONTINUER",
+};
+const passer = e.pluginPasser ?? "Passer au motion suivant";
+const srTitre = e.srTitre ?? "Kinda Plugin";
+// the plugin scene comes after « premier » in the loop (scripts/ecran/scenes.js); its text for screen
+// readers is the plugin's description
+const lignes = textes.scenes.flatMap((s) => [
+  [s.grand, s.petit, ...(s.liste && !s.petit.includes(s.liste[0]) ? [s.liste.join(", ")] : [])],
+  ...(s.id === "premier" ? [[l.screenshotAlt]] : []),
+]);
+
+// Posters: the reduced-motion still of the screen, phone (portrait) and wide.
+const wide = [1440, 2880].map((w) => (ext: string) => `/lilt/kinda-plugin-${w}.${ext} ${w}w`);
+const srcWide = (ext: string) => wide.map((f) => f(ext)).join(", ");
+// Static seams (no JS, reduced motion): a 32-cell tile repeated across, at the resting coverage.
 const TILE = 32;
 const seamTop = seamPath(TILE, SEAM_ROWS, SEAM_REST, "top", false);
 const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
-const sliders = (["pitch", "character", "wide", "gloss", "halo"] as const).map((k) => ({
-  k,
-  label: BOUTONS[k].label.charAt(0) + BOUTONS[k].label.slice(1).toLowerCase(),
-  min: BOUTONS[k].min,
-  max: BOUTONS[k].max,
-  step: BOUTONS[k].pas,
-  value: etat.v[k],
-}));
-const title = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
-const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag });
 ---
-<section id="lilt" class="lilt" data-surface="night" aria-labelledby="lilt-title" data-lilt data-lilt-textes={textes}>
+<section id="lilt" class="lilt" data-surface="night" aria-labelledby="lilt-title" data-lilt data-lilt-textes={JSON.stringify(textes)}>
+  <h2 id="lilt-title" class="sr-only">{srTitre}</h2>
+
+  <picture class="lilt-poster">
+    <source type="image/avif" media="(max-width: 809px)" srcset="/lilt/kinda-plugin-750.avif" />
+    <source type="image/webp" media="(max-width: 809px)" srcset="/lilt/kinda-plugin-750.webp" />
+    <source type="image/avif" srcset={srcWide("avif")} sizes="100vw" />
+    <source type="image/webp" srcset={srcWide("webp")} sizes="100vw" />
+    <img src="/lilt/kinda-plugin-1440.webp" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+  </picture>
   <canvas class="lilt-ecran" data-lilt-ecran aria-hidden="true"></canvas>
+
+  <ol class="lilt-scenes" data-lilt-liste>
+    {lignes.map((t) => <li>{t.map((x, i) => <span class:list={{ "lilt-grand": i === 0 && t.length > 1 }}>{x}</span>)}</li>)}
+  </ol>
+
+  <button type="button" class="lilt-passer" data-lilt-passer><span class="sr-only">{passer}</span></button>
 
   <div class="lilt-seam lilt-seam--top" data-seam="top" aria-hidden="true">
     <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
@@ -58,60 +77,6 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
       <rect width="100%" height="100%" fill="url(#lilt-seam-top)" />
     </svg>
   </div>
-
-  <header class="lilt-titre" data-zone="titre">
-    <p class="lilt-eyebrow"><span class="sr-only">{l.eyebrow}</span><LedText text={l.eyebrow} /></p>
-    <h2 id="lilt-title" class="lilt-title" data-lilt-mark>
-      <span class="sr-only">{l.title}</span><LedText text={l.title} variant="mark" />
-    </h2>
-    <p class="lilt-tag"><span class="sr-only">{l.tag}</span><LedText text={l.tag} /></p>
-  </header>
-
-  <div class="container lilt-corps">
-    <div class="lilt-texte" data-zone="texte">
-      <p class="corps lilt-body">{fr(l.text)}</p>
-      <p class="lilt-hint" id="lilt-hint">{fr(l.hint)}</p>
-      <noscript><p class="lilt-hint lilt-nojs">{fr(l.noJs)}</p></noscript>
-    </div>
-
-    <div class="lilt-fenetre">
-      <div class="lilt-box" data-lilt-box role="group" aria-label={l.mockupLabel} aria-describedby="lilt-hint" tabindex="-1">
-        <picture class="lilt-poster">
-          <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
-          <source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
-          <img src="/lilt/mini-lilt-plugin-912.webp" alt={l.screenshotAlt} width="912" height="704" loading="lazy" decoding="async" />
-        </picture>
-        <canvas class="lilt-canvas" data-lilt-canvas aria-hidden="true"></canvas>
-        <div class="lilt-controls" data-lilt-controls data-semitones={ui.liltSemitones}>
-          {sliders.map((s) => (
-            <label>
-              <span lang="en">{s.label}</span>
-              <input type="range" data-k={s.k} min={s.min} max={s.max} step={s.step} value={s.value} />
-            </label>
-          ))}
-          <label>
-            <input type="checkbox" role="switch" data-k="stutter" checked />
-            <span lang="en">Stutter</span>
-          </label>
-          <label>
-            <span lang="en">Pattern</span>
-            <select data-k="motif">
-              {NOMS_MOTIFS.map((m, i) => <option value={i} lang="en" selected={i === etat.motif}>{title(m)}</option>)}
-            </select>
-          </label>
-          <label>
-            <span lang="en">Gloss saturation</span>
-            <select data-k="sat">
-              {SATURATIONS.map((m, i) => <option value={i} lang="en" selected={i === etat.sat}>{m}</option>)}
-            </select>
-          </label>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="lilt-bandeau" data-zone="bandeau" aria-hidden="true"></div>
-
   <div class="lilt-seam lilt-seam--bottom" data-seam="bottom" aria-hidden="true">
     <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
       <defs>
@@ -131,22 +96,25 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
 <style>
   .lilt {
     --seam: 96px;
-    /* the plugin window at x2, as in the reference capture (456 x 352 window) */
-    --fenetre-max: 912px;
-    /* unlit LED: kinda-ecran's « nuit » joint, from the night token */
-    --lilt-off: color-mix(in srgb, var(--prune-950) 30%, black);
+    /* about one viewport: at least 35rem (560 px) on phones, 47.5rem (760 px) wide */
+    --lilt-min: 35rem;
+    --lilt-max: 60rem;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-7);
-    padding-top: var(--seam);
-    padding-bottom: var(--seam);
-    /* no JS: the dotted LED grid of the screen */
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--rose-100) 9%, transparent) 0 1px, transparent 1.6px);
-    background-size: var(--s-2) var(--s-2);
-    background-position: center top;
+    height: clamp(var(--lilt-min), 100svh, var(--lilt-max));
+    background: var(--prune-950);
     overflow: clip;
   }
+  @media (min-width: 810px) { .lilt { --lilt-min: 47.5rem; } }
+
+  /* ---- the poster (still of the screen) holds the box until the first frame ---- */
+  .lilt-poster, .lilt-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .lilt-poster img { object-fit: cover; }
+  .lilt:global(.is-live) .lilt-poster { visibility: hidden; transition: visibility 0s 300ms; }
 
   /* ---- the LED screen: the whole block ---- */
   .lilt-ecran {
@@ -155,12 +123,31 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
     opacity: 0;
     transition: opacity 300ms var(--ease-out);
     pointer-events: none;
   }
   .lilt:global(.is-live) .lilt-ecran { opacity: 1; }
+
+  /* ---- the scenes as text: for screen readers; shown without JS ---- */
+  .lilt-scenes {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .lilt-scenes span + span::before { content: " · "; }
+
+  /* ---- the pass button covers the block: click / tap anywhere, Enter or Space ---- */
+  .lilt-passer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lilt-passer:focus-visible { outline: 2px solid var(--focus); outline-offset: calc(-1 * var(--s-2)); }
 
   /* ---- seams ---- */
   .lilt-seam {
@@ -181,108 +168,20 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
   }
   .lilt-seam:global(.is-live) .lilt-seam-static { display: none; }
 
-  /* ---- title band: LED signs without JS; the screen's scenes once live ---- */
-  .lilt-titre {
-    position: relative;
-    z-index: 2;
-    min-height: clamp(9.5rem, 18vw, 17rem);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s-2);
-    padding-inline: var(--pad-x);
+  /* ---- without JS: the poster in the flow, then the scenes as text ---- */
+  :global(html:not(.js)) .lilt { height: auto; padding-bottom: var(--seam); }
+  :global(html:not(.js)) .lilt-poster { position: relative; display: block; height: auto; }
+  :global(html:not(.js)) .lilt-poster img { position: static; height: auto; }
+  :global(html:not(.js)) .lilt-passer { display: none; }
+  :global(html:not(.js)) .lilt-scenes {
+    position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
+    display: grid; gap: var(--s-3); padding: var(--s-6) var(--pad-x) 0;
+    list-style: none; font: var(--t-body); color: var(--rose-100);
   }
-  .lilt-eyebrow, .lilt-title, .lilt-tag { display: flex; justify-content: center; width: 100%; }
-  .lilt-eyebrow { --led: 3px; color: var(--rose-100); }
-  .lilt-title { --led: clamp(5px, 3.6px + 0.3vw, 8px); color: var(--rose-50); }
-  .lilt-tag { --led: 3px; color: var(--rose-500); }
-  .lilt-title :global(.led-mark) { transition: clip-path 0.42s steps(14, end); }
-  :global(.js) .lilt:not(:global(.is-marked)) .lilt-title :global(.led-mark) { clip-path: inset(0 100% 0 0); }
-  /* the screen draws the same words: the signs make way (the sr-only words stay) */
-  .lilt:global(.is-live) .lilt-titre :global(.led) { visibility: hidden; }
-
-  /* ---- text and plugin window ---- */
-  .lilt-corps {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s-7);
-    width: 100%;
-  }
-  .lilt-texte {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s-4);
-    text-align: center;
-  }
-  /* the measure on the text itself, in its own em (WEB-038) */
-  .lilt-body { color: var(--ink); max-width: var(--measure); text-wrap: pretty; }
-  .lilt-hint { font: var(--t-legende); color: var(--ink-muted); max-width: 40ch; text-wrap: balance; }
-  :global(html:not(.js)) .lilt-hint:not(.lilt-nojs) { display: none; }
-
-  .lilt-fenetre { display: flex; justify-content: center; width: 100%; }
-  @media (max-width: 809px) {
-    /* the page's side margins for the text; only the plugin window bleeds, to 8 px from the edges */
-    .lilt-fenetre { width: calc(100% + 2 * (var(--pad-x) - var(--s-2))); margin-inline: calc(var(--s-2) - var(--pad-x)); }
-  }
-
-  /* ---- the plugin window (its width is set by the script: an integer device-pixel scale) ---- */
-  .lilt-box {
-    position: relative;
-    aspect-ratio: 456 / 352;
-    width: min(100%, var(--fenetre-max));
-    background: var(--lilt-off);
-    outline: none;
-  }
-  .lilt-box:has(:focus-visible), .lilt-box:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: var(--s-1);
-  }
-  .lilt-poster, .lilt-poster img, .lilt-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .lilt-poster img { object-fit: cover; }
-  .lilt-canvas {
-    opacity: 0;
-    transition: opacity 200ms var(--ease-out);
-    touch-action: pan-y;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .lilt:global(.is-live) .lilt-canvas { opacity: 1; }
-  .lilt:global(.is-live) .lilt-poster { visibility: hidden; transition: visibility 0s 200ms; }
-
-  /* ---- the ticker strip, drawn by the screen ---- */
-  .lilt-bandeau {
-    position: relative;
-    z-index: 2;
-    height: clamp(2.75rem, 4vw, 3.75rem);
-  }
-
-  /* real controls for keyboard and screen readers, reachable by Tab from the start (before the
-     engine loads, the poster shows); their focus shows on the panel. Without JS they do nothing,
-     so they are not there. */
-  :global(html:not(.js)) .lilt-controls { display: none; }
-  .lilt-controls label, .lilt-controls input, .lilt-controls select {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+  :global(html:not(.js)) .lilt-grand { font: var(--t-ui-m); color: var(--rose-50); }
 
   @media (prefers-reduced-motion: reduce) {
-    .lilt-canvas, .lilt-ecran, .lilt-title :global(.led-mark) { transition: none; }
+    .lilt-ecran { transition: none; }
     .lilt:global(.is-live) .lilt-poster { transition: none; }
   }
 </style>

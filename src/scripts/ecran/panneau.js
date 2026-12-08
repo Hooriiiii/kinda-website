@@ -10,7 +10,7 @@
 //    dans certains navigateurs sur OffscreenCanvas).
 
 // La grille pour une boîte de w x h pixels CSS : partagée par la page (taille du canvas) et le moteur.
-// pasCss (WEB-038, plateau) : le pas des LED vient de la largeur de la boîte, borné en pixels CSS
+// pasCss (WEB-038 ; bloc #lilt depuis WEB-039, constantes.js PAS_ECRAN) : le pas des LED vient de la largeur de la boîte, borné en pixels CSS
 // { colonnes, min, max } ; sans lui, environ 256 LED en largeur (le bloc Mini Lilt).
 export function grille(w, h, dpr, pasCss = null) {
   const d = Math.min(2, dpr || 1);

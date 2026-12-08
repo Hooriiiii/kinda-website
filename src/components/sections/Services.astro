@@ -1,15 +1,15 @@
 ---
 // « Cinq murs, une branche pour chacun » as direction B « Le plateau » (WEB-036 mock, built in WEB-037).
-// The block is the KINDA studio: rose-500 backdrop, an LED screen on the wall spells the verb in
-// kinda-ecran's 5 x 7 font, a Kinda News lower-third (bandeau, rose-50) names the branch that answers
-// it, and a programme 01-05 on the right. One index drives the screen, the bandeau, the programme
-// (aria-current + ■) and the ticks (scripts/fx/services.ts).
+// The block is the KINDA studio: rose-500 backdrop, a rose-100 panel on the wall holds the verb huge in
+// Archivo Narrow (WEB-039: pixels are reserved for Kinda Plugin, so no LED here), a Kinda News
+// lower-third (bandeau, rose-50) names the branch that answers it, and a programme 01-05 on the right.
+// Today's branches are solid prune letters, tomorrow's outlined (the brandboard's Carte Pleine /
+// Contour pair); the étiquette still names the status. One index drives the panel, the bandeau, the
+// programme (aria-current + ■) and the ticks (scripts/fx/services.ts).
 // Desktop >= 810 x 600 with JS: the stage pins and fills the viewport under the top bar; scroll picks
 // the branch; programme lines are buttons that scroll to their slice.
-// Phone / tablet with JS: the screen sticks under the top bar, the five bandeaux scroll beneath it.
-// No JS: the phone layout, not sticky; every bandeau shows its verb; the screen shows the first verb
-// as a build-time LED sign (same pixels as the live screen: scripts/ecran/mot.js).
-// The screen theme (night LEDs or kinda-ecran « rose ») is set by THEME below.
+// Phone / tablet with JS: the panel sticks under the top bar, the five bandeaux scroll beneath it.
+// No JS: the phone layout, not sticky; every bandeau shows its verb; the panel shows the first verb.
 // Copy: site.services, ui.branchesHeading, and the nav label of #branches as the kicker.
 // No surlignage (page budget: three, none here).
 import { site } from "../../lib/site";
@@ -17,9 +17,6 @@ import ScrollWords from "../ScrollWords.astro";
 import Star from "../Star.astro";
 import { fr } from "../typo";
 import { ui } from "../ui";
-import { poser } from "../../scripts/ecran/mot.js";
-
-const THEME: "nuit" | "rose" = "rose";
 
 const services = site.services;
 const n = services.length;
@@ -31,22 +28,13 @@ const parts = (caption: string) => {
 };
 const items = services.map((s, i) => ({ ...parts(s.captions[0]), verb: s.name, wall: s.wall, title: fr(s.captions[1]), line: fr(s.captions[2]), i }));
 
-// Build-time LED signs, laid out like the live screen (scripts/ecran/mot.js poser(): one scale for the
-// five verbs within 1.7x, SE / RENCONTRER on two lines). Two grids, as the live pitch comes from the box
-// width (scripts/ecran/plateau.js PAS): about 84 x 47 LEDs on phones (4 px), 128 x 72 on wide screens.
-// One SVG (on the wide grid's units), the phone grid scaled into it; CSS shows one group.
-const VB = { W: 128, H: 72 };
-const GRIDS = [
-  { key: "s", W: 84, H: 47 },
-  { key: "l", W: 128, H: 72 },
-];
-const verbs = items.map((it) => it.verb.toUpperCase());
-const grids = GRIDS.map((g) => ({
-  ...g,
-  signs: poser(verbs, g.W, g.H).map((p) => p.rects.map((r) => `M${r.x} ${r.y}h${r.w}v${r.h}h-${r.w}z`).join("")),
-}));
+// One size for the five verbs, fitted to the panel (global.css .plateau-mots, container units): the
+// longest line sets it. A verb with a space breaks there when both halves are long enough to matter
+// (SE / RENCONTRER on two lines; ÊTRE VU stays on one).
+const lignes = items.map((it) => (it.verb.length > 10 ? it.verb.split(" ") : [it.verb]));
+const longest = Math.max(...lignes.flat().map((l) => l.length));
 ---
-<section id="branches" class="plateau" data-surface="rose" data-ecran-theme={THEME} aria-labelledby="branches-title">
+<section id="branches" class="plateau" data-surface="rose" aria-labelledby="branches-title">
   <div class="plateau-scroll" style={`--n: ${n}`} data-plateau>
     <div class="plateau-stage">
       <div class="container plateau-wrap">
@@ -59,33 +47,18 @@ const grids = GRIDS.map((g) => ({
         <div class="plateau-set">
           <div class="plateau-zone" data-ecran-zone>
             <div class="plateau-box">
-              <div class="plateau-mast" data-mast><div class={`plateau-ecran plateau-ecran--${THEME}`} data-ecran data-index="0" aria-hidden="true">
-                <svg class="plateau-led" viewBox={`0 0 ${VB.W} ${VB.H}`} preserveAspectRatio="xMidYMid slice" focusable="false">
-                  <defs>
-                    <pattern id="plateau-off" width="1" height="1" patternUnits="userSpaceOnUse">
-                      <circle cx="0.5" cy="0.5" r="0.36" class="plateau-led-off" />
-                    </pattern>
-                    <pattern id="plateau-on" width="1" height="1" patternUnits="userSpaceOnUse">
-                      <circle cx="0.5" cy="0.5" r="0.45" class="plateau-led-on" />
-                    </pattern>
-                  </defs>
-                  {grids.map((g) => (
-                    <g class={`plateau-led--${g.key}`} transform={g.W === VB.W ? undefined : `scale(${VB.W / g.W})`}>
-                      <rect width={g.W} height={g.H} fill="url(#plateau-off)" />
-                      {g.signs.map((d, i) => (
-                        <g class:list={["plateau-sign", { "is-on": i === 0 }]} data-led={i}>
-                          <path d={d} class="plateau-led-glow" />
-                          <path d={d} fill="url(#plateau-on)" />
-                        </g>
-                      ))}
-                    </g>
+              <div class="plateau-mast" data-mast><div class="plateau-ecran" data-ecran data-index="0" aria-hidden="true">
+                <p class="plateau-mots" style={`--mot-ch: ${longest}`}>
+                  {items.map((it) => (
+                    <span class:list={["plateau-mot", { "is-on": it.i === 0, "plateau-mot--demain": !it.today }]} data-mot={it.i}>
+                      {lignes[it.i].map((l) => <span class="plateau-ligne">{l}</span>)}
+                    </span>
                   ))}
-                </svg>
-                <canvas class="plateau-canvas"></canvas>
+                </p>
               </div></div>
               <div class="plateau-tiers" data-tiers>
                 {items.map((it) => (
-                  <article class:list={["tiers", { "is-on": it.i === 0 }]} id={`branch-${it.i}`} data-branch={it.i} data-verbe={it.verb.toUpperCase()} data-surface="pale">
+                  <article class:list={["tiers", { "is-on": it.i === 0 }]} id={`branch-${it.i}`} data-branch={it.i} data-surface="pale">
                     <h3 class="tiers-verbe"><span class="tiers-num" aria-hidden="true">{num(it.i)}</span>{it.verb}</h3>
                     <p class="tiers-top">
                       <span class:list={["etiquette", "tiers-etq", { "etiquette--fill": it.today }]}>{it.when}</span>

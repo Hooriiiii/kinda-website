@@ -5,11 +5,13 @@
 //      the visible card / lower-third and the LED screen show the same branch (one index);
 //  (2) ghost text: during a switch (also a fast 4 -> 3 -> 2 scroll), never two cards readable at once;
 //  (3) empty area: at 1440 x 900, pinned, no empty band taller than 96 px across the stage;
-//  plus: LED screen present and drawing the active verb; étoile not clipped and off the screen;
+//  plus: the verb panel (WEB-039: was an LED screen) shows the active verb, no canvas; étoile not
+//  clipped and off the panel;
 //  phone: the screen sticks under the top bar while the lower-thirds scroll, and follows them;
 //  reduced motion: instant swap, still in sync; no-JS: every branch readable; no third-party request.
 // Generic markup contract (old and new): #branches holds the scroll wrapper (style --n), buttons with
-// aria-controls="branch-i", cards with id="branch-i"; the new screen is [data-ecran] (data-index).
+// aria-controls="branch-i", cards with id="branch-i"; the panel is [data-ecran] (data-index), its verbs
+// [data-mot] (the shown one .is-on).
 import { createRequire } from "module";
 import fs from "fs";
 import path from "path";
@@ -122,7 +124,7 @@ const open = async (w, h, opts = {}) => {
   ck(split.length === 0, `1440 (1) name, card and screen agree in every frame (${split.length}/${frames} split frames${split[0] ? "; e.g. " + split[0] : ""})`);
   ck(ends.every((e) => syncOk(e) && e.active === 1), `1440 (1) sync once the switching stops (${ends.map(fmt).join(" | ")})`);
   const hasScreen = await p.evaluate(() => !!document.querySelector("#branches [data-ecran]"));
-  ck(hasScreen, `1440 LED screen driven by the same index (${hasScreen ? "[data-ecran]" : "no screen"})`);
+  ck(hasScreen, `1440 verb panel driven by the same index (${hasScreen ? "[data-ecran]" : "no panel"})`);
 
   // keyboard and click: the button scrolls to its slice and everything follows
   bad = [];
@@ -173,7 +175,9 @@ const open = async (w, h, opts = {}) => {
     const scr = document.querySelector("#branches [data-ecran]");
     const star = document.querySelector("#branches [data-etoile]");
     if (!scr) return null;
-    const c = scr.querySelector("canvas");
+    const on = [...scr.querySelectorAll("[data-mot].is-on")];
+    const act = [...document.querySelectorAll("#branches [data-prog]")].find((x) => x.getAttribute("aria-current") === "true");
+    const same = on.length === 1 && !!act && [...on[0].children].map((c) => c.textContent.trim()).join(" ").toUpperCase() === act.querySelector(".prog-verbe").textContent.trim().toUpperCase();
     const sec = document.querySelector("#branches").getBoundingClientRect();
     const sr = scr.getBoundingClientRect(), st = star && star.getBoundingClientRect();
     let clipped = !st;
@@ -185,9 +189,9 @@ const open = async (w, h, opts = {}) => {
       }
     }
     const overlap = st ? Math.max(0, Math.min(st.right, sr.right) - Math.max(st.left, sr.left)) * Math.max(0, Math.min(st.bottom, sr.bottom) - Math.max(st.top, sr.top)) : 0;
-    return { live: !!c && scr.classList.contains("is-live"), clipped, overlap: st ? overlap / (st.width * st.height) : 1, inSection: st ? st.left >= sec.left && st.right <= sec.right : false };
+    return { live: same && !scr.querySelector("canvas"), clipped, overlap: st ? overlap / (st.width * st.height) : 1, inSection: st ? st.left >= sec.left && st.right <= sec.right : false };
   });
-  ck(!!led && led.live, `1440 LED screen live (${led ? "canvas " + led.live : "no [data-ecran]"})`);
+  ck(!!led && led.live, `1440 panel shows the active verb, no canvas (${led ? led.live : "no [data-ecran]"})`);
   ck(!!led && !led.clipped && led.inSection && led.overlap === 0, `1440 étoile not clipped and off the screen (${led ? `clipped ${led.clipped}, over screen ${(led.overlap * 100).toFixed(0)} %` : "n/a"})`);
   await p.evaluate(() => window.__b.go(window.__b.sliceY(0)));
   await p.waitForTimeout(1000);
@@ -254,11 +258,11 @@ for (const w of [375, 1440]) {
     const root = document.querySelector("#branches");
     const cards = [...root.querySelectorAll('[id^="branch-"]')];
     const hidden = cards.filter((c) => { const s = getComputedStyle(c); const r = c.getBoundingClientRect(); return s.visibility === "hidden" || s.display === "none" || parseFloat(s.opacity) < 0.9 || r.height < 20 || /inset\((?!0px\)|0%)/.test(s.clipPath); });
-    const led = root.querySelector("[data-ecran] svg");
-    return { n: cards.length, hidden: hidden.length, led: !!led && led.getBoundingClientRect().width > 50 };
+    const mot = root.querySelector("[data-ecran] [data-mot].is-on");
+    return { n: cards.length, hidden: hidden.length, led: !!mot && getComputedStyle(mot).visibility === "visible" && mot.textContent.trim().length > 2 };
   });
   ck(r.n === 5 && r.hidden === 0, `${w} no-JS: the five branches readable (${r.n - r.hidden}/${r.n})`);
-  ck(r.led, `${w} no-JS: static LED verb on the screen`);
+  ck(r.led, `${w} no-JS: static verb on the panel`);
   await ctx.close();
 }
 await b.close();

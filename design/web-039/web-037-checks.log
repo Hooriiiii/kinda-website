@@ -1,0 +1,25 @@
+PASS 1440 five programme buttons (5)
+PASS 1440 (1) sync after scroll, each slice 
+PASS 1440 (2) no ghost text while switching (0/526 frames with two cards)
+PASS 1440 (1) name, card and screen agree in every frame (0/526 split frames)
+PASS 1440 (1) sync once the switching stops (name 1, cards 1@1.00, screen 1 | name 1, cards 1@1.00, screen 1 | name 1, cards 1@1.00, screen 1 | name 1, cards 1@1.00, screen 1 | name 1, cards 1@1.00, screen 1 | name 1, cards 1@1.00, screen 1)
+PASS 1440 verb panel driven by the same index ([data-ecran])
+PASS 1440 (1) sync after click and keyboard 
+PASS 1440 keyboard focus visible on the programme button
+PASS 1440 (3) pinned stage fills the viewport, largest empty band 74px (ends y=870, stage bottom 900)
+PASS 1440 panel shows the active verb, no canvas (true)
+PASS 1440 étoile not clipped and off the screen (clipped false, over screen 0 %)
+PASS 1440 screenshot /private/tmp/claude-501/-Users-theoherve-WebstormProjects-kinda-website/d66d6d93-147d-4764-a5a9-bdf507900c21/scratchpad/s37/plateau-1440.png (section top -274)
+PASS 1440 reduced motion: instant swap, in sync 
+PASS 375 screen sticks under the top bar (68,68,68,68,68)
+PASS 375 screen follows the lower-third under it (0->0 1->1 2->2 3->3 4->4)
+PASS 375 screen leaves room for the lower-thirds (188px of 812)
+PASS 768 screen sticks under the top bar (68,68,68,68,68)
+PASS 768 screen follows the lower-third under it (0->0 1->1 2->2 3->3 4->4)
+PASS 768 screen leaves room for the lower-thirds (410px of 1024)
+PASS 375 no-JS: the five branches readable (5/5)
+PASS 375 no-JS: static verb on the panel
+PASS 1440 no-JS: the five branches readable (5/5)
+PASS 1440 no-JS: static verb on the panel
+PASS no third-party request 
+all pass

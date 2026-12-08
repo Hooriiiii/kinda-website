@@ -1,6 +1,5 @@
-// Worker de la maquette Mini Lilt (WEB-030) : tout le dessin se fait ici, sur l'OffscreenCanvas
-// transféré par la page. La page ne garde que l'envoi des gestes.
-// WEB-035 : un second OffscreenCanvas, l'écran LED du bloc (../ecran/ecran.js), dessiné dans la même boucle.
+// Worker du bloc #lilt (WEB-030, WEB-039) : tout le dessin se fait ici, sur l'OffscreenCanvas de l'écran
+// transféré par la page. La page ne garde que la taille, l'arrêt hors écran et le bouton « passer ».
 import { creerMoteur } from './moteur.js';
 
 let moteur = null;
@@ -12,8 +11,7 @@ self.onmessage = ({ data: m }) => {
       fps: m.fps,
       calme: m.calme,
       lilt: m.lilt,
-      ecran: m.ecran ?? null,
-      textes: m.textes ?? null,
+      textes: m.textes,
     });
     return;
   }

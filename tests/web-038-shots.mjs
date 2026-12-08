@@ -11,7 +11,7 @@ const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.a
 const shots = [
   ["plateau", "#branches", 0],
   ["plateau-mid", "#branches", 0.45],
-  ["lilt", "#lilt .lilt-fenetre", -0.2],
+  ["lilt", "#lilt", 0],
   ["lilt-top", "#lilt", -0.35],
   ["mission", "#vision", 0],
   ["roadmap", "#ou-on-va", 0],
