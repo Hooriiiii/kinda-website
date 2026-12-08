@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-036 · B · Le plateau</title>
+<!--
+  DIRECTION B · « Le plateau »
+  Idea (one line): the block is the KINDA studio — pink backdrop, the LED screen on the wall
+  spells the verb, and a broadcast lower-third (« bandeau ») names the branch that answers it.
+
+  Type scale (KINDA/*): kicker libellé Medium 12 (+0.6 px) · title H1 72/80 −3 % ·
+  LED verb: 5 x 7 dot font from kinda-ecran (Gouluk Station engine), drawn 2 LEDs per font pixel ·
+  bandeau: libellé 12, branch name Console S SemiBold 18, title Console L 40/46, line Console corps 18 ·
+  programme list: Console M 26/32 verbs, Console accent 15 branch names.
+  Colour use: stage rose-500 (the studio backdrop), all text prune on it (7.57:1).
+  Screen: prune-950 panel with rose-500 LEDs = kinda-ecran theme « nuit » (8.2:1). It is an object
+  on the wall, not a surface; the night surface stays the Lilt block's.
+  Bandeau rose-50, prune text, mauve wall line (5.5:1). Étiquettes as on rose surfaces in
+  global.css (fill rose-50, outline prune). No rose text, no surlignage.
+  Grid: 12 columns, 32 px gutter. Screen cols 1-8 (16:9), programme cols 9-13, bandeau overlaps
+  the screen's bottom edge from col 1 + 32 px. The stage is exactly 100svh minus the top bar:
+  nothing empty under it.
+  Signature: the LED screen + bandeau pair (the studio wall, scenes « Actus » / « Invité »).
+  Today vs tomorrow: Étiquette word in the bandeau and on every programme line; the active
+  programme line is marked by a ■ glyph, SemiBold weight, a rose-50 strip and aria-current.
+
+  MOTION INTENT (not built here)
+  - Desktop >= 810 px with JS: the stage pins for 5 steps (one viewport each, scroll-snap-ish
+    thresholds at 50 %). On step change the LED verb dissolves and re-forms (kinda-ecran scene 4
+    « Tramage »: dots switch off in an ordered dither, 260 ms, then the next word switches on,
+    260 ms). The bandeau leaves left (180 ms, --ease-exit) and the next one wipes in from the left
+    (320 ms, --ease-settle), as on TV. Screen and bandeau change from the same index in the same
+    frame (fixes the current out-of-sync capture). Programme lines are buttons: click / Enter
+    scrolls to the step. Unlit LEDs breathe very slowly (6 s, opacity 0.08 -> 0.12).
+  - Phone: no pin. The screen is sticky under the top bar; the bandeaux scroll beneath it and the
+    one that reaches the screen becomes active (screen re-forms its word).
+  - prefers-reduced-motion: no dither, no wipe; instant swap. Without JS: the phone layout.
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 600; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --rose-50: #fff7fa; --rose-100: #fedcec; --rose-500: #fd8bc3; --rose-700: #d6438b;
+  --prune-900: #3a0f26; --prune-950: #2a0a1b; --mauve-500: #7a5468;
+  --font: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --pad-x: 48px; --gutter: 32px; --bar-h: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-500); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.stage { min-height: 100svh; padding: calc(var(--bar-h) + 32px) var(--pad-x) 40px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.wrap { max-width: 1344px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
+
+.kicker { font: 500 12px/16px var(--font); letter-spacing: .05em; text-transform: uppercase; }
+.title { margin-top: 12px; font: 400 72px/80px var(--font); letter-spacing: -.03em; }
+
+.set { margin-top: 40px; align-items: start; }
+.screen-wrap { grid-column: 1 / 9; position: relative; padding-bottom: 72px; }
+.screen { aspect-ratio: 16 / 9; background: var(--prune-950); border-radius: 4px; overflow: hidden; }
+.screen svg { display: block; width: 100%; height: 100%; }
+
+.star { position: absolute; width: 72px; top: -30px; right: -26px; transform: rotate(14deg); }
+
+.bandeau { position: absolute; left: 32px; bottom: 0; width: min(640px, 82%); background: var(--rose-50);
+  border-left: 8px solid var(--prune-900); padding: 20px 28px 24px; }
+.b-top { display: flex; align-items: center; gap: 12px; }
+.etq { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  border: 1.5px solid var(--prune-900); font: 500 12px/16px var(--font); letter-spacing: .05em; white-space: nowrap; color: var(--prune-900); }
+.etq.fill { background: var(--prune-900); color: var(--rose-50); border-color: var(--prune-900); }
+.on-pale .etq { border-color: var(--rose-500); }
+.on-pale .etq.fill { background: var(--rose-500); color: var(--prune-900); border-color: var(--rose-500); }
+.b-name { font: 600 18px/24px var(--font); }
+.b-wall { margin-left: auto; font: 400 15px/20px var(--font); color: var(--mauve-500); }
+.b-title { margin-top: 12px; font: 400 40px/46px var(--font); letter-spacing: -.01em; }
+.b-line { margin-top: 6px; font: 400 18px/27px var(--font); }
+
+.prog { grid-column: 9 / 13; list-style: none; border-top: 1px solid var(--rose-50); }
+.prog li { border-bottom: 1px solid var(--rose-50); }
+.prog button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid;
+  grid-template-columns: 36px 1fr auto; column-gap: 8px; align-items: baseline; padding: 16px 12px 16px 8px; }
+.prog button:focus-visible { outline: 2px solid var(--prune-900); outline-offset: 2px; }
+.p-num { font: 500 13px/18px var(--font); letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+.p-verb { font: 400 26px/32px var(--font); letter-spacing: -.01em; }
+.p-branch { grid-column: 2; font: 600 15px/20px var(--font); margin-top: 2px; }
+.p-etq { grid-column: 3; grid-row: 1; }
+.p-etq .etq { height: 24px; padding: 0 10px; font-size: 11px; }
+.prog .is-on { background: var(--rose-50); }
+.prog .is-on .p-verb { font-weight: 600; }
+.prog .is-on .p-num::before { content: "■ "; }
+
+.ticks { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ticks span { height: 2px; background: var(--rose-50); }
+.ticks span.done { height: 4px; background: var(--prune-900); }
+
+/* phone */
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; --bar-h: 56px; }
+  .stage { padding: 72px var(--pad-x) 72px; min-height: 0; }
+  .grid { display: block; }
+  .title { font-size: 40px; line-height: 44px; }
+  .set { margin-top: 32px; }
+  .screen-wrap { padding-bottom: 0; }
+  .star { width: 44px; top: -18px; right: -6px; }
+  .bandeau { position: relative; left: auto; bottom: auto; width: auto; margin: -20px 12px 0 12px; padding: 16px 18px 20px; }
+  .b-top { flex-wrap: wrap; gap: 8px 10px; }
+  .b-wall { margin-left: 0; width: 100%; }
+  .b-title { font-size: 28px; line-height: 34px; }
+  .b-line { font-size: 17px; line-height: 24px; }
+  .prog { margin-top: 28px; }
+  .prog .is-on { display: none; } /* on phone the active line IS the bandeau under the screen */
+  .prog button { grid-template-columns: 32px 1fr auto; padding: 18px 0; }
+  .p-verb { font-size: 30px; line-height: 36px; }
+  .p-title { display: block; grid-column: 2 / 4; margin-top: 6px; font: 400 18px/24px var(--font); }
+  .ticks { display: none; }
+}
+@media (min-width: 810px) { .p-title { display: none; } }
+</style>
+</head>
+<body>
+<section class="stage" aria-labelledby="branches-title">
+  <div class="wrap">
+    <p class="kicker">Ce qu’on fait</p>
+    <h2 class="title" id="branches-title">Cinq murs, une branche pour chacun</h2>
+
+    <div class="grid set">
+      <div class="screen-wrap">
+        <div class="screen" aria-hidden="true"><svg id="led" viewBox="0 0 64 36" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <img class="star" src="../../../public/brand/etoile-pale.svg" alt="">
+        <article class="bandeau on-pale" id="branch-0">
+          <h3 class="sr">Créer</h3>
+          <p class="b-top"><span class="etq fill">Aujourd’hui</span><span class="b-name">Kinda Plugin</span><span class="b-wall">Le mur technique</span></p>
+          <p class="b-title">Des raccourcis créatifs</p>
+          <p class="b-line">Peu de réglages, beaucoup de caractère</p>
+        </article>
+      </div>
+
+      <ol class="prog">
+        <li class="is-on"><button type="button" aria-current="true" aria-controls="branch-0">
+          <span class="p-num">01</span><span class="p-verb">Créer</span><span class="p-etq"><span class="etq fill">Aujourd’hui</span></span>
+          <span class="p-branch">Kinda Plugin</span></button></li>
+        <li><button type="button">
+          <span class="p-num">02</span><span class="p-verb">Être vu</span><span class="p-etq"><span class="etq fill">Aujourd’hui</span></span>
+          <span class="p-branch">Kinda News</span><span class="p-title">Toute la scène électro française. Les grands noms, et ceux qui arrivent</span></button></li>
+        <li><button type="button">
+          <span class="p-num">03</span><span class="p-verb">Sortir</span><span class="p-etq"><span class="etq">Demain</span></span>
+          <span class="p-branch">Le label</span><span class="p-title">Sortir et développer ses projets. Utile quand l’artiste grandit</span></button></li>
+        <li><button type="button">
+          <span class="p-num">04</span><span class="p-verb">Se rencontrer</span><span class="p-etq"><span class="etq">Demain</span></span>
+          <span class="p-branch">Le réseau</span><span class="p-title">Artistes, labels, lieux, techniciens. Les bonnes personnes au même endroit</span></button></li>
+        <li><button type="button">
+          <span class="p-num">05</span><span class="p-verb">Jouer</span><span class="p-etq"><span class="etq">Demain</span></span>
+          <span class="p-branch">Les événements</span><span class="p-title">Soirées, showcases, ateliers. Face à un vrai public</span></button></li>
+      </ol>
+    </div>
+
+    <div class="ticks" aria-hidden="true"><span class="done"></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<script>
+// LED screen, static: draws the active verb in the 5x7 dot font (kinda-ecran / Gouluk Station look).
+// 64 x 36 LEDs (16:9). One font pixel = 2 x 2 LEDs when the word fits, else 1 x 1 on two lines.
+const G = {
+  C: [".###.","#...#","#....","#....","#....","#...#",".###."],
+  R: ["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+  E: ["#####","#....","#....","####.","#....","#....","#####"],
+  A: [".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+  T: ["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+  V: ["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."],
+  U: ["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+  S: [".####","#....","#....",".###.","....#","....#","####."],
+  O: [".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+  I: [".###.","..#..","..#..","..#..","..#..","..#..",".###."],
+  N: ["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+  J: ["..###","...#.","...#.","...#.","...#.","#..#.",".##.."],
+  " ": [".....",".....",".....",".....",".....",".....","....."]
+};
+const ACC = { "É": ["E", ["...#.", "..#.."]], "Ê": ["E", ["..#..", ".#.#."]] };
+function glyph(ch) {
+  if (ACC[ch]) return [...ACC[ch][1], ...G[ACC[ch][0]]];
+  return [".....", ".....", ...G[ch]];
+}
+function draw(word) {
+  const W = 64, H = 36, lit = new Set();
+  const fits = word.length * 12 - 2 <= W - 4;
+  const lines = fits ? [word] : word.split(" ");
+  const s = fits ? 2 : 1;
+  const lineH = 9 * s, gap = 3 * s;
+  let y0 = Math.round((H - (lines.length * lineH + (lines.length - 1) * gap)) / 2) - s;
+  lines.forEach((line, li) => {
+    const w = line.length * 6 * s - s;
+    let x0 = Math.floor((W - w) / 2);
+    [...line].forEach((ch, ci) => {
+      glyph(ch).forEach((row, ry) => [...row].forEach((c, rx) => {
+        if (c !== "#") return;
+        for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++)
+          lit.add((x0 + ci * 6 * s + rx * s + dx) + "," + (y0 + li * (lineH + gap) + ry * s + dy));
+      }));
+    });
+  });
+  let off = "", on = "";
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const c = `<circle cx="${x + .5}" cy="${y + .5}" r=".36"/>`;
+    if (lit.has(x + "," + y)) on += c; else off += c;
+  }
+  document.getElementById("led").innerHTML =
+    `<defs><filter id="halo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".45"/></filter></defs>` +
+    `<g fill="#fd8bc3" opacity=".1">${off}</g>` +
+    `<g fill="#fd8bc3" opacity=".55" filter="url(#halo)">${on}</g>` +
+    `<g fill="#fd8bc3">${on}</g>`;
+}
+draw("CRÉER");
+</script>
+</body>
+</html>

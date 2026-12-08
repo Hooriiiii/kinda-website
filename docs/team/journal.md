@@ -25,3 +25,5 @@
 - 2026-12-08 WEB-031 done (Margaux 6.5, Yann 6, Inès 5.5); WEB-029 naming Mini Lilt/Kinda Lilt verified; Notion naming line added (Plugins & outils créatifs) at Théo's request; WEB-030 and WEB-032 launched in worktrees.
 - 2026-12-08 WEB-032 merged (fa6accb) and verified by lead (build, e2e all PASS); waiting for Théo's feel verdict.
 - 2026-12-08 WEB-030 merged (1834e82) and verified by lead; MSN-03 build items waiting for Théo's feel verdict.
+- 2026-12-08 lead: Théo: Lilt block must reuse kinda-ecran; plugin render wrong (LED mask over knobs, Character/Wide overlap). WEB-035 claimed by web-design-engineer.
+- 2026-12-08 lead: Théo likes the Cinq murs idea, render not pro. WEB-036 (3 directions) claimed by web-art-director; build after WEB-035.

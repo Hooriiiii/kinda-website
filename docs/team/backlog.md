@@ -547,3 +547,38 @@
 - evidence: none
 - history:
   - 2026-12-08 lead: created from WEB-030 report and lead verification.
+
+### WEB-035 Rebuild the Lilt block on the kinda-ecran engine; the plugin drawn clean, like the real one
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer, run WEB-035, 2026-12-08, tree: worktree
+- mission: MSN-03
+- gate: G4
+- depends: WEB-030
+- theo: listen — ask: is the block now « kinda-ecran », and does the plugin look like the real one?
+- ask: none
+- done when:
+  - the block's LED screen is drawn with kinda-ecran's own pieces (src/panneau.js LED render, src/kit.js theme « nuit », 256 x 144 scene space, police-pixel 5 x 7, the letter-by-letter logo from src/formes.js), with scenes written for Mini Lilt
+  - the interactive plugin has no LED mask over it: side by side with ~/CLionProjects/kinda-mini/docs/images/organic-motion-stutter-on.png at the same size, knobs are flat pink discs with a soft glow, text is crisp, no element overlaps (Character / Wide today overlap)
+  - build, e2e at 375/768/1440, axe serious/critical 0, Lighthouse mobile perf >= 95, no third-party request, no getUserMedia, no sound
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from Théo's words « pour la partie lilt reprendre le repo "kinda-ecran" pour faire le bloc » and « pour le plugin le rendu n'est pas bon » (2026-12-08).
+
+### WEB-036 Three directions for the « Cinq murs » block that look professional
+- status: waiting-theo
+- role: web-art-director
+- claim: web-art-director, run WEB-036, 2026-12-08, tree: main (design/ only)
+- mission: MSN-03
+- gate: G4
+- depends: none
+- theo: decide — ask: which of the three directions for « Cinq murs » (or none)?
+- ask: none
+- done when:
+  - 3 independent directions in design/web-036/, each a self-contained HTML mock-up at 1440 and 390 with the real copy from site.json services, plus PNG screenshots
+  - each passes the anti-template list and the brand rules; each keeps the idea (five walls -> five branches, today vs tomorrow)
+  - a one-page French comparison for Théo (what changes, why it reads as pro, cost to build)
+- evidence: design/web-036/{a-sommaire,b-plateau,c-cinq-murs}/ (HTML + PNG 1440/390), design/web-036/comparatif.md; AD recommends B
+- history:
+  - 2026-12-08 lead: created from Théo's words « "Cinq murs, une branche pour chacun" bonne idée ce bloc mais le rendu est pas pro » (2026-12-08). Lead captures: design/web-036 brief.
+  - 2026-12-08 web-art-director: 3 directions + comparatif delivered (no Bash); lead ran shoot.mjs and looked at all six shots. B recommended.

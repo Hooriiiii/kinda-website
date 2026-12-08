@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-036 · A · Le sommaire barré</title>
+<!--
+  DIRECTION A · « Le sommaire barré »
+  Idea (one line): the block reads like the contents page of a magazine: five numbered
+  entries on a strict 12-column grid, and on each one KINDA crosses out the wall.
+
+  Type scale (KINDA/*): kicker libellé Medium 12 (+0.6 px) · title H1 72/80 −3 % ·
+  verbs Display 88/96 −3 % (80 px here so « Se rencontrer » holds in 5 columns) ·
+  numbers Console L 40/46 rose-700 (large figures on pale only, 3.97:1, AA large) ·
+  wall Légende 24/32 mauve · branch name Console S SemiBold 18 · branch title Légende 24 prune ·
+  branch line Console corps 18 mauve.
+  Colour use: soft surface rose-100, all text prune or mauve (mauve on rose-100 = 5.06:1).
+  rose-500 only as signs (row rules, the group rule). rose-700 only for the 40 px numbers and
+  the 3 px bar that crosses the wall (a sign). No rose text. No surlignage (page budget used).
+  Grid: 12 columns, 32 px gutter, 48 px margins (1440). Row = 01 | verb (cols 2-7) |
+  wall (cols 7-10) | branch (cols 10-13). Phone: one column, 20 px margins.
+  Signature: « le mur barré » — a rose-700 rule drawn through « Le mur technique » etc.
+  Today vs tomorrow: two groups under an Étiquette (filled « Aujourd'hui », outline « Demain »),
+  repeated on every row; today verbs are « pleine » type, tomorrow verbs are « contour » type
+  (the brandboard's Carte Pleine / Carte Contour pair applied to letters). Status is always
+  carried by the word, never by the style alone.
+
+  MOTION INTENT (not built here)
+  - No pin. The block scrolls like the rest of the page: no empty stage, no sync bug.
+  - Each row enters at 70 % of the viewport: the number ticks in (0.42 s), the verb rises word
+    by word (existing ScrollWords, 22 ms stagger), then the bar strikes through the wall
+    (scaleX 0 -> 1, 0.42 s, --ease-pen, from left). One row at a time, never a cascade of five.
+  - Hover (fine pointer, >= 810 px): the row's rose-500 rule thickens to 3 px and the verb
+    nudges 6 px right (transform only). Focus-visible: same, plus the prune focus ring.
+  - prefers-reduced-motion: everything static, bars already drawn.
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 600; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --rose-50: #fff7fa; --rose-100: #fedcec; --rose-500: #fd8bc3; --rose-700: #d6438b;
+  --prune-900: #3a0f26; --mauve-500: #7a5468;
+  --font: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --pad-x: 48px; --gutter: 32px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-100); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.branches { padding: 144px var(--pad-x) 144px; }
+.wrap { max-width: 1344px; margin: 0 auto; }
+
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
+
+.kicker { grid-column: 1 / 4; font: 500 12px/16px var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--mauve-500); padding-top: 22px; }
+.title { grid-column: 4 / 13; font: 400 72px/80px var(--font); letter-spacing: -.03em; }
+
+.group { margin-top: 96px; }
+.group + .group { margin-top: 72px; }
+.group-head { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1.5px solid var(--prune-900); }
+.etq { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  border: 1.5px solid var(--rose-500); color: var(--prune-900); font: 500 12px/16px var(--font); letter-spacing: .05em; white-space: nowrap; }
+.etq.fill { background: var(--rose-500); }   /* same as .etiquette / .etiquette--fill in global.css */
+.group-head .etq { height: 32px; padding: 0 16px; font-size: 13px; }
+
+.rows { list-style: none; }
+.row { padding: 40px 0 44px; border-bottom: 1px solid var(--rose-500); align-items: baseline; }
+.row:last-child { border-bottom: 0; }
+
+.num { grid-column: 1 / 2; font: 400 40px/46px var(--font); letter-spacing: -.01em; color: var(--rose-700); font-variant-numeric: tabular-nums; }
+.verb { grid-column: 2 / 7; font: 400 80px/88px var(--font); letter-spacing: -.03em; }
+.tomorrow .verb { color: transparent; -webkit-text-stroke: 1.5px var(--prune-900); }
+
+.wall { grid-column: 7 / 10; font: 400 24px/32px var(--font); color: var(--mauve-500); }
+.bar { position: relative; display: inline-block; }
+.bar::after { content: ""; position: absolute; left: -6px; right: -6px; top: 54%; height: 3px; background: var(--rose-700); transform-origin: left center; }
+
+.branch { grid-column: 10 / 13; }
+.bname { display: flex; align-items: center; gap: 10px; font: 600 18px/24px var(--font); }
+.bname .etq { height: 24px; padding: 0 10px; font-size: 11px; }
+.btitle { margin-top: 10px; font: 400 24px/32px var(--font); letter-spacing: -.01em; }
+.bline { margin-top: 6px; font: 400 18px/27px var(--font); color: var(--mauve-500); }
+
+/* phone */
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; }
+  .branches { padding: 72px var(--pad-x) 80px; }
+  .grid { display: block; }
+  .kicker { padding: 0 0 12px; }
+  .title { font-size: 40px; line-height: 44px; }
+  .group { margin-top: 48px; }
+  .group + .group { margin-top: 48px; }
+  .group-head { padding-bottom: 14px; }
+  .row { display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; padding: 28px 0 32px; }
+  .num { grid-column: 1; grid-row: 1; font-size: 26px; line-height: 32px; padding-top: 10px; }
+  .verb { grid-column: 2; grid-row: 1; font-size: 48px; line-height: 52px; }
+  .wall { grid-column: 2; grid-row: 2; margin-top: 10px; font-size: 18px; line-height: 24px; }
+  .branch { grid-column: 2; grid-row: 3; margin-top: 20px; }
+  .btitle { font-size: 22px; line-height: 28px; margin-top: 8px; }
+  .bline { font-size: 17px; line-height: 24px; }
+}
+</style>
+</head>
+<body>
+<section class="branches" aria-labelledby="branches-title">
+  <div class="wrap">
+    <header class="grid">
+      <p class="kicker">Ce qu’on fait</p>
+      <h2 class="title" id="branches-title">Cinq murs, une branche pour chacun</h2>
+    </header>
+
+    <div class="group">
+      <p class="group-head"><span class="etq fill">Aujourd’hui</span></p>
+      <ol class="rows">
+        <li class="row grid today">
+          <span class="num" aria-hidden="true">01</span>
+          <h3 class="verb">Créer</h3>
+          <p class="wall"><span class="bar">Le mur technique</span></p>
+          <div class="branch">
+            <p class="bname">Kinda Plugin <span class="etq fill">Aujourd’hui</span></p>
+            <p class="btitle">Des raccourcis créatifs</p>
+            <p class="bline">Peu de réglages, beaucoup de caractère</p>
+          </div>
+        </li>
+        <li class="row grid today">
+          <span class="num" aria-hidden="true">02</span>
+          <h3 class="verb">Être vu</h3>
+          <p class="wall"><span class="bar">Le mur médiatique</span></p>
+          <div class="branch">
+            <p class="bname">Kinda News <span class="etq fill">Aujourd’hui</span></p>
+            <p class="btitle">Toute la scène électro française</p>
+            <p class="bline">Les grands noms, et ceux qui arrivent</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <p class="group-head"><span class="etq">Demain</span></p>
+      <ol class="rows" start="3">
+        <li class="row grid tomorrow">
+          <span class="num" aria-hidden="true">03</span>
+          <h3 class="verb">Sortir</h3>
+          <p class="wall"><span class="bar">Le mur professionnel</span></p>
+          <div class="branch">
+            <p class="bname">Le label <span class="etq">Demain</span></p>
+            <p class="btitle">Sortir et développer ses projets</p>
+            <p class="bline">Utile quand l’artiste grandit</p>
+          </div>
+        </li>
+        <li class="row grid tomorrow">
+          <span class="num" aria-hidden="true">04</span>
+          <h3 class="verb">Se rencontrer</h3>
+          <p class="wall"><span class="bar">Le mur relationnel</span></p>
+          <div class="branch">
+            <p class="bname">Le réseau <span class="etq">Demain</span></p>
+            <p class="btitle">Artistes, labels, lieux, techniciens</p>
+            <p class="bline">Les bonnes personnes au même endroit</p>
+          </div>
+        </li>
+        <li class="row grid tomorrow">
+          <span class="num" aria-hidden="true">05</span>
+          <h3 class="verb">Jouer</h3>
+          <p class="wall"><span class="bar">Le mur de la scène</span></p>
+          <div class="branch">
+            <p class="bname">Les événements <span class="etq">Demain</span></p>
+            <p class="btitle">Soirées, showcases, ateliers</p>
+            <p class="bline">Face à un vrai public</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-036 · C · Cinq murs</title>
+<!--
+  DIRECTION C · « Cinq murs »
+  Idea (one line): the title taken literally — five upright slabs fill the screen side by side,
+  and the wall you reach opens to show the branch behind it.
+
+  Type scale (KINDA/*): kicker libellé Medium 12 · title H1 72/80 −3 % · open wall: verb
+  Display 88/96 −3 %, branch title Console L 40/46, line Corps-size 24/32 · closed walls: verb
+  H1 72 set vertically (writing-mode, read bottom to top), number Console L 40.
+  Colour use: surface rose-100 (the gaps between slabs are the mortar). Today walls are
+  « Pleine » slabs (rose-500 fill, prune text 7.57:1, pale étoile = the brandboard's « étoile à
+  disperser sur les fonds rose »). Tomorrow walls are « Contour » slabs (rose-50 fill, 1.5 px
+  rose-500 outline, prune text, mauve secondary 5.5:1). No rose text, no surlignage.
+  Grid: full container width (1344), five flex columns, 6 px mortar; open wall flex 3.4,
+  closed walls flex 1 (about 605 / 178 px at 1440). Sharp corners: they are walls, not cards.
+  Signature: the opening wall (accordion of slabs, vertical verbs on the closed ones).
+  Today vs tomorrow: the Étiquette word on every slab (filled « Aujourd'hui », outline
+  « Demain »), plus fill vs outline. Never colour alone.
+
+  MOTION INTENT (not built here)
+  - Desktop >= 810 px with JS: the stage pins for 5 steps; each step opens the next wall
+    (grid-template-columns transition, 600 ms, --ease-settle). Inside the opening wall the
+    horizontal verb, the wall name, then the branch fade-rise in sequence (80 ms apart); the
+    vertical verb of the wall that closes fades out first (120 ms) so text never squeezes.
+  - Hover (fine pointer) on a closed wall: it widens by 24 px (a « nudge », no full open);
+    click / Enter opens it and scrolls to its step. Slabs are buttons with aria-expanded.
+  - Phone: no pin, no accordion. The slabs become full-bleed horizontal courses (« assises »)
+    stacked like bricks; each one lifts 12 px into place as it enters (0.7 s, --ease-reveal).
+  - prefers-reduced-motion: no width animation; instant open; courses already in place.
+  BUILD NOTE: in this mock the heading sits inside the button for brevity. In the build use the
+  disclosure pattern: <h3><button aria-expanded aria-controls>verb</button></h3> + a panel.
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 600; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --rose-50: #fff7fa; --rose-100: #fedcec; --rose-500: #fd8bc3;
+  --prune-900: #3a0f26; --mauve-500: #7a5468;
+  --font: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --pad-x: 48px; --bar-h: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-100); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.stage { height: 100svh; min-height: 760px; padding: calc(var(--bar-h) + 32px) var(--pad-x) 48px; display: flex; }
+.wrap { max-width: 1344px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+
+.head { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+.kicker { font: 500 12px/16px var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--mauve-500); }
+.title { margin-top: 12px; font: 400 72px/80px var(--font); letter-spacing: -.03em; }
+
+.walls { list-style: none; margin-top: 40px; flex: 1; display: flex; gap: 6px; min-height: 0; }
+.wall { flex: 1 1 0; position: relative; overflow: hidden; display: flex; }
+.wall.open { flex: 3.4 1 0; }
+.wall.today { background: var(--rose-500); }
+.wall.tomorrow { background: var(--rose-50); box-shadow: inset 0 0 0 1.5px var(--rose-500); } /* an outline, not a drop shadow */
+
+.slab { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; display: flex; flex-direction: column; padding: 24px 24px 28px; }
+.slab:focus-visible { outline: 2px solid var(--prune-900); outline-offset: -6px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.num { font: 400 40px/46px var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.etq { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  font: 500 12px/16px var(--font); letter-spacing: .05em; white-space: nowrap; color: var(--prune-900); }
+.today .etq { background: var(--rose-50); border: 1.5px solid var(--rose-50); }          /* as [data-surface=rose] .etiquette--fill */
+.tomorrow .etq { border: 1.5px solid var(--rose-500); }                                   /* as .etiquette on pale */
+
+/* closed wall */
+.v-verb { margin-top: auto; align-self: flex-start;writing-mode: vertical-rl; transform: rotate(180deg); font: 400 72px/1 var(--font); letter-spacing: -.03em; white-space: nowrap; }
+.v-branch { margin-top: 16px; font: 600 15px/20px var(--font); }
+.closed-only { display: contents; }
+.open-only { display: none; }
+
+/* open wall */
+.open .closed-only { display: none; }
+.open .open-only { display: flex; flex-direction: column; flex: 1; }
+.o-wall { margin-top: 40px; font: 400 24px/32px var(--font); }
+.tomorrow .o-wall { color: var(--mauve-500); }
+.o-verb { margin-top: 4px; font: 400 88px/96px var(--font); letter-spacing: -.03em; }
+.o-foot { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--rose-50); }
+.tomorrow .o-foot { border-top-color: var(--rose-500); }
+.o-branch { font: 600 18px/24px var(--font); }
+.o-title { margin-top: 8px; font: 400 40px/46px var(--font); letter-spacing: -.01em; }
+.o-line { margin-top: 6px; font: 400 24px/32px var(--font); letter-spacing: -.01em; }
+.star { position: absolute; width: 132px; right: -18px; top: 84px; transform: rotate(-12deg); pointer-events: none; }
+
+/* phone: five full-bleed courses */
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; }
+  .stage { height: auto; min-height: 0; padding: 72px 0 0; display: block; }
+  .head { padding: 0 var(--pad-x); }
+  .title { font-size: 40px; line-height: 44px; }
+  .walls { margin-top: 32px; flex-direction: column; gap: 4px; }
+  .wall, .wall.open { flex: none; }
+  .wall.tomorrow { box-shadow: inset 0 1.5px 0 var(--rose-500), inset 0 -1.5px 0 var(--rose-500); }
+  .slab { padding: 22px var(--pad-x) 28px; cursor: default; }
+  .closed-only { display: none; }
+  .open-only, .open .open-only { display: flex; flex-direction: column; }
+  .num { font-size: 26px; line-height: 32px; }
+  .o-wall { margin-top: 18px; font-size: 18px; line-height: 24px; }
+  .o-verb { font-size: 56px; line-height: 60px; }
+  .tomorrow .o-verb { font-size: 44px; line-height: 50px; }
+  .o-foot { margin-top: 20px; padding-top: 16px; }
+  .o-title { font-size: 24px; line-height: 30px; }
+  .o-line { font-size: 18px; line-height: 26px; }
+  .star { width: 76px; right: 16px; top: 64px; }
+  .tomorrow .star { display: none; }
+}
+</style>
+</head>
+<body>
+<section class="stage" aria-labelledby="branches-title">
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <p class="kicker">Ce qu’on fait</p>
+        <h2 class="title" id="branches-title">Cinq murs, une branche pour chacun</h2>
+      </div>
+    </header>
+
+    <ol class="walls">
+      <li class="wall today open">
+        <img class="star" src="../../../public/brand/etoile-pale.svg" alt="">
+        <button class="slab" type="button" aria-expanded="true">
+          <span class="top"><span class="num" aria-hidden="true">01</span><span class="etq">Aujourd’hui</span></span>
+          <span class="closed-only"><span class="v-verb">Créer</span><span class="v-branch">Kinda Plugin</span></span>
+          <span class="open-only">
+            <span class="o-wall">Le mur technique</span>
+            <span class="o-verb" role="heading" aria-level="3">Créer</span>
+            <span class="o-foot">
+              <span class="o-branch">Kinda Plugin</span>
+              <span class="o-title" style="display:block">Des raccourcis créatifs</span>
+              <span class="o-line" style="display:block">Peu de réglages, beaucoup de caractère</span>
+            </span>
+          </span>
+        </button>
+      </li>
+      <li class="wall today">
+        <button class="slab" type="button" aria-expanded="false">
+          <span class="top"><span class="num" aria-hidden="true">02</span><span class="etq">Aujourd’hui</span></span>
+          <span class="closed-only"><span class="v-verb">Être vu</span><span class="v-branch">Kinda News</span></span>
+          <span class="open-only">
+            <span class="o-wall">Le mur médiatique</span>
+            <span class="o-verb" role="heading" aria-level="3">Être vu</span>
+            <span class="o-foot">
+              <span class="o-branch">Kinda News</span>
+              <span class="o-title" style="display:block">Toute la scène électro française</span>
+              <span class="o-line" style="display:block">Les grands noms, et ceux qui arrivent</span>
+            </span>
+          </span>
+        </button>
+      </li>
+      <li class="wall tomorrow">
+        <button class="slab" type="button" aria-expanded="false">
+          <span class="top"><span class="num" aria-hidden="true">03</span><span class="etq">Demain</span></span>
+          <span class="closed-only"><span class="v-verb">Sortir</span><span class="v-branch">Le label</span></span>
+          <span class="open-only">
+            <span class="o-wall">Le mur professionnel</span>
+            <span class="o-verb" role="heading" aria-level="3">Sortir</span>
+            <span class="o-foot">
+              <span class="o-branch">Le label</span>
+              <span class="o-title" style="display:block">Sortir et développer ses projets</span>
+              <span class="o-line" style="display:block">Utile quand l’artiste grandit</span>
+            </span>
+          </span>
+        </button>
+      </li>
+      <li class="wall tomorrow">
+        <button class="slab" type="button" aria-expanded="false">
+          <span class="top"><span class="num" aria-hidden="true">04</span><span class="etq">Demain</span></span>
+          <span class="closed-only"><span class="v-verb">Se rencontrer</span><span class="v-branch">Le réseau</span></span>
+          <span class="open-only">
+            <span class="o-wall">Le mur relationnel</span>
+            <span class="o-verb" role="heading" aria-level="3">Se rencontrer</span>
+            <span class="o-foot">
+              <span class="o-branch">Le réseau</span>
+              <span class="o-title" style="display:block">Artistes, labels, lieux, techniciens</span>
+              <span class="o-line" style="display:block">Les bonnes personnes au même endroit</span>
+            </span>
+          </span>
+        </button>
+      </li>
+      <li class="wall tomorrow">
+        <button class="slab" type="button" aria-expanded="false">
+          <span class="top"><span class="num" aria-hidden="true">05</span><span class="etq">Demain</span></span>
+          <span class="closed-only"><span class="v-verb">Jouer</span><span class="v-branch">Les événements</span></span>
+          <span class="open-only">
+            <span class="o-wall">Le mur de la scène</span>
+            <span class="o-verb" role="heading" aria-level="3">Jouer</span>
+            <span class="o-foot">
+              <span class="o-branch">Les événements</span>
+              <span class="o-title" style="display:block">Soirées, showcases, ateliers</span>
+              <span class="o-line" style="display:block">Face à un vrai public</span>
+            </span>
+          </span>
+        </button>
+      </li>
+    </ol>
+  </div>
+</section>
+</body>
+</html>
