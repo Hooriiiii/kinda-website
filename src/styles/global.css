@@ -29,6 +29,7 @@
   --t-h1: 400 clamp(2.5rem, 1.794rem + 3.005vw, 4.5rem) / 1.11 var(--font);          /* H1 72/80 */
   --t-h2: 400 clamp(1.875rem, 1.525rem + 1.502vw, 2.875rem) / 1.22 var(--font);      /* H2 46/56 */
   --t-ui-l: 400 clamp(1.625rem, 1.319rem + 1.315vw, 2.5rem) / 1.15 var(--font);      /* Console L 40/46 */
+  --t-ui-m: 400 1.625rem / 1.23 var(--font);     /* Console M 26/32 */
   --t-corps: 400 clamp(1.25rem, 1.031rem + 0.939vw, 1.875rem) / 1.33 var(--font);    /* Corps 30/40 */
   --t-legende: 400 clamp(1.125rem, 0.9938rem + 0.563vw, 1.5rem) / 1.33 var(--font);  /* Légende 24/32 */
   --t-ui-s: 600 1.125rem / 1.333 var(--font);    /* Console S SemiBold 18/24 */
@@ -354,66 +355,117 @@ mark.surlignage::before {
 .mission-bio { grid-column: 6 / span 7; max-width: var(--measure); text-wrap: pretty; }
 @media (max-width: 1199px) { .mission-statement, .mission-bio { grid-column: 1 / -1; } }
 
-/* ---------- Branches (five walls -> five branches) ---------- */
-.branches-head { margin-bottom: var(--s-7); }
-.branches-names { display: none; }
-.branch + .branch { margin-top: var(--s-6); }
-.branch-name { margin-bottom: var(--s-4); }
-.branch-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
-.branch-wall { font: var(--t-label); letter-spacing: var(--tr-label); }
-.branch-title { font: var(--t-corps); letter-spacing: var(--tr-corps); }
-.branch-text { font: var(--t-legende); }
-.branches-meta { display: none; }
-/* The switcher exists only with JS (html.js) and full motion; otherwise every width keeps the stacked Cartes. */
-@media (min-width: 810px) and (min-height: 641px) and (prefers-reduced-motion: no-preference) {
-  .js .branches-scroll { position: relative; height: calc(var(--n) * 60vh + 100vh - var(--bar-h)); }
-  .js .branches-stage {
-    position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h));
-    display: flex; flex-direction: column; justify-content: flex-start; gap: var(--s-7);
-    padding-block: clamp(var(--s-6), 9vh, var(--s-9)) var(--s-6);
+/* ---------- Branches: « Le plateau » (WEB-037, mock design/web-036/b-plateau) ----------
+   Rose-500 studio backdrop; LED screen (16:9) spelling the verb; rose-50 lower-third (bandeau);
+   programme 01-05; ticks. All text prune on rose (7.57:1) or prune / mauve on rose-50.
+   Base = phone and no-JS: screen, then the five bandeaux in the flow, each under its verb.
+   html.js < 810 px: the screen sticks under the top bar, the bandeaux scroll beneath it.
+   html.js >= 810 x 600: the stage pins (100svh - bar), one bandeau over the screen's lower edge. */
+.plateau { padding-block: var(--space-section); position: relative; }
+.plateau-head { position: relative; padding-right: var(--s-9); }
+.plateau-kicker { margin-bottom: var(--s-3); }
+.plateau-title { text-wrap: balance; }
+/* The étoile sits in the head's top-right corner, off the screen, never clipped. */
+.plateau-etoile { position: absolute; top: 0; right: 0; width: var(--s-7); height: var(--s-7); color: var(--rose-50); }
+.plateau-etoile > span, .plateau-etoile svg { display: block; width: 100%; height: 100%; }
+.plateau-set { margin-top: var(--s-6); max-width: 52rem; }
+
+/* The LED screen: an object on the wall, 4 px corners as in the mock, no shadow. */
+.plateau-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--s-1); }
+.plateau-ecran--nuit { background: var(--prune-950); color: var(--rose-500); }
+.plateau-ecran--rose { background: var(--rose-500); color: var(--prune-900); border: var(--s-2) solid var(--prune-900); }
+.plateau-led { display: block; width: 100%; height: 100%; }
+.plateau-led-off { fill: currentColor; opacity: 0.1; }
+.plateau-led-on { fill: currentColor; }
+.plateau-led-glow { fill: currentColor; opacity: 0.16; }
+.plateau-ecran--rose .plateau-led-glow { display: none; }
+.plateau-sign { display: none; }
+.plateau-sign.is-on { display: inline; }
+.plateau-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; }
+.plateau-ecran.is-live .plateau-canvas { opacity: 1; }
+.plateau-ecran.is-live .plateau-led { visibility: hidden; }
+
+/* The bandeau (lower-third, Kinda News « Invité »): rose-50, a prune bar on the left, square. */
+.tiers { border-left: var(--s-2) solid var(--prune-900); padding: var(--s-4) var(--s-5) var(--s-5); margin-top: var(--s-5); }
+.tiers-verbe { font: var(--t-ui-l); letter-spacing: var(--tr-corps); margin-bottom: var(--s-3); display: flex; align-items: baseline; gap: var(--s-3); }
+.tiers-num { font: var(--t-ui-cap); letter-spacing: var(--tr-label); font-variant-numeric: tabular-nums; }
+.tiers .etiquette { border-color: var(--rose-500); }
+.tiers .etiquette--fill { background: var(--rose-500); color: var(--prune-900); }
+.tiers-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.tiers-nom { font: var(--t-ui-s); }
+.tiers-mur { font: var(--t-nav); color: var(--ink-muted); width: 100%; }
+.tiers-titre { margin-top: var(--s-3); font: var(--t-ui-l); letter-spacing: var(--tr-corps); text-wrap: balance; }
+.tiers-ligne { margin-top: var(--s-1); font: var(--t-body); text-wrap: pretty; }
+
+/* The programme: real buttons (desktop with JS only; on phone the bandeaux are the list). */
+.plateau-prog { display: none; }
+.prog-btn {
+  width: 100%; display: grid; grid-template-columns: var(--s-7) 1fr auto; column-gap: var(--s-2); align-items: baseline;
+  padding: var(--s-4) var(--s-3) var(--s-4) var(--s-2); border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink);
+}
+.prog-btn:focus-visible { outline-offset: -2px; border-radius: 0; }
+.prog-num { font: var(--t-ui-cap); letter-spacing: var(--tr-label); font-variant-numeric: tabular-nums; }
+.prog-verbe { font: var(--t-ui-m); letter-spacing: var(--tr-corps); }
+.prog-etq { grid-column: 3; grid-row: 1; align-self: center; }
+.prog-nom { grid-column: 2; font: var(--t-ui-acc); margin-top: var(--s-1); }
+.prog-btn[aria-current="true"] { background: var(--rose-50); }
+.prog-btn[aria-current="true"] .prog-verbe { font-weight: 600; }
+.prog-btn[aria-current="true"] .prog-num::before { content: "■ " / ""; }
+.prog-btn[aria-current="true"] .etiquette { border-color: var(--rose-500); }
+.prog-btn[aria-current="true"] .etiquette--fill { background: var(--rose-500); }
+.plateau-ticks { display: none; }
+
+/* ---- phone / tablet with JS: the screen sticks, the bandeaux pass under it ---- */
+@media (max-width: 809px), (max-height: 599px) {
+  /* the mast (screen + a band of backdrop above and below it) is what sticks */
+  .js .plateau-mast {
+    position: sticky; top: var(--bar-h); z-index: 2;
+    margin-inline: calc(-1 * var(--pad-x)); padding: var(--s-3) var(--pad-x);
+    background: var(--bg);
   }
-  .js .branches-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  .js .branches-names { display: flex; flex-direction: column; gap: var(--s-2); grid-column: 1 / span 6; }
-  .js .branches-name {
-    display: block; width: fit-content; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
-    font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--mauve-500); transition: color 0.4s var(--ease-out);
+  /* stuck: the backdrop also fills the top bar's slot, so nothing shows above the screen when the
+     bar slides away on scroll-down (the bar covers it when shown) */
+  .js .plateau-mast.is-stuck::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--bar-h); background: var(--bg);
   }
-  /* Active branch: prune + a rose-500 rule under the word (not a surlignage). The outgoing
-     rule retracts to the right, the incoming one draws from the left just after. */
-  .js .branches-word { position: relative; display: inline-block; }
-  .js .branches-word::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 2px;
-    background: var(--rose-500); transform: scaleX(0); transform-origin: right center;
-    transition: transform 0.25s var(--ease-exit);
+  .js .plateau-ecran { width: min(100%, 40svh * 16 / 9); margin-inline: auto; }
+  .plateau-ecran--rose { border-width: var(--s-1); }
+  .js .plateau-tiers { position: relative; z-index: 1; padding-bottom: var(--s-5); }
+}
+
+/* ---- desktop with JS: the pinned stage ---- */
+@media (min-width: 810px) and (min-height: 600px) {
+  :root { --plateau-under: var(--s-9); --plateau-overlap: calc(var(--s-8) + var(--s-2)); }
+  .js .plateau { padding-block: 0; }
+  .js .plateau-scroll { position: relative; height: calc(var(--n) * 70svh + 100svh - var(--bar-h)); }
+  .js .plateau-stage { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); overflow: clip; }
+  .js .plateau-wrap { height: 100%; display: flex; flex-direction: column; padding-block: clamp(var(--s-5), 4.5vh, var(--s-7)) var(--s-5); }
+  .js .plateau-head { flex: none; }
+  .js .plateau-etoile { width: var(--s-9); height: var(--s-9); top: var(--s-1); }
+  .js .plateau-set {
+    flex: 1; min-height: 0; max-width: none; margin-top: clamp(var(--s-5), 3.5vh, var(--s-6));
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--gutter);
   }
-  .js .branches-names li.is-active .branches-name { color: var(--prune-900); }
-  .js .branches-names li.is-active .branches-word::after { transform: none; transform-origin: left center; transition: transform var(--dur-mark) var(--ease-pen) 80ms; }
-  .js .branches-name:hover { color: var(--prune-900); }
-  /* Top of the Carte on the first name's cap line. */
-  .js .branches-panels { grid-column: 7 / -1; display: grid; margin-top: var(--s-3); }
-  /* Out first (0.18 s, accelerating up), then in (settling up from below): never two cards at once. */
-  .js .branch {
-    grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(14px);
-    transition: opacity 0.18s var(--ease-exit), transform 0s linear 0.18s, visibility 0s linear 0.18s;
-  }
-  .js .branch.is-out { transform: translateY(-8px); transition: opacity 0.18s var(--ease-exit), transform 0.18s var(--ease-exit), visibility 0s linear 0.18s; }
-  .js .branch.is-active {
-    opacity: 1; visibility: visible; transform: none;
-    transition: opacity 0.45s var(--ease-settle) 0.18s, transform 0.45s var(--ease-settle) 0.18s, visibility 0s linear 0.18s;
-  }
-  .js .branch-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .js .branches-meta { display: block; margin-top: auto; }
-  /* Progress follows the scroll continuously; five ticks keep the steps readable. */
-  .js .branches-progress {
-    position: relative; width: 100%; height: 2px; overflow: clip;
-    background: var(--rose-50);
-  }
-  .js .branches-progress::after {
-    content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(to right, transparent 0 calc(20% - 1px), var(--rose-100) calc(20% - 1px) 20%);
-  }
-  .js .branches-fill { height: 100%; background: var(--rose-500); transform-origin: left; }
-  .js .branches-head { margin-bottom: 0; }
+  /* The screen fills cols 1-8, or the height left minus the bandeau's overhang, whichever is smaller. */
+  .js .plateau-zone { grid-column: 1 / 9; container-type: size; min-height: 0; }
+  .js .plateau-box { position: relative; width: min(100cqw, (100cqh - var(--plateau-under)) * 16 / 9); }
+  .js .plateau-tiers { position: absolute; left: var(--s-6); top: calc(100% - var(--plateau-overlap)); width: min(42rem, calc(100% - var(--s-6))); display: grid; }
+  .js .tiers { grid-area: 1 / 1; margin: 0; padding: var(--s-5) var(--s-6) var(--s-5); }
+  .js .tiers-verbe { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+  .js .tiers-mur { width: auto; margin-left: auto; font: var(--t-ui-cap); }
+  /* One bandeau at a time: it leaves to the left (clip, 180 ms), then the next wipes in (320 ms). */
+  .js .tiers { visibility: hidden; clip-path: inset(0 100% 0 0); }
+  .js .tiers.is-on { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path 0.32s var(--ease-settle); }
+  .js .tiers.is-off { visibility: visible; clip-path: inset(0 100% 0 0); transition: clip-path 0.18s var(--ease-exit); }
+  .js .plateau-prog { display: block; grid-column: 9 / 13; align-self: start; border-top: var(--hairline) solid var(--line); }
+  .js .plateau-prog li { border-bottom: var(--hairline) solid var(--line); }
+  .js .plateau-ticks { flex: none; display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: var(--s-2); padding-top: var(--s-4); align-items: end; height: calc(var(--s-4) + 4px); }
+  .js .plateau-tick { height: 2px; background: var(--rose-50); transition: height 0.2s var(--ease-out), background-color 0.2s var(--ease-out); }
+  .js .plateau-tick.is-done { height: 4px; background: var(--prune-900); }
+  .js .plateau-canvas { transition: opacity 0.3s var(--ease-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .tiers.is-on, .js .tiers.is-off, .js .plateau-tick, .js .plateau-canvas { transition: none; }
 }
 
 /* ---------- Où on va ---------- */

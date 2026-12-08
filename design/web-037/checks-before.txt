@@ -1,0 +1,21 @@
+PASS 1440 five programme buttons (5)
+PASS 1440 (1) sync after scroll, each slice 
+PASS 1440 (2) no ghost text while switching (0/546 frames with two cards)
+FAIL 1440 (1) name, card and screen agree in every frame (88/546 split frames; e.g. 16ms: name 3, cards 4@0.98, screen null)
+PASS 1440 (1) sync once the switching stops (name 1, cards 1@1.00, screen null | name 1, cards 1@1.00, screen null | name 1, cards 1@1.00, screen null | name 1, cards 1@1.00, screen null | name 1, cards 1@1.00, screen null | name 1, cards 1@1.00, screen null)
+FAIL 1440 LED screen driven by the same index (no screen)
+PASS 1440 (1) sync after click and keyboard 
+PASS 1440 keyboard focus visible on the programme button
+FAIL 1440 (3) pinned stage fills the viewport, largest empty band 280px (ends y=864, stage bottom 900)
+FAIL 1440 LED screen live (no [data-ecran])
+FAIL 1440 étoile not clipped and off the screen (n/a)
+PASS 1440 screenshot /private/tmp/claude-501/-Users-theoherve-WebstormProjects-kinda-website/d66d6d93-147d-4764-a5a9-bdf507900c21/scratchpad/before/plateau-1440.png (section top -404)
+FAIL 1440 reduced motion: instant swap, in sync slice 1 after 80 ms: name 0, cards 0@1.00+1@1.00+2@1.00+3@1.00+4@1.00, screen null | slice 4 after 80 ms: name 0, cards 0@1.00+1@1.00+2@1.00+3@1.00+4@1.00, screen null | slice 2 after 80 ms: name 0, cards 0@1.00+1@1.00+2@1.00+3@1.00+4@1.00, screen null
+FAIL 375 sticky screen (no [data-ecran])
+FAIL 768 sticky screen (no [data-ecran])
+PASS 375 no-JS: the five branches readable (5/5)
+FAIL 375 no-JS: static LED verb on the screen
+PASS 1440 no-JS: the five branches readable (5/5)
+FAIL 1440 no-JS: static LED verb on the screen
+PASS no third-party request 
+10 FAIL
