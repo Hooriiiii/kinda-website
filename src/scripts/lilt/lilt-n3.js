@@ -5,62 +5,59 @@
 // place de COMPACT), la lampe du pointeur dans le fond, le nom Lilt dessiné depuis une image prête.
 // Le reste (gouttes, anneau de Pitch, Texture et particules du Gloss, Stutter et ses pas) est inchangé.
 //
+// WEB-035 (« pour le plugin le rendu n'est pas bon », Théo, 2026-12-08) : plus de dalle de LED sur le
+// plugin. Le fond n'est plus le champ de gouttes fusionnées (qui collait Character et Wide) : chaque
+// bouton est un disque rose plat, bord rose doux, centre plus clair, lueur douce autour, comme le vrai
+// plugin (kinda-mini/docs/images/organic-motion-stutter-on.png, 912 x 704 = cette fenêtre à x2).
+// Positions et tailles relevées sur cette capture. La fenêtre est dessinée à 1 unité = 1 pixel logique,
+// puis agrandie d'un facteur entier sans lissage (moteur.js) : le texte pixel reste net.
+// Sous zéro (Pitch, Character), le disque passe au rose profond (la rampe violette de la maquette
+// n'est pas dans la charte du site).
+//
 // Version Organique · N3 : le moteur et le style de la V2 organique (matrice de LED, gouttes de
 // lumière qui grossissent avec leur valeur et respirent avec la voix), avec l'organisation de la
 // maquette Figma « Organique · organisation N3 (760 × 524) » :
 //   en-tête (logo, mode, tempo) ; VOICE (grosse goutte Pitch entourée de ses 13 demi-tons,
 //   Character et Wide à côté) ; TEXTURE (Gloss et sa saturation, Halo et sa lueur) ;
 //   STUTTER (Amount, motif, Every, Rate, Order, 16 pas flottants, Reset, légende) ; pied (Mode, état).
-import { C, E, px, texte, cadre, clamp, bayer, ecrire, ecrireMelange, normal, largeur } from './ui.js';
+import { C, E, px, texte, cadre, clamp, bayer, normal, largeur } from './ui.js';
 import { logoVivant } from './composants.js';
 import { particules } from './particules.js';
 import { BOUTONS, ORDRE_BOUTONS, NOMS_MOTIFS, RATES, SATURATIONS, MODES, EVERY } from './etat.js';
 import { W, H, POLICE_LILT } from './constantes.js';
 
 export { W, H };
-const K = 760 / W; // un peu plus haut que la maquette : le Stutter respire
-const n = (v) => Math.round(v / K); // coordonnée de la maquette → matrice
-// D-053 (passe d'espacement) : environ 16 LED de chaque bord, les sections 10 LED plus bas qu'avant.
-const GAUCHE = 17, COL_G = 64, LIGNE_TITRES = 64, LIGNE_GOUTTES = 129, LIGNE_NOMS = 176, COL_S = GAUCHE + 9, LIGNE_PAS = 280;
-const DROITE = W - GAUCHE;
-const L_PATTERN = 74, L_RATE = 38, GAP_EVERY = 8, GAP_ORDER = 14;
-const L_EVERY = ['1', '2', '4', '8'].reduce((a, t) => a + largeur(t), 0) + GAP_EVERY * 3;
-const L_ORDER = largeur('BEFORE HALO') + GAP_ORDER + largeur('AFTER HALO');
-const ECART = (DROITE - COL_S - L_PATTERN - L_EVERY - L_RATE - L_ORDER) / 3;
-const COL_M = Math.round(COL_S + L_PATTERN + ECART), COL_RATE = Math.round(COL_M + L_EVERY + ECART), COL_ORDER = DROITE - L_ORDER;
-const ECART_TEXTURE = (DROITE - 100 - L_PATTERN - L_EVERY - L_RATE - L_ORDER) / 3;
-const X_TEXTURE = Math.round(100 + L_PATTERN + ECART_TEXTURE) + L_EVERY + Math.round(ECART_TEXTURE);
-const Y_STUTTER = 210, Y_NOMS_S = Y_STUTTER + 22, Y_REGLAGES = Y_NOMS_S + 14, Y_LEGENDE = LIGNE_PAS + 28, Y_PIED = 330;
+const K = 760 / W;
+const n = (v) => Math.round(v / K); // coordonnée de la maquette → fenêtre
+// WEB-035 : lignes et colonnes relevées sur la capture du vrai plugin (coordonnées / 2).
+const GAUCHE = 17, COL_G = 66, LIGNE_TITRES = 54, LIGNE_GOUTTES = 120, LIGNE_NOMS = 166, COL_S = GAUCHE + 9, LIGNE_PAS = 270;
+const DROITE = 442;
+const L_PATTERN = 74, L_RATE = 38, GAP_EVERY = 8, GAP_ORDER = 12;
+const COL_M = 142, COL_RATE = 228, COL_ORDER = 308;
+const X_TEXTURE = 253;
+const Y_STUTTER = 200, Y_NOMS_S = Y_STUTTER + 22, Y_REGLAGES = Y_NOMS_S + 14, Y_LEGENDE = LIGNE_PAS + 28, Y_PIED = 330;
 // D-051 : stutter éteint au clic = la fenêtre se réduit sous le titre, le pied (NOW / MODE) juste dessous.
-const Y_PIED_PLIE = 236;
-export const H_PLIE = 258;
+const Y_PIED_PLIE = 226;
+export const H_PLIE = 248; // WEB-035 : hauteur de organic-motion-stutter-off.png / 2
 // Chaque goutte : centre, rayon de base r0, croissance r1 (comme la V2 : la taille est la valeur).
+// WEB-035 : rayons relevés sur la capture (Pitch +4 : 27, Character 0 : 15, Wide 0 : 16, Gloss 40 : 21,
+// Halo 30 : 19). Character et Wide plafonnés à 21 et 22 : leurs centres sont à 50 l'un de l'autre.
 export const GOUTTES = [
-  { k: 'pitch', x: COL_G, y: LIGNE_GOUTTES, r0: n(30), r1: n(26), rMax: 40, bande: 1 },
-  { k: 'character', x: 146, y: 102, r0: 13, r1: 7, rMax: 21, bande: 5 },
-  { k: 'wide', x: 146, y: 154, r0: 13, r1: 7, rMax: 21, bande: 8 },
-  { k: 'gloss', x: 296, y: LIGNE_GOUTTES, r0: n(22), r1: n(24), rMax: 32, bande: 10 },
-  { k: 'halo', x: 396, y: LIGNE_GOUTTES, r0: n(22), r1: n(24), rMax: 30, bande: 2 },
+  { k: 'pitch', x: COL_G, y: LIGNE_GOUTTES, r0: 22, r1: 15, rMax: 38, bande: 1 },
+  { k: 'character', x: 147, y: 93, r0: 15, r1: 5, rMax: 21, bande: 5 },
+  { k: 'wide', x: 145, y: 143, r0: 16, r1: 5, rMax: 22, bande: 8 },
+  { k: 'gloss', x: 295, y: 118, r0: 15, r1: 15, rMax: 31, bande: 10 },
+  { k: 'halo', x: 398, y: 119, r0: 14.5, r1: 15, rMax: 30, bande: 2 },
 ].map((g, i) => ({ ...g, i, cx: g.x, cy: g.y, r: 8, vx: 0, vy: 0 }));
 const G = Object.fromEntries(GOUTTES.map((g) => [g.k, g]));
 const RING = n(82);
-const MINI = 'M-6.86646e-05 34.3594V9.46875H3.09368V12.9609C3.78118 11.6641 4.66399 10.6641 5.74212 9.96094C6.82024 9.25781 7.99993 8.90625 9.28118 8.90625C10.7187 8.90625 11.9296 9.28125 12.914 10.0312C13.914 10.7656 14.6249 11.8438 15.0468 13.2656C15.8593 11.8125 16.789 10.7266 17.8359 10.0078C18.8984 9.27344 20.0702 8.90625 21.3515 8.90625C23.3046 8.90625 24.8437 9.57031 25.9687 10.8984C27.0937 12.2266 27.6562 14.3516 27.6562 17.2734V34.3594H24.2109V18.6797C24.2109 16.8984 24.0781 15.6406 23.8124 14.9062C23.5624 14.1562 23.1484 13.5781 22.5702 13.1719C21.9921 12.7656 21.3437 12.5625 20.6249 12.5625C19.1406 12.5625 17.9296 13.1562 16.9921 14.3438C16.0546 15.5156 15.5859 17.3672 15.5859 19.8984V34.3594H12.1171V18.1875C12.1171 16.125 11.7968 14.6719 11.1562 13.8281C10.5312 12.9844 9.66399 12.5625 8.55462 12.5625C6.97649 12.5625 5.72649 13.2031 4.80462 14.4844C3.89837 15.75 3.44524 18.0703 3.44524 21.4453V34.3594H-6.86646e-05ZM29.8856 4.85156V0H33.3309V4.85156H29.8856ZM29.8856 34.3594V9.46875H33.3309V34.3594H29.8856ZM35.7712 34.3594V9.46875H38.8884V13.0078C39.6384 11.6328 40.5524 10.6094 41.6306 9.9375C42.7243 9.25 43.9743 8.90625 45.3806 8.90625C46.4743 8.90625 47.4821 9.125 48.404 9.5625C49.3415 9.98438 50.0915 10.5469 50.654 11.25C51.2321 11.9375 51.6618 12.8359 51.9431 13.9453C52.2243 15.0547 52.3649 16.7578 52.3649 19.0547V34.3594H48.8962V19.2188C48.8962 17.3906 48.7399 16.0547 48.4274 15.2109C48.1149 14.3672 47.6227 13.7188 46.9509 13.2656C46.2946 12.7969 45.529 12.5625 44.654 12.5625C42.9977 12.5625 41.6774 13.1797 40.6931 14.4141C39.7087 15.6484 39.2165 17.7656 39.2165 20.7656V34.3594H35.7712ZM54.7818 4.85156V0H58.2271V4.85156H54.7818ZM54.7818 34.3594V9.46875H58.2271V34.3594H54.7818Z';
+export const MINI = 'M-6.86646e-05 34.3594V9.46875H3.09368V12.9609C3.78118 11.6641 4.66399 10.6641 5.74212 9.96094C6.82024 9.25781 7.99993 8.90625 9.28118 8.90625C10.7187 8.90625 11.9296 9.28125 12.914 10.0312C13.914 10.7656 14.6249 11.8438 15.0468 13.2656C15.8593 11.8125 16.789 10.7266 17.8359 10.0078C18.8984 9.27344 20.0702 8.90625 21.3515 8.90625C23.3046 8.90625 24.8437 9.57031 25.9687 10.8984C27.0937 12.2266 27.6562 14.3516 27.6562 17.2734V34.3594H24.2109V18.6797C24.2109 16.8984 24.0781 15.6406 23.8124 14.9062C23.5624 14.1562 23.1484 13.5781 22.5702 13.1719C21.9921 12.7656 21.3437 12.5625 20.6249 12.5625C19.1406 12.5625 17.9296 13.1562 16.9921 14.3438C16.0546 15.5156 15.5859 17.3672 15.5859 19.8984V34.3594H12.1171V18.1875C12.1171 16.125 11.7968 14.6719 11.1562 13.8281C10.5312 12.9844 9.66399 12.5625 8.55462 12.5625C6.97649 12.5625 5.72649 13.2031 4.80462 14.4844C3.89837 15.75 3.44524 18.0703 3.44524 21.4453V34.3594H-6.86646e-05ZM29.8856 4.85156V0H33.3309V4.85156H29.8856ZM29.8856 34.3594V9.46875H33.3309V34.3594H29.8856ZM35.7712 34.3594V9.46875H38.8884V13.0078C39.6384 11.6328 40.5524 10.6094 41.6306 9.9375C42.7243 9.25 43.9743 8.90625 45.3806 8.90625C46.4743 8.90625 47.4821 9.125 48.404 9.5625C49.3415 9.98438 50.0915 10.5469 50.654 11.25C51.2321 11.9375 51.6618 12.8359 51.9431 13.9453C52.2243 15.0547 52.3649 16.7578 52.3649 19.0547V34.3594H48.8962V19.2188C48.8962 17.3906 48.7399 16.0547 48.4274 15.2109C48.1149 14.3672 47.6227 13.7188 46.9509 13.2656C46.2946 12.7969 45.529 12.5625 44.654 12.5625C42.9977 12.5625 41.6774 13.1797 40.6931 14.4141C39.7087 15.6484 39.2165 17.7656 39.2165 20.7656V34.3594H35.7712ZM54.7818 4.85156V0H58.2271V4.85156H54.7818ZM54.7818 34.3594V9.46875H58.2271V34.3594H54.7818Z';
 let MINI_P = null;
 const PAS = { x: COL_S, y: LIGNE_PAS, w: DROITE - largeur('RESET') - 16 - COL_S };
 const INDICE = '#9A6E84'; // repères discrets, un peu plus clairs que le mauve pour rester lisibles en LED
 
-// Lumière diffuse très légère derrière chaque zone (pas de cadre), calculée une fois.
-const AMBIANCE = new Float32Array(W * H);
-for (const [cx, cy, rx, ry] of [[n(150), n(200), n(120), n(100)], [n(570), n(190), n(150), n(80)], [n(100), n(415), n(80), n(60)]]) {
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
-    AMBIANCE[y * W + x] += 0.035 * Math.exp(-d * 1.5);
-  }
-}
-// Site : la trame de Bayer de chaque LED, calculée une fois (même valeur que bayer(x, y)).
-const TRAME = new Float32Array(W * H);
-for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) TRAME[y * W + x] = (bayer(x, y) - 0.5) * 0.05;
-const SX = new Float32Array(W), CX = new Float32Array(W), SA = new Float32Array(H), CA = new Float32Array(H), SB = new Float32Array(H);
+// Fond de la fenêtre : la nuit de kinda-ecran (thème « nuit »), comme le fond relevé sur la capture.
+export const FOND_PLUGIN = '#160610';
 
 // Rayon de la valeur seule (sert aussi de zone cliquable, qui ne bouge donc pas avec le son).
 function rayonValeur(env, g) {
@@ -94,44 +91,32 @@ function bouger(env) {
   }
 }
 
-function champ(env) {
-  const { img, s, t } = env, vie = 0.5 + s.sortie * 1.2, amb = env.amb;
-  const gc = G.character, neg = clamp(-env.anim.character.av / 0.4);
-  const gpi = G.pitch, negP = clamp(-env.anim.pitch.av / 0.4);
-  const gw = G.wide, ecart = 1 + (env.anim.wide.av / 100) * 6;
-  // Site : le fond ondulant se calcule par colonnes et par rangées (sin(a + b) développé), même image.
-  for (let x = 0; x < W; x++) { const a = x * 0.04 + t * 0.45; SX[x] = Math.sin(a); CX[x] = Math.cos(a); }
-  for (let y = 0; y < H; y++) { const b = Math.sin(y * 0.035 + t * 0.3) * 2; SA[y] = Math.sin(b); CA[y] = Math.cos(b); SB[y] = Math.sin(y * 0.055 - t * 0.3); }
-  const ondes = env.ondes.filter((q) => t - q.t0 <= 0.8);
-  const lampe = env.lampe; // { x, y, f } : la lampe du pointeur (pointeur fin seulement)
-  const gx = GOUTTES.map((g) => g.cx), gy = GOUTTES.map((g) => g.cy), gr2 = GOUTTES.map((g) => g.r * g.r);
-  const iw = GOUTTES.indexOf(gw), ic = GOUTTES.indexOf(gc), ip = GOUTTES.indexOf(gpi);
-  const rw2 = (gw.r * 0.8) ** 2;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    let F = 0, Fv = 0;
-    for (let j = 0; j < 5; j++) {
-      let f;
-      const dy = y - gy[j];
-      if (j === iw) {
-        const ax = x - (gx[j] - ecart), bx = x - (gx[j] + ecart);
-        f = rw2 / (ax * ax + dy * dy + 1) + rw2 / (bx * bx + dy * dy + 1);
-      } else { const dx = x - gx[j]; f = gr2[j] / (dx * dx + dy * dy + 1); }
-      F += f; if (j === ic) Fv += f * neg; else if (j === ip) Fv += f * negP;
-    }
-    let v;
-    if (F >= 1) v = 0.8 + Math.min(0.12, (F - 1) * 0.05);
-    else if (F > 0.82) v = 0.97;
-    else {
-      const o = (SX[x] * CA[y] + CX[x] * SA[y]) * SB[y];
-      v = 0.025 + (0.5 + 0.5 * (o * amb)) * 0.06 * vie + F ** 2 * 0.5 + AMBIANCE[y * W + x];
-      for (const q of ondes) { const age = t - q.t0; const d = Math.hypot(x - q.x, y - q.y) - age * 110; if (d > -5 && d < 5) v += Math.exp(-(d * d) / 8) * Math.min(q.force, 0.7) * 0.11 * (1 - age / 0.8); }
-      if (lampe) { const dx = x - lampe.x, dy = y - lampe.y; const d2 = dx * dx + dy * dy; if (d2 < 1300) v += 0.07 * lampe.f * Math.exp(-d2 / 162); }
-      v += TRAME[y * W + x];
-    }
-    if (Fv > 0.05) ecrireMelange(img, x, y, v, clamp((Fv / F - 0.35) / 0.3));
-    else ecrire(img, x, y, v);
+// Le fond de la fenêtre et les boutons : des disques plats, bord rose doux, centre plus clair, lueur douce.
+function fondEtDisques(env) {
+  const { ctx } = env;
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = FOND_PLUGIN;
+  ctx.fillRect(0, 0, W, H);
+  // lumière diffuse très légère derrière Voice et Texture (comme la capture)
+  for (const [cx, cy, r] of [[n(150), n(200), 150], [n(570), n(190), 170]]) {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, 'rgba(214, 67, 139, 0.06)'); g.addColorStop(1, 'rgba(214, 67, 139, 0)');
+    ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
-  env.ctx.putImageData(img, 0, 0);
+  for (const g of GOUTTES) {
+    const r = g.r;
+    if (r < 0.5) continue;
+    const neg = (g.k === 'pitch' || g.k === 'character') && env.anim[g.k].av < -0.05;
+    const halo = ctx.createRadialGradient(g.cx, g.cy, r, g.cx, g.cy, r + 20);
+    halo.addColorStop(0, 'rgba(214, 67, 139, 0.42)'); halo.addColorStop(0.3, 'rgba(214, 67, 139, 0.13)'); halo.addColorStop(1, 'rgba(214, 67, 139, 0)');
+    ctx.fillStyle = halo; ctx.fillRect(g.cx - r - 20, g.cy - r - 20, (r + 20) * 2, (r + 20) * 2);
+    const corps = ctx.createRadialGradient(g.cx, g.cy, 0, g.cx, g.cy, r);
+    corps.addColorStop(0, neg ? '#E58AB6' : '#FEC0DC'); corps.addColorStop(0.45, neg ? '#DC6AA3' : '#FDA5CF'); corps.addColorStop(1, neg ? C.profond : C.rose);
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = corps; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = C.doux;
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, r - 1, 0, Math.PI * 2); ctx.stroke();
+  }
 }
 
 // ---- petits éléments ----
@@ -362,7 +347,7 @@ function poseLettre(env, i, h) {
 function cadreHautBas(ctx, env) {
   const { e, t } = env, vivant = env.joue;
   // En-tête centré (D-048) : le logo KINDA avec son « mini » de côté, et le nom « Lilt » en blanc sous KINDA.
-  const hl = 24, cx = W / 2, cy = n(26) + hl / 2, lw = logoVivant(ctx, env, cx, cy, hl, { danse: env.amb, voix: 0, rebond: env.rebond }).w, k = hl / 116;
+  const hl = 24, cx = W / 2, cy = 9 + hl / 2, lw = logoVivant(ctx, env, cx, cy, hl, { danse: env.amb, voix: 0, rebond: env.rebond }).w, k = hl / 116;
   const gauche = cx - lw / 2, haut = cy - hl / 2;
   const pm = poseLettre(env, 6, hl), pl = poseLettre(env, 7, hl);
   if (pm) {
@@ -373,7 +358,7 @@ function cadreHautBas(ctx, env) {
   }
   if (pl) {
     // D-053 : Lilt en police 14, 3 LED sous le logo, trait épaissi de 0,6 LED.
-    const base = haut + hl + 3 + 0.62383 * POLICE_LILT;
+    const base = haut + hl - 1; // WEB-035 : « Lilt » sous DA, comme la capture
     ctx.save(); ctx.translate(gauche + 146 * (lw / 256) + pl.dx, base + pl.dy); ctx.rotate(pl.rot); ctx.scale(pl.sx, pl.sy);
     const im = env.lilt; // image préparée par la page (Archivo Narrow auto-hébergée), base au point (ox, oy)
     if (im) ctx.drawImage(im.image, -im.ox, -im.oy, im.image.width / im.k, im.image.height / im.k);
@@ -412,7 +397,7 @@ export function dessiner(env) {
   env.pliE = cible ? E.out(env.pli) : 1 - (1 - env.pli) ** 3;
   env.bille = env.instant ? cible : (env.bille ?? cible) + (cible - (env.bille ?? cible)) * clamp(dt / 0.08);
   bouger(env);
-  champ(env);
+  fondEtDisques(env);
   texture(ctx, env);
   gouttes(ctx, env);
   voix(ctx, env);

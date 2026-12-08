@@ -1,3 +1,5 @@
 // Tailles de la maquette N3, partagées par la page et le moteur (sans rien charger d'autre).
 export const W = 456, H = 352; // matrice de LED (la maquette Figma 760 × 524 à 1/1,67, un peu plus haute)
-export const POLICE_LILT = 14; // D-053 : « Lilt » sous le logo, police 14 LED
+export const POLICE_LILT = 10; // WEB-035 : « Lilt » sous le logo, police 10 (relevé sur la capture du plugin)
+// WEB-035 : valeurs de départ sur le site = celles du vrai plugin (capture organic-motion-stutter-on.png).
+export const DEPART = { v: { pitch: 4, character: 0, wide: 0, gloss: 40, halo: 30 }, sat: 0 };
