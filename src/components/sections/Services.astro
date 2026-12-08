@@ -1,52 +1,113 @@
 ---
-// Five walls -> five branches (#branches), on soft. Text only.
-// Phone, and any width without JS: five Cartes stacked, each under its own H3.
-// >= 810 px with JS (html.js): the stage pins, scroll picks the branch
-// (scripts/fx/services.ts), names on the left, one Carte on the right.
-// The names are real buttons: focus, click or Enter scrolls to that branch's slice.
-// Hierarchy: section title .h1, names .h2 (a list, not titles), Carte lead .corps.
-// The active name is prune with a rose-500 rule, not a surlignage (page budget: three).
+// « Cinq murs, une branche pour chacun » as direction B « Le plateau » (WEB-036 mock, built in WEB-037).
+// The block is the KINDA studio: rose-500 backdrop, an LED screen on the wall spells the verb in
+// kinda-ecran's 5 x 7 font, a Kinda News lower-third (bandeau, rose-50) names the branch that answers
+// it, and a programme 01-05 on the right. One index drives the screen, the bandeau, the programme
+// (aria-current + ■) and the ticks (scripts/fx/services.ts).
+// Desktop >= 810 x 600 with JS: the stage pins and fills the viewport under the top bar; scroll picks
+// the branch; programme lines are buttons that scroll to their slice.
+// Phone / tablet with JS: the screen sticks under the top bar, the five bandeaux scroll beneath it.
+// No JS: the phone layout, not sticky; every bandeau shows its verb; the screen shows the first verb
+// as a build-time LED sign (same pixels as the live screen: scripts/ecran/mot.js).
+// The screen theme (night LEDs or kinda-ecran « rose ») is set by THEME below.
+// Copy: site.services, ui.branchesHeading, and the nav label of #branches as the kicker.
+// No surlignage (page budget: three, none here).
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
+import Star from "../Star.astro";
 import { fr } from "../typo";
 import { ui } from "../ui";
+import { motLed, cadrer } from "../../scripts/ecran/mot.js";
+
+const THEME: "nuit" | "rose" = "rose";
 
 const services = site.services;
 const n = services.length;
-const isToday = (s: string) => /aujourd/i.test(s);
+const kicker = site.nav.find((l) => l.href.endsWith("#branches"))?.label;
+const num = (i: number) => String(i + 1).padStart(2, "0");
+const parts = (caption: string) => {
+  const [name, when = ""] = caption.split(" · ");
+  return { name, when: when.charAt(0).toUpperCase() + when.slice(1), today: /aujourd/i.test(when) };
+};
+const items = services.map((s, i) => ({ ...parts(s.captions[0]), verb: s.name, wall: s.wall, title: fr(s.captions[1]), line: fr(s.captions[2]), i }));
+
+// Build-time LED signs on the same grid as the live screen (about 256 x 144 LEDs, 16:9).
+const GW = 256;
+const GH = 144;
+const signs = items.map((it) => {
+  const m = motLed(it.verb.toUpperCase());
+  const { s, x, y } = cadrer(m, GW, GH);
+  const d = m.runs.map((r) => `M${x + r.x * s} ${y + r.y * s}h${r.n * s}v${s}h-${r.n * s}z`).join("");
+  return d;
+});
 ---
-<section id="branches" class="section" data-surface="soft" aria-labelledby="branches-title">
-  <div class="container branches-scroll" style={`--n: ${n}`} data-services>
-    <div class="branches-stage">
-      <div class="branches-head">
-        <ScrollWords as="h2" id="branches-title" class="h1" text={ui.branchesHeading} />
-      </div>
-      <div class="branches-body">
-        <ol class="branches-names">
-          {services.map((s, i) => (
-            <li class:list={[{ "is-active": i === 0 }]}>
-              <button type="button" class="branches-name" data-name={i} aria-controls={`branch-${i}`} aria-current={i === 0 ? "true" : undefined}>
-                <span class="branches-word">{s.name}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div class="branches-panels">
-          {services.map((s, i) => (
-            <article class:list={["branch", { "is-active": i === 0 }]} id={`branch-${i}`} data-branch={i}>
-              <h3 class="h2 branch-name">{s.name}</h3>
-              <div class="carte--pleine branch-card" data-surface="rose">
-                <span class:list={["etiquette", { "etiquette--fill": isToday(s.captions[0]) }]}>{s.captions[0]}</span>
-                {s.wall && <p class="branch-wall">{s.wall}</p>}
-                <p class="branch-title">{fr(s.captions[1])}</p>
-                <p class="branch-text">{fr(s.captions[2])}</p>
+<section id="branches" class="plateau" data-surface="rose" data-ecran-theme={THEME} aria-labelledby="branches-title">
+  <div class="plateau-scroll" style={`--n: ${n}`} data-plateau>
+    <div class="plateau-stage">
+      <div class="container plateau-wrap">
+        <header class="plateau-head">
+          {kicker && <p class="label plateau-kicker">{kicker}</p>}
+          <ScrollWords as="h2" id="branches-title" class="h1 plateau-title" text={ui.branchesHeading} />
+          <span class="plateau-etoile" data-etoile><Star rotate={14} /></span>
+        </header>
+
+        <div class="plateau-set">
+          <div class="plateau-zone" data-ecran-zone>
+            <div class="plateau-box">
+              <div class="plateau-mast" data-mast><div class={`plateau-ecran plateau-ecran--${THEME}`} data-ecran data-index="0" aria-hidden="true">
+                <svg class="plateau-led" viewBox={`0 0 ${GW} ${GH}`} preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <defs>
+                    <pattern id="plateau-off" width="1" height="1" patternUnits="userSpaceOnUse">
+                      <circle cx="0.5" cy="0.5" r="0.36" class="plateau-led-off" />
+                    </pattern>
+                    <pattern id="plateau-on" width="1" height="1" patternUnits="userSpaceOnUse">
+                      <circle cx="0.5" cy="0.5" r="0.4" class="plateau-led-on" />
+                    </pattern>
+                  </defs>
+                  <rect width={GW} height={GH} fill="url(#plateau-off)" />
+                  {signs.map((d, i) => (
+                    <g class:list={["plateau-sign", { "is-on": i === 0 }]} data-led={i}>
+                      <path d={d} class="plateau-led-glow" />
+                      <path d={d} fill="url(#plateau-on)" />
+                    </g>
+                  ))}
+                </svg>
+                <canvas class="plateau-canvas"></canvas>
+              </div></div>
+              <div class="plateau-tiers" data-tiers>
+                {items.map((it) => (
+                  <article class:list={["tiers", { "is-on": it.i === 0 }]} id={`branch-${it.i}`} data-branch={it.i} data-verbe={it.verb.toUpperCase()} data-surface="pale">
+                    <h3 class="tiers-verbe"><span class="tiers-num" aria-hidden="true">{num(it.i)}</span>{it.verb}</h3>
+                    <p class="tiers-top">
+                      <span class:list={["etiquette", "tiers-etq", { "etiquette--fill": it.today }]}>{it.when}</span>
+                      <span class="tiers-nom">{it.name}</span>
+                      {it.wall && <span class="tiers-mur">{it.wall}</span>}
+                    </p>
+                    <p class="tiers-titre">{it.title}</p>
+                    <p class="tiers-ligne">{it.line}</p>
+                  </article>
+                ))}
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
+
+          <ol class="plateau-prog">
+            {items.map((it) => (
+              <li>
+                <button type="button" class="prog-btn" data-prog={it.i} aria-controls={`branch-${it.i}`} aria-current={it.i === 0 ? "true" : undefined}>
+                  <span class="prog-num">{num(it.i)}</span>
+                  <span class="prog-verbe">{it.verb}</span>
+                  <span class="prog-etq"><span class:list={["etiquette", { "etiquette--fill": it.today }]}>{it.when}</span></span>
+                  <span class="prog-nom">{it.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-      <div class="branches-meta" aria-hidden="true">
-        <div class="branches-progress"><div class="branches-fill" style="transform: scaleX(0)" data-fill></div></div>
+
+        <div class="plateau-ticks" aria-hidden="true">
+          {items.map((it) => <span class:list={["plateau-tick", { "is-done": it.i === 0 }]} data-tick></span>)}
+        </div>
       </div>
     </div>
   </div>
