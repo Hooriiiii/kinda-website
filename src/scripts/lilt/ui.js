@@ -35,21 +35,6 @@ for (let i = 0; i < 256; i++) {
   const f = (i / 255) * (PALIERS.length - 1), k = Math.min(PALIERS.length - 2, Math.floor(f)), u = f - k;
   for (let c = 0; c < 3; c++) RAMPE[i * 3 + c] = PALIERS[k][c] + (PALIERS[k + 1][c] - PALIERS[k][c]) * u;
 }
-// Seconde rampe, violette, pour les valeurs négatives (Character sous 0) : même luminosité, autre teinte.
-const PALIERS_NEG = [FOND, '#1A0A2B', '#26113D', '#4A2A7A', '#7D5BD6', '#B9A3FF', '#F3EFFF'].map(hex);
-const RAMPE_NEG = new Uint8ClampedArray(256 * 3);
-for (let i = 0; i < 256; i++) {
-  const f = (i / 255) * (PALIERS_NEG.length - 1), k = Math.min(PALIERS_NEG.length - 2, Math.floor(f)), u = f - k;
-  for (let c = 0; c < 3; c++) RAMPE_NEG[i * 3 + c] = PALIERS_NEG[k][c] + (PALIERS_NEG[k + 1][c] - PALIERS_NEG[k][c]) * u;
-}
-// Comme ecrire(), mais mélangé vers la rampe violette selon m (0 = rose, 1 = violet).
-export function ecrireMelange(img, x, y, v, m) {
-  const i = (y * img.width + x) * 4, k = (clamp(v) * 255) | 0, a = 1 - m;
-  img.data[i] = RAMPE[k * 3] * a + RAMPE_NEG[k * 3] * m;
-  img.data[i + 1] = RAMPE[k * 3 + 1] * a + RAMPE_NEG[k * 3 + 1] * m;
-  img.data[i + 2] = RAMPE[k * 3 + 2] * a + RAMPE_NEG[k * 3 + 2] * m;
-  img.data[i + 3] = 255;
-}
 // Écrit une intensité 0..1 dans l'image (champ de fond calculé pixel par pixel).
 export function ecrire(img, x, y, v) {
   const i = (y * img.width + x) * 4, k = (clamp(v) * 255) | 0;

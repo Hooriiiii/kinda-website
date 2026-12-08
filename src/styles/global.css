@@ -50,13 +50,17 @@
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
   --space-section: clamp(72px, 48px + 6.4vw, 144px);
   --radius-card: 8px;
+  --radius-ecran: 4px; /* the plateau LED screen's corners */
   --radius-pill: 999px;
   --border: 1.5px;
   --hairline: 1px;
   --bar-h: 64px;
   --pad-x: 48px;
   --gutter: 32px;
-  --measure: 62ch;
+  /* Reading measure, in em on the text element itself (about 62 characters of Archivo Narrow) */
+  --measure: 28em;
+  --etoile-s: 24px; /* Élément / Étoile, the two sizes */
+  --etoile-l: 44px;
   --etiquette-h: 28px;
 
   /* Motion (design/audit-2026-12-08/ines.md) */
@@ -103,7 +107,8 @@ body {
 a { color: inherit; }
 h1, h2, h3, h4, p, figure, ol, ul, dl, dd { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
-h1, h2, h3, h4 { font-weight: 400; }
+h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--rose-500); color: var(--prune-900); }
@@ -114,6 +119,17 @@ section[id], [id="top"] { scroll-margin-top: var(--bar-h); }
   outline-offset: 4px;
   border-radius: 2px;
 }
+
+/* Skip link: the first Tab stop, out of view until focused. */
+.skip-link {
+  position: fixed; top: var(--s-2); left: var(--s-2); z-index: 40;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-5);
+  background: var(--prune-900); color: var(--rose-50); border-radius: var(--radius-pill);
+  font: var(--t-ui-s); text-decoration: none;
+  translate: 0 calc(-100% - var(--s-4));
+}
+.skip-link:focus { translate: none; }
+main:focus { outline: none; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -129,6 +145,8 @@ section[id], [id="top"] { scroll-margin-top: var(--bar-h); }
 .legende { font: var(--t-legende); }
 .body { font: var(--t-body); }
 .label { font: var(--t-label); letter-spacing: var(--tr-label); }
+/* Eyebrow over a section title: one rule for the whole page (mission, plateau). */
+.eyebrow { font: var(--t-label); letter-spacing: var(--tr-label); color: var(--ink-muted); margin-bottom: var(--s-3); }
 .balance { text-wrap: balance; }
 .nowrap { white-space: nowrap; }
 .logo-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -176,9 +194,6 @@ mark.surlignage::before {
 [data-surface="night"] .etiquette--fill { color: var(--prune-950); }
 [data-surface="rose"] .etiquette { border-color: var(--prune-900); }
 [data-surface="rose"] .etiquette--fill { background: var(--rose-50); border-color: var(--rose-50); }
-
-/* Bloc / Carte */
-.carte--pleine { background: var(--rose-500); color: var(--prune-900); border-radius: var(--radius-card); padding: var(--s-6); }
 
 /* Buttons (pills). The background never changes; the label underline draws
    from the left and retracts to the right, the arrow nudges, a press dips. */
@@ -340,20 +355,25 @@ mark.surlignage::before {
 }
 
 /* ---------- Ticker: its own rose band, layered over the logo (the logo dives under it) ---------- */
-.ticker { width: 100%; overflow: clip; margin-top: var(--s-8); padding-block: var(--s-4); position: relative; z-index: 2; background: var(--bg); }
+.ticker {
+  width: 100%; overflow: clip; margin-top: var(--s-8); padding-block: var(--s-4); position: relative; z-index: 2; background: var(--bg);
+  /* rose-50 edges: the band reads as an object the logo passes under, not a crop */
+  border-block: var(--border) solid var(--rose-50);
+}
 .ticker-track { display: flex; width: max-content; animation: ticker 48s linear infinite; will-change: transform; }
 .ticker-group { display: flex; align-items: center; white-space: nowrap; }
 .ticker-item { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--prune-900); }
-.ticker-star { width: 0.6em; height: 0.6em; margin-inline: 0.5em; color: var(--rose-50); font: var(--t-h2); }
-.ticker-star svg { width: 100%; height: 100%; }
+.ticker-sep { font: var(--t-h2); color: var(--prune-900); margin-inline: 0.5em; }
 @keyframes ticker { to { transform: translate3d(-50%, 0, 0); } }
 
 /* ---------- Mission ---------- */
 .mission-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-.mission-eyebrow { grid-column: 1 / -1; color: var(--ink-muted); }
-.mission-statement { grid-column: 1 / span 10; text-wrap: balance; }
-.mission-bio { grid-column: 6 / span 7; max-width: var(--measure); text-wrap: pretty; }
-@media (max-width: 1199px) { .mission-statement, .mission-bio { grid-column: 1 / -1; } }
+.mission-head { grid-column: 1 / span 10; }
+.mission-statement { text-wrap: balance; }
+/* The second column of the page starts at column 7 (mission bio, principles, FAQ). */
+.mission-bio { grid-column: 7 / -1; }
+.mission-bio .corps { max-width: var(--measure); text-wrap: pretty; }
+@media (max-width: 1199px) { .mission-head, .mission-bio { grid-column: 1 / -1; } }
 
 /* ---------- Branches: « Le plateau » (WEB-037, mock design/web-036/b-plateau) ----------
    Rose-500 studio backdrop; LED screen (16:9) spelling the verb; rose-50 lower-third (bandeau);
@@ -363,25 +383,27 @@ mark.surlignage::before {
    html.js >= 810 x 600: the stage pins (100svh - bar), one bandeau over the screen's lower edge. */
 .plateau { padding-block: var(--space-section); position: relative; }
 .plateau-head { position: relative; padding-right: var(--s-9); }
-.plateau-kicker { margin-bottom: var(--s-3); }
 .plateau-title { text-wrap: balance; }
-/* The étoile sits in the head's top-right corner, off the screen, never clipped. */
-.plateau-etoile { position: absolute; top: 0; right: 0; width: var(--s-7); height: var(--s-7); color: var(--rose-50); }
+/* The étoile (large, 44 px) sits in the head's top-right corner, inside the container, off the screen. */
+.plateau-etoile { position: absolute; top: 0; right: var(--s-1); width: var(--etoile-l); height: var(--etoile-l); color: var(--rose-50); }
 .plateau-etoile > span, .plateau-etoile svg { display: block; width: 100%; height: 100%; }
 .plateau-set { margin-top: var(--s-6); max-width: 52rem; }
 
 /* The LED screen: an object on the wall, 4 px corners as in the mock, no shadow. */
-.plateau-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--s-1); }
+.plateau-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-ecran); }
 .plateau-ecran--nuit { background: var(--prune-950); color: var(--rose-500); }
 .plateau-ecran--rose { background: var(--rose-500); color: var(--prune-900); border: var(--s-2) solid var(--prune-900); }
 .plateau-led { display: block; width: 100%; height: 100%; }
+/* two build-time grids, as the live LED pitch comes from the box width: 84 x 47 on phones, 128 x 72 wide */
+.plateau-led--l { display: none; }
+@media (min-width: 810px) { .plateau-led--s { display: none; } .plateau-led--l { display: block; } }
 .plateau-led-off { fill: currentColor; opacity: 0.1; }
 .plateau-led-on { fill: currentColor; }
 .plateau-led-glow { fill: currentColor; opacity: 0.16; }
 .plateau-ecran--rose .plateau-led-glow { display: none; }
 .plateau-sign { display: none; }
 .plateau-sign.is-on { display: inline; }
-.plateau-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; }
+.plateau-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; }
 .plateau-ecran.is-live .plateau-canvas { opacity: 1; }
 .plateau-ecran.is-live .plateau-led { visibility: hidden; }
 
@@ -395,24 +417,25 @@ mark.surlignage::before {
 .tiers-nom { font: var(--t-ui-s); }
 .tiers-mur { font: var(--t-nav); color: var(--ink-muted); width: 100%; }
 .tiers-titre { margin-top: var(--s-3); font: var(--t-ui-l); letter-spacing: var(--tr-corps); text-wrap: balance; }
-.tiers-ligne { margin-top: var(--s-1); font: var(--t-body); text-wrap: pretty; }
+.tiers-ligne { margin-top: var(--s-1); font: var(--t-body); text-wrap: balance; }
 
-/* The programme: real buttons (desktop with JS only; on phone the bandeaux are the list). */
+/* The programme: real buttons (desktop with JS only; on phone the bandeaux are the list).
+   The active line: ■, a prune bar on the left and the verb underlined (as the current nav link);
+   its étiquette and its type do not change (one style per row). */
 .plateau-prog { display: none; }
 .prog-btn {
   width: 100%; display: grid; grid-template-columns: var(--s-7) 1fr auto; column-gap: var(--s-2); align-items: baseline;
-  padding: var(--s-4) var(--s-3) var(--s-4) var(--s-2); border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink);
+  padding: var(--s-4) var(--s-3) var(--s-4) var(--s-2); border: 0; border-left: var(--border) solid transparent;
+  background: none; text-align: left; cursor: pointer; color: var(--ink);
 }
 .prog-btn:focus-visible { outline-offset: -2px; border-radius: 0; }
 .prog-num { font: var(--t-ui-cap); letter-spacing: var(--tr-label); font-variant-numeric: tabular-nums; }
-.prog-verbe { font: var(--t-ui-m); letter-spacing: var(--tr-corps); }
+.prog-verbe { font: var(--t-ui-m); letter-spacing: var(--tr-corps); text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s var(--ease-out); }
 .prog-etq { grid-column: 3; grid-row: 1; align-self: center; }
 .prog-nom { grid-column: 2; font: var(--t-ui-acc); margin-top: var(--s-1); }
-.prog-btn[aria-current="true"] { background: var(--rose-50); }
-.prog-btn[aria-current="true"] .prog-verbe { font-weight: 600; }
+.prog-btn[aria-current="true"] { border-left-color: var(--prune-900); }
+.prog-btn[aria-current="true"] .prog-verbe { text-decoration-color: var(--prune-900); }
 .prog-btn[aria-current="true"] .prog-num::before { content: "■ " / ""; }
-.prog-btn[aria-current="true"] .etiquette { border-color: var(--rose-500); }
-.prog-btn[aria-current="true"] .etiquette--fill { background: var(--rose-500); }
 .plateau-ticks { display: none; }
 
 /* ---- phone / tablet with JS: the screen sticks, the bandeaux pass under it ---- */
@@ -435,13 +458,17 @@ mark.surlignage::before {
 
 /* ---- desktop with JS: the pinned stage ---- */
 @media (min-width: 810px) and (min-height: 600px) {
-  :root { --plateau-under: var(--s-9); --plateau-overlap: calc(var(--s-8) + var(--s-2)); }
-  .js .plateau { padding-block: 0; }
-  .js .plateau-scroll { position: relative; height: calc(var(--n) * 70svh + 100svh - var(--bar-h)); }
+  :root {
+    --plateau-under: var(--s-9); --plateau-overlap: calc(var(--s-8) + var(--s-2));
+    --plateau-top: clamp(var(--s-5), 4.5vh, var(--s-7));
+    --plateau-branch: 40svh; /* scroll length per branch */
+  }
+  /* the kicker sits one section rhythm under the previous block, like every other section title */
+  .js .plateau { padding-block: calc(var(--space-section) - var(--plateau-top)) var(--s-7); }
+  .js .plateau-scroll { position: relative; height: calc(var(--n) * var(--plateau-branch) + 100svh - var(--bar-h)); }
   .js .plateau-stage { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); overflow: clip; }
-  .js .plateau-wrap { height: 100%; display: flex; flex-direction: column; padding-block: clamp(var(--s-5), 4.5vh, var(--s-7)) var(--s-5); }
+  .js .plateau-wrap { height: 100%; display: flex; flex-direction: column; padding-block: var(--plateau-top) var(--s-5); }
   .js .plateau-head { flex: none; }
-  .js .plateau-etoile { width: var(--s-9); height: var(--s-9); top: var(--s-1); }
   .js .plateau-set {
     flex: 1; min-height: 0; max-width: none; margin-top: clamp(var(--s-5), 3.5vh, var(--s-6));
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--gutter);
@@ -471,16 +498,20 @@ mark.surlignage::before {
 /* ---------- Où on va ---------- */
 .roadmap-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .roadmap-title { grid-column: 1 / -1; margin-bottom: var(--s-7); }
-.roadmap-rows { grid-column: 1 / span 9; border-top: var(--hairline) solid var(--line); }
+.roadmap-title { text-wrap: balance; }
+/* On the page grid: the étiquette in columns 1-3, the text in columns 4-9. */
+.roadmap-rows { grid-column: 1 / span 9; border-top: var(--hairline) solid var(--line); display: grid; grid-template-columns: subgrid; }
 .roadmap-row {
-  position: relative;
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gutter); align-items: start;
+  position: relative; grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid; align-items: start;
   padding-block: var(--s-5); border-bottom: var(--hairline) solid var(--line);
 }
+.roadmap-tag { grid-column: 1 / 4; }
+.roadmap-body { grid-column: 4 / -1; }
 /* Étiquette centred on the title's first line: the wrapper is one H2 line box tall. */
 .roadmap-tag { font: var(--t-h2); height: 1.22em; display: flex; align-items: center; }
 .roadmap-name { margin-bottom: var(--s-2); }
-.roadmap-text { color: var(--ink-muted); max-width: var(--measure); }
+.roadmap-text { color: var(--ink-muted); max-width: var(--measure); text-wrap: pretty; }
 .roadmap-row::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--hairline)); height: var(--border);
   background: var(--prune-900); transform: scaleX(0); transform-origin: left center;
@@ -498,37 +529,26 @@ mark.surlignage::before {
   .roadmap-aside { display: none; }
 }
 @media (max-width: 809px) {
-  .roadmap-row { grid-template-columns: 1fr; row-gap: var(--s-3); }
+  .roadmap-row { row-gap: var(--s-3); }
+  .roadmap-tag, .roadmap-body { grid-column: 1 / -1; }
   .roadmap-tag { height: auto; }
 }
-
-/* ---------- Kinda Mini band (the only night block) ---------- */
-.mini-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: center; }
-.mini-text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
-.mini-tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.mini-overview { color: var(--rose-100); max-width: var(--measure); }
-.mini-format { color: var(--rose-100); }
-.mini-media { grid-column: 6 / -1; }
-.mini-media img { width: 100%; height: auto; }
-@media (max-width: 1199px) { .mini-text, .mini-media { grid-column: 1 / -1; } }
 
 /* ---------- Statement + figure (the one centred poster moment) ---------- */
 .statement { overflow: clip; }
 .statement-inner { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .statement-title { grid-column: 2 / span 10; text-align: center; text-wrap: balance; }
 .figure { grid-column: 3 / span 8; margin-top: var(--s-7); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
-/* The final value sits invisibly under the counting copy, so the width never changes. */
-.figure-value { display: grid; font: var(--t-chiffre); letter-spacing: var(--tr-chiffre); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.figure-value > [aria-hidden] { grid-area: 1 / 1; }
-.figure-ghost { visibility: hidden; }
+/* The true value, as it is, in every frame (no count-up: a sourced figure is never shown false). */
+.figure-value { font: var(--t-chiffre); letter-spacing: var(--tr-chiffre); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .figure-label { max-width: 26ch; text-wrap: balance; }
-.figure figcaption { font: var(--t-ui-cap); margin-top: var(--s-2); max-width: 64ch; }
+.figure figcaption { font: var(--t-ui-cap); margin-top: var(--s-2); max-width: 64ch; text-wrap: balance; }
 .statement-licorne { position: absolute; right: 6%; bottom: 8%; width: 180px; height: auto; pointer-events: none; }
 @media (max-width: 1199px) { .statement-title, .figure { grid-column: 1 / -1; } }
 @media (max-width: 809px) { .statement-licorne { display: none; } .star--desk { display: none; } }
 
 /* ---------- Principes ---------- */
-.principles-title { margin-bottom: var(--s-7); max-width: 20ch; }
+.principles-title { margin-bottom: var(--s-7); max-width: 20ch; text-wrap: balance; }
 .principles-list { border-top: var(--hairline) solid var(--line); }
 .principle {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-3);
@@ -551,11 +571,19 @@ mark.surlignage::before {
   padding: var(--s-5) 0; min-height: 44px; background: none; border: 0; text-align: left; cursor: pointer;
   font: var(--t-legende); color: var(--prune-900);
 }
-.faq-toggle { font: var(--t-h2); line-height: 1; flex: 0 0 auto; transition: transform 0.26s var(--ease-exit); }
+/* The « + » glyph sits low in its em box: --plus-lift raises it onto the line's centre and the
+   rotation turns around the glyph's own centre (measured on Archivo Narrow, WEB-038). */
+.faq-toggle {
+  --plus-lift: 0.12em;
+  font: var(--t-h2); line-height: 1; flex: 0 0 auto;
+  translate: 0 calc(-1 * var(--plus-lift)); transform-origin: 50% calc(50% + var(--plus-lift));
+  transition: transform 0.26s var(--ease-exit);
+}
 .faq-btn[aria-expanded="true"] .faq-toggle { transform: rotate(45deg); transition: transform 0.42s var(--ease-settle); }
 /* Opens slower than it closes; the answer fades up just after the row starts to open. */
 .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.26s var(--ease-exit), visibility 0s linear 0.26s; visibility: hidden; }
 .faq-panel > div { overflow: hidden; }
+.faq-btn:focus-visible { outline-offset: calc(-1 * var(--s-1)); border-radius: 0; }
 .faq-panel p { padding-bottom: var(--s-5); max-width: var(--measure); opacity: 0; translate: 0 6px; transition: opacity 0.15s linear, translate 0s linear 0.15s; }
 .faq-item.is-open .faq-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.42s var(--ease-settle), visibility 0s; }
 .faq-item.is-open .faq-panel p { opacity: 1; translate: none; transition: opacity 0.3s var(--ease-reveal) 80ms, translate 0.3s var(--ease-reveal) 80ms; }
@@ -563,14 +591,16 @@ mark.surlignage::before {
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-.contact-main { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
-.contact-main .corps { max-width: var(--measure); }
+.contact-main { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
+.contact-main .corps { max-width: var(--measure); text-wrap: pretty; }
 .contact-address { font: var(--t-ui-acc); user-select: all; }
-.contact-side { grid-column: 9 / -1; display: flex; flex-direction: column; gap: var(--s-4); align-self: start; }
+/* The networks sit under the address, in the same pattern as the footer: étiquette + underlined name. */
+.socials { display: flex; flex-direction: column; gap: var(--s-1); }
+.contact-main .socials { margin-top: calc(-1 * var(--s-3)); }
 .social-link { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; font: var(--t-ui-acc); text-decoration: none; }
 .social-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .social-link:hover .social-name { text-decoration-thickness: 2px; }
-@media (max-width: 1199px) { .contact-main, .contact-side { grid-column: 1 / -1; } }
+@media (max-width: 1199px) { .contact-main { grid-column: 1 / -1; } }
 
 /* ---------- Footer ---------- */
 .footer { overflow: clip; padding-top: var(--s-8); }

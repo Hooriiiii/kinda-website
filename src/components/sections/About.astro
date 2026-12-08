@@ -11,8 +11,10 @@ const eyebrow = ui.manifesteEyebrow.trim();
 ---
 <section id="vision" class="section" data-surface="pale" aria-labelledby="vision-title">
   <div class="container mission-grid">
-    {eyebrow && <p class="label mission-eyebrow">{eyebrow}</p>}
-    <ScrollWords as="h2" id="vision-title" class="h1 mission-statement" text={about.statement} />
+    <header class="mission-head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <ScrollWords as="h2" id="vision-title" class="h1 mission-statement" text={about.statement} />
+    </header>
     <div class="mission-bio">
       <ScrollFade><p class="corps">{fr(about.bio)}</p></ScrollFade>
     </div>

@@ -17,6 +17,7 @@ type Extra = {
   heroSecondary?: string;
   contactCta?: string;
   liltSemitones?: string;
+  skipLink?: string;
   aria?: Aria;
 };
 const raw = site.ui as typeof site.ui & Extra;
@@ -37,6 +38,8 @@ export const ui = {
   contactCta: raw.contactCta ?? contactNav.label,
   // Unit read out by screen readers on the Lilt mockup's Pitch and Character sliders (WEB-030).
   liltSemitones: raw.liltSemitones ?? "demi-tons",
+  // First Tab stop of every page (WEB-038); it jumps to main#contenu.
+  skipLink: raw.skipLink ?? "Aller au contenu",
   aria: {
     main: raw.aria?.main ?? "Principale",
     menu: raw.aria?.menu ?? "Menu",

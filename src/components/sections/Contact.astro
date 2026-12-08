@@ -1,14 +1,12 @@
 ---
 // Contact (#contact), on pale. A mailto link and the address as plain text (W-010); no form.
+// The networks sit right under the address, in the footer's pattern (Socials, WEB-038).
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
+import Socials from "../Socials.astro";
 import { fr } from "../typo";
 import { ui } from "../ui";
 const { contact } = site;
-const socials = site.socials.map((s) => {
-  const [network, ...rest] = s.label.split("·").map((x) => x.trim());
-  return { href: s.href, network, name: rest.join(" · ") || network };
-});
 ---
 <section id="contact" class="section" data-surface="pale" aria-labelledby="contact-title">
   <div class="container contact-grid">
@@ -17,16 +15,7 @@ const socials = site.socials.map((s) => {
       <p class="corps">{fr(contact.text)}</p>
       <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{ui.contactCta}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
       <p class="contact-address">{site.email}</p>
+      <Socials />
     </div>
-    <ul class="contact-side">
-      {socials.map((s) => (
-        <li>
-          <a class="social-link" href={s.href} target="_blank" rel="noreferrer">
-            <span class="etiquette">{s.network}</span>
-            <span class="social-name">{s.name}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>

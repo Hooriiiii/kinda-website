@@ -1,20 +1,26 @@
 // L'écran LED du plateau (WEB-037, bloc « Cinq murs, une branche pour chacun »). Le moteur de
 // kinda-ecran déjà dans le site (panneau.js : LED rondes, joint, lueur ; kit.js : couleurs, trame de
 // Bayer) écrit le verbe de la branche active avec la police 5 x 7 (mot.js).
-// Léger : une petite source (environ 256 LED de large), dessinée seulement quand le mot change ou que
-// la boîte change de taille ; aucune boucle au repos. Le changement de mot suit kinda-ecran
+// Léger : une petite source, dessinée seulement quand le mot change ou que la boîte change de taille ;
+// aucune boucle au repos. WEB-038 : le pas des LED vient de la largeur de la boîte (environ 128 LED,
+// entre 4 et 8 px CSS : des LED qu'on voit, comme dans le bloc Mini Lilt), les cinq verbes sont posés
+// ensemble (mot.js poser() : même échelle à 1,7 fois près, deux lignes pour SE RENCONTRER). Le changement de mot suit kinda-ecran
 // (fondu « Tramage ») : le mot s'éteint en trame pendant la sortie, le suivant s'allume en trame à
 // l'entrée. calme (mouvement réduit) : le mot change d'un coup.
 import { creerPanneau } from './panneau.js';
 import { C, bayer } from './kit.js';
-import { motLed, cadrer } from './mot.js';
+import { poser } from './mot.js';
 
 // Thèmes de kinda-ecran (src/kit.js THEMES) : « nuit » (LED rose sur prune) et « rose » (LED prune
 // sur rose). fond = LED éteinte, texte = LED allumée.
+// point : la part du pas prise par une LED ; sur le thème rose, des LED plus pleines pour que le mot
+// se lise prune (et non mauve, mélangé au joint) sur téléphone.
 export const THEMES = {
-  nuit: { fond: '#160610', texte: C.rose, ombre: C.nuit, joint: '#070104', lueur: 0.3 },
-  rose: { fond: C.rose, texte: C.prune, ombre: C.rose, joint: '#c96a9c', lueur: 0.12 }, // no halo: dark LEDs do not glow
+  nuit: { fond: '#160610', texte: C.rose, ombre: C.nuit, joint: '#070104', lueur: 0.3, point: 0.8 },
+  rose: { fond: C.rose, texte: C.prune, ombre: C.rose, joint: '#c96a9c', lueur: 0.12, point: 0.94 }, // no halo: dark LEDs do not glow
 };
+// Pas des LED : environ 128 en largeur, au moins 4 px CSS (téléphone), au plus 8.
+export const PAS = { colonnes: 128, min: 4, max: 8 };
 
 const creerCanvas = (w, h) => {
   const c = document.createElement('canvas');
@@ -25,8 +31,8 @@ const creerCanvas = (w, h) => {
 
 export function creerPlateau(canvas, { mots, theme = 'nuit', calme = false }) {
   const T = THEMES[theme] || THEMES.nuit;
-  const pan = creerPanneau(canvas, creerCanvas, { joint: T.joint, lueur: T.lueur });
-  const formes = mots.map(motLed);
+  const pan = creerPanneau(canvas, creerCanvas, { joint: T.joint, lueur: T.lueur, pasCss: PAS, point: T.point });
+  let poses = []; // les mots posés sur la grille actuelle (mot.js)
   let actuel = 0;
   let anim = null; // { de, vers, t0, duree, sens: 'sort' | 'entre' }
   let raf = 0;
@@ -38,16 +44,13 @@ export function creerPlateau(canvas, { mots, theme = 'nuit', calme = false }) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = T.fond;
     ctx.fillRect(0, 0, pan.W, pan.H);
-    if (i !== null) {
-      const m = formes[i];
-      const { s, x, y } = cadrer(m, pan.W, pan.H);
+    if (i !== null && poses[i]) {
+      const { rects } = poses[i];
       // le halo d'abord (LED voisines à peine allumées), puis le mot
       ctx.fillStyle = T.ombre;
-      for (const r of m.runs) ctx.fillRect(x + r.x * s - 1, y + r.y * s - 1, r.n * s + 2, s + 2);
-      ctx.fillStyle = T.fond;
-      for (const r of m.runs) ctx.fillRect(x + r.x * s, y + r.y * s, r.n * s, s);
+      for (const r of rects) ctx.fillRect(r.x - 1, r.y - 1, r.w + 2, r.h + 2);
       ctx.fillStyle = T.texte;
-      for (const r of m.runs) ctx.fillRect(x + r.x * s, y + r.y * s, r.n * s, s);
+      for (const r of rects) ctx.fillRect(r.x, r.y, r.w, r.h);
     }
     const d = ctx.getImageData(0, 0, pan.W, pan.H);
     cache.set(i, d);
@@ -89,8 +92,19 @@ export function creerPlateau(canvas, { mots, theme = 'nuit', calme = false }) {
   return {
     // la boîte (px CSS) : recalcule la grille, redessine le mot actuel
     taille(w, h, dpr) {
-      if (pan.taille(w, h, dpr)) cache.clear();
+      if (pan.taille(w, h, dpr)) {
+        cache.clear();
+        poses = poser(mots, pan.W, pan.H);
+        // le canvas à la taille exacte de la grille (la boîte coupe la LED qui déborde) : pas de flou
+        canvas.style.width = `${(pan.W * pan.pas) / pan.d}px`;
+        canvas.style.height = `${(pan.H * pan.pas) / pan.d}px`;
+      }
       if (!anim) peindre(image(actuel));
+    },
+    // mesures pour les tests (WEB-038) : pas des LED et hauteur des capitales de chaque verbe, en px CSS
+    mesure() {
+      const pas = pan.pas / pan.d;
+      return { pas, caps: poses.map((p) => 7 * p.s * pas), lignes: poses.map((p) => p.lignes) };
     },
     // sortie : le mot affiché s'éteint en trame (duree ms)
     sortir(duree) {

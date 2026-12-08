@@ -15,12 +15,14 @@ interface Props {
   class?: string;
 }
 const { text, variant = "plain", class: cls } = Astro.props;
-const { runs, largeur, hauteur } = segments(text);
+// Accented capitals keep their accent (WEB-038: « BIENTÔT », not « BIENTOT »): the sign grows by the
+// accent rows above (haut) and the cedilla rows below (bas) when the text has any.
+const { runs, largeur, hauteur, haut, bas } = segments(text);
 const w = largeur + 2;
-const h = hauteur + 2;
+const h = haut + hauteur + bas + 2;
 // Lit cells as one path of horizontal runs, with one LED of margin all round.
-const d = runs.map((r) => `M${r.x + 1} ${r.y + 1}h${r.n}v1h-${r.n}z`).join("");
-const slug = text.normalize("NFD").replace(/[^a-z0-9]+/gi, "-").toLowerCase().replace(/^-|-$/g, "");
+const d = runs.map((r) => `M${r.x + 1} ${r.y + 1 + haut}h${r.n}v1h-${r.n}z`).join("");
+const slug = text.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/gi, "-").toLowerCase().replace(/^-|-$/g, "");
 const id = `led-${slug}`;
 ---
 <span class:list={["led", `led--${variant}`, cls]} style={`--cols: ${w}`} aria-hidden="true">

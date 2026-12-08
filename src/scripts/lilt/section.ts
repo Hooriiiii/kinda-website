@@ -27,11 +27,16 @@ if (root) {
 
   const box = root.querySelector<HTMLElement>("[data-lilt-box]");
   if (box) {
-    const near = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
       near.disconnect();
       import("./controleur").then((m) => m.monter(root)).catch(() => { /* the poster stays */ });
-    }, { rootMargin: "100% 0px" });
+    };
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "100% 0px" });
     near.observe(box);
+    // the native controls are reachable by Tab before the engine: focusing one loads it at once
+    box.addEventListener("focusin", load, { once: true });
   }
 }

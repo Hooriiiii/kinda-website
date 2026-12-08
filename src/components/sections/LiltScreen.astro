@@ -19,7 +19,7 @@ import { fr } from "../typo";
 import { ui } from "../ui";
 import { NOMS_MOTIFS, SATURATIONS, BOUTONS, creerEtat } from "../../scripts/lilt/etat.js";
 import { DEPART } from "../../scripts/lilt/constantes.js";
-import { seamPath, SEAM_ROWS } from "../../scripts/lilt/seuil";
+import { seamPath, SEAM_ROWS, SEAM_REST } from "../../scripts/lilt/seuil";
 
 const l = site.lilt;
 // the starting values of the real plugin, so the sliders start in sync with the window
@@ -29,10 +29,11 @@ etat.sat = DEPART.sat;
 const widths = [456, 912, 1368];
 const srcset = (ext: string) => widths.map((w) => `/lilt/mini-lilt-plugin-${w}.${ext} ${w}w`).join(", ");
 const sizes = "(min-width: 1000px) 912px, 100vw";
-// Static seams (no JS, reduced motion): a 32-cell tile repeated across, no diagonal.
+// Static seams (no JS, reduced motion): a 32-cell tile repeated across, no diagonal, at the resting
+// coverage of the scrubbed ones (a 4-5 row dither band, WEB-038).
 const TILE = 32;
-const seamTop = seamPath(TILE, SEAM_ROWS, 0.6, "top", false);
-const seamBottom = seamPath(TILE, SEAM_ROWS, 0.7, "bottom", false);
+const seamTop = seamPath(TILE, SEAM_ROWS, SEAM_REST, "top", false);
+const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
 const sliders = (["pitch", "character", "wide", "gloss", "halo"] as const).map((k) => ({
   k,
   label: BOUTONS[k].label.charAt(0) + BOUTONS[k].label.slice(1).toLowerCase(),
@@ -81,7 +82,7 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
           <img src="/lilt/mini-lilt-plugin-912.webp" alt={l.screenshotAlt} width="912" height="704" loading="lazy" decoding="async" />
         </picture>
         <canvas class="lilt-canvas" data-lilt-canvas aria-hidden="true"></canvas>
-        <div class="lilt-controls" data-lilt-controls data-semitones={ui.liltSemitones} hidden>
+        <div class="lilt-controls" data-lilt-controls data-semitones={ui.liltSemitones}>
           {sliders.map((s) => (
             <label>
               <span lang="en">{s.label}</span>
@@ -217,16 +218,16 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
     align-items: center;
     gap: var(--s-4);
     text-align: center;
-    max-width: var(--measure);
   }
-  .lilt-body { color: var(--ink); text-wrap: pretty; }
-  .lilt-hint { font: var(--t-legende); color: var(--ink-muted); max-width: 40ch; }
+  /* the measure on the text itself, in its own em (WEB-038) */
+  .lilt-body { color: var(--ink); max-width: var(--measure); text-wrap: pretty; }
+  .lilt-hint { font: var(--t-legende); color: var(--ink-muted); max-width: 40ch; text-wrap: balance; }
   :global(html:not(.js)) .lilt-hint:not(.lilt-nojs) { display: none; }
 
   .lilt-fenetre { display: flex; justify-content: center; width: 100%; }
   @media (max-width: 809px) {
-    /* the window may use the whole width on phones */
-    .lilt-corps { padding-inline: var(--s-2); }
+    /* the page's side margins for the text; only the plugin window bleeds, to 8 px from the edges */
+    .lilt-fenetre { width: calc(100% + 2 * (var(--pad-x) - var(--s-2))); margin-inline: calc(var(--s-2) - var(--pad-x)); }
   }
 
   /* ---- the plugin window (its width is set by the script: an integer device-pixel scale) ---- */
@@ -264,7 +265,10 @@ const textes = JSON.stringify({ eyebrow: l.eyebrow, title: l.title, tag: l.tag }
     height: clamp(2.75rem, 4vw, 3.75rem);
   }
 
-  /* real controls for keyboard and screen readers; their focus shows on the panel */
+  /* real controls for keyboard and screen readers, reachable by Tab from the start (before the
+     engine loads, the poster shows); their focus shows on the panel. Without JS they do nothing,
+     so they are not there. */
+  :global(html:not(.js)) .lilt-controls { display: none; }
   .lilt-controls label, .lilt-controls input, .lilt-controls select {
     position: absolute;
     width: 1px;

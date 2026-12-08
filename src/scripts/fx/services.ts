@@ -17,7 +17,17 @@ import { onScrollFrame, scrollToY, reducedMotion } from "../lib";
 const EXIT = 180;
 const ENTER = 320;
 
-type Ecran = { taille(w: number, h: number, dpr: number): void; sortir(d: number): void; entrer(i: number, d: number): void; figer(): void };
+type Ecran = {
+  taille(w: number, h: number, dpr: number): void;
+  sortir(d: number): void;
+  entrer(i: number, d: number): void;
+  figer(): void;
+  mesure(): { pas: number; caps: number[]; lignes: number[] };
+};
+// Phone / tablet: a bandeau fades out as its top slides under the sticky screen (fully gone 32 px
+// under it), so no half-read card or empty rose-50 strip shows under the screen (WEB-038).
+const FADE_FROM = 8;
+const FADE_TO = -32;
 
 const root = document.querySelector<HTMLElement>("[data-plateau]");
 if (root) {
@@ -39,7 +49,7 @@ if (root) {
   const commit = (i: number) => {
     shown = i;
     screen.dataset.index = String(i);
-    leds.forEach((l, k) => l.classList.toggle("is-on", k === i));
+    leds.forEach((l) => l.classList.toggle("is-on", Number(l.dataset.led) === i));
     tiers.forEach((t, k) => {
       t.classList.remove("is-off");
       t.classList.toggle("is-on", k === i);
@@ -84,11 +94,17 @@ if (root) {
       const bar = parseFloat(getComputedStyle(sticky).top) || 0;
       sticky.classList.toggle("is-stuck", mr.top <= bar + 0.5 && root.getBoundingClientRect().bottom > mr.bottom);
       let i = 0;
-      tiers.forEach((t, k) => { if (t.getBoundingClientRect().top <= line) i = k; });
+      tiers.forEach((t, k) => {
+        const top = t.getBoundingClientRect().top;
+        if (top <= line) i = k;
+        const o = Math.max(0, Math.min(1, (top - mr.bottom - FADE_TO) / (FADE_FROM - FADE_TO)));
+        t.style.opacity = o >= 1 ? "" : o.toFixed(3);
+      });
       request(i);
     }
   });
   pin.addEventListener("change", () => {
+    if (pin.matches) tiers.forEach((t) => { t.style.opacity = ""; });
     window.clearTimeout(exiting);
     exiting = 0;
     commit(target);
@@ -113,7 +129,12 @@ if (root) {
     const theme = section.dataset.ecranTheme || "nuit";
     const size = () => {
       const r = screen.getBoundingClientRect();
-      ecran?.taille(r.width, r.height, window.devicePixelRatio || 1);
+      if (!ecran) return;
+      ecran.taille(r.width, r.height, window.devicePixelRatio || 1);
+      // read by tests/web-038-checks.mjs: LED pitch and cap height of each verb, CSS px
+      const m = ecran.mesure();
+      screen.dataset.ledPas = String(m.pas);
+      screen.dataset.ledCaps = m.caps.join(",");
     };
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
