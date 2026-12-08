@@ -608,9 +608,9 @@
   - 2026-12-08 lead: verified and merged; Théo picks rose or nuit.
 
 ### WEB-038 Polish lot from the 2026-12-08b audits (no Théo decision needed)
-- status: proposed
+- status: claimed
 - role: web-design-engineer (+ web-content for typography)
-- claim: none
+- claim: web-design-engineer run WEB-038 (tree: worktree) + web-content run WEB-038-typo (tree: worktree), 2026-12-08
 - mission: MSN-03
 - gate: G4
 - depends: none
@@ -626,3 +626,4 @@
 - evidence: design/audit-2026-12-08b/{salome-ux,hugo-ui,nora-content,arthur-charte}.md
 - history:
   - 2026-12-08 lead: created from the four audits (Théo: « lance une équipe de sous-agent en design UX-UI, content managment, design, repect de la charte », 2026-12-08).
+  - 2026-12-08 lead: Théo: « go pour le lot de finitions » (2026-12-08). Split: content typography in site.json/projects by web-content; the rest by web-design-engineer.
