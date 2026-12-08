@@ -467,7 +467,7 @@
   - 2026-12-08 lead: verified (build, greps); waiting for Théo's verdict on the lines.
 
 ### WEB-030 Lilt section in pixel mode with the interactive mockup
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer, 2026-12-08, tree: worktree
 - mission: MSN-03
@@ -477,9 +477,11 @@
 - ask: feel of the pixel section and the clickable mockup
 - done when:
   - the section renders as an LED/pixel screen (engine from kinda-ecran / kinda-mini-motion), shows a current screenshot of the plugin and the v2-n3 mockup clickable in the page (no mic request, no external font or CDN), reduced-motion and no-JS fallbacks; Lighthouse mobile perf ≥ 90, LCP < 2.5 s
-- evidence: none
+- evidence: 7b102ad merged (1834e82). Engineer: dist check 8/8 (5 FAIL before), Lighthouse mobile 100/100 LCP 1.4 s TBT 50 ms, worker 30 fps, main thread 0.16 ms/frame, 0 third-party, no getUserMedia. Lead re-run: build OK, #lilt present, e2e PASS except 'targets >= 24px' on the 6 visually-hidden native controls (test false positive, see WEB-034); screenshot reviewed
 - history:
   - 2026-12-08 lead: created from Théo's feedback (« adopte le motion […] du plugin », « mets la maquette HTML […] interactive », « toute la partie mini lilt en mode pixel »).
+  - 2026-12-08 web-design-engineer: LiltScreen live (worker, boot, autopilot, seams, LED signs, accessible controls, poster).
+  - 2026-12-08 lead: merged and verified; pixel font lacks accents (« BIENTOT »); Théo to judge boot bounce, Stutter ON, LED title plate.
 
 ### WEB-031 UI/UX audit by three specialists (art direction, UX/a11y, motion and craft)
 - status: done
@@ -530,3 +532,18 @@
 - evidence: none
 - history:
   - 2026-12-08 lead: created from WEB-032 proposals.
+
+### WEB-034 Clean-up after WEB-030: images, dead CSS, accents, target-size test
+- status: proposed
+- role: web-content + web-design-engineer + web-qa
+- claim: none
+- mission: MSN-03
+- gate: G5
+- depends: WEB-030
+- theo: none
+- ask: none
+- done when:
+  - kinda-mini.md images point to /lilt/mini-lilt-*; no /kinda/kinda-mini-* left; no .mini- selector in global.css; site.ui.liltSemitones exists; pixel font renders É/Ô/À; redesign-e2e target-size check skips visually-hidden controls and passes
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from WEB-030 report and lead verification.

@@ -24,3 +24,4 @@
 - 2026-12-08 MSN-03 opened from Théo's 6/10 feedback; WEB-029 copy done and verified; WEB-031 three auditors running.
 - 2026-12-08 WEB-031 done (Margaux 6.5, Yann 6, Inès 5.5); WEB-029 naming Mini Lilt/Kinda Lilt verified; Notion naming line added (Plugins & outils créatifs) at Théo's request; WEB-030 and WEB-032 launched in worktrees.
 - 2026-12-08 WEB-032 merged (fa6accb) and verified by lead (build, e2e all PASS); waiting for Théo's feel verdict.
+- 2026-12-08 WEB-030 merged (1834e82) and verified by lead; MSN-03 build items waiting for Théo's feel verdict.
