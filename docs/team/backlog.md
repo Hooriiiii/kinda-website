@@ -467,9 +467,9 @@
   - 2026-12-08 lead: verified (build, greps); waiting for Théo's verdict on the lines.
 
 ### WEB-030 Lilt section in pixel mode with the interactive mockup
-- status: ready
+- status: claimed
 - role: web-design-engineer
-- claim: none
+- claim: web-design-engineer, 2026-12-08, tree: worktree
 - mission: MSN-03
 - gate: G4
 - depends: WEB-029
@@ -482,7 +482,7 @@
   - 2026-12-08 lead: created from Théo's feedback (« adopte le motion […] du plugin », « mets la maquette HTML […] interactive », « toute la partie mini lilt en mode pixel »).
 
 ### WEB-031 UI/UX audit by three specialists (art direction, UX/a11y, motion and craft)
-- status: claimed
+- status: done
 - role: ad-hoc reviewers (general-purpose, read-only)
 - claim: 3 auditors, 2026-12-08
 - mission: MSN-03
@@ -492,6 +492,23 @@
 - ask: which findings to apply
 - done when:
   - three independent reports in design/audit-2026-12-08/, each with charter compliance, ranked findings with file:line and screenshot evidence
-- evidence: none
+- evidence: design/audit-2026-12-08/{margaux,yann,ines}.md (6.5, 6, 5.5 /10) + screenshots; lead checked files exist
 - history:
   - 2026-12-08 lead: created from Théo's request (sous-agents UI/UX, personnalités et expertises différentes).
+  - 2026-12-08 lead: three reports received and checked; structural proposals (section order, merged today/tomorrow, team block, routed contact) go to Théo; non-structural fixes become WEB-032.
+
+
+### WEB-032 Visual and motion polish from the audits (non-structural)
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer (2nd), 2026-12-08, tree: worktree
+- mission: MSN-03
+- gate: G4
+- depends: WEB-031
+- theo: decide
+- ask: feel after polish
+- done when:
+  - section titles one hierarchy; surlignage as a low marker stroke, at most 3 on the page, drawn in sequence; hairlines in palette; reveals one-shot with no lingering blur; switcher crossfade without ghosting; smooth anchor scroll; rem type tokens; axe 0, Lighthouse mobile perf >= 95
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from Margaux 1-5, Inès 1-4, Yann (rem tokens, focus follows switcher).
