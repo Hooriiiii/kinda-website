@@ -66,15 +66,15 @@
       "alt": "Logo Kinda Plugin en LED"
     },
     {
-      "project": "Kinda Mini",
-      "award": "La gamme gratuite : le premier plugin travaille la voix",
+      "project": "Lilt",
+      "award": "Le premier plugin de Kinda Mini, notre gamme gratuite : il travaille la voix",
       "year": "BIENTÔT",
       "cover": "/kinda/kinda-mini.png",
-      "alt": "Interface de Kinda Mini, lumières roses sur fond nuit"
+      "alt": "Interface de Lilt, boutons roses sur fond nuit"
     },
     {
       "project": "Kinda News",
-      "award": "L'actu électro et festivals en France, prise à la source",
+      "award": "L'actu électro et festivals, prise à la source. Le cap : devenir un média majeur de la musique électronique",
       "year": "AUJOURD'HUI",
       "cover": "/kinda/news.png",
       "alt": "Logo Kinda News"
@@ -87,8 +87,8 @@
       "alt": "Interface d'un plugin Kinda Plugin en rose pâle"
     },
     {
-      "project": "Le fauteuil rose",
-      "award": "L'interview filmée de Kinda News, où l'invité choisit le suivant",
+      "project": "Interviews et nouveaux formats",
+      "award": "Kinda News donne la parole aux grands noms, et une vraie place à ceux qui arrivent",
       "year": "DEMAIN",
       "cover": "/kinda/licorne.png",
       "alt": "La licorne KINDA"
@@ -131,12 +131,12 @@
       "alt": ""
     }
   ],
-  "ticker": "KINDA PLUGIN · KINDA MINI · KINDA NEWS · POUR CEUX QUI ÉMERGENT · DEPUIS LA BRETAGNE · ",
+  "ticker": "KINDA PLUGIN · LILT · KINDA NEWS · POUR CEUX QUI ÉMERGENT · DEPUIS LA BRETAGNE · ",
   "services": [
     {
       "name": "Créer",
       "image": "/kinda/kinda-mini.png",
-      "alt": "Interface de Kinda Mini",
+      "alt": "Interface de Lilt, le plugin vocal",
       "captions": [
         "Kinda Plugin · aujourd'hui",
         "Des raccourcis créatifs",
@@ -151,7 +151,7 @@
       "captions": [
         "Kinda News · aujourd'hui",
         "Toute la scène électro française",
-        "Une place pour ceux qui arrivent"
+        "Les grands noms, et ceux qui arrivent"
       ],
       "wall": "Le mur médiatique"
     },
@@ -195,7 +195,7 @@
     "images": [
       {
         "src": "/kinda/kinda-mini.png",
-        "alt": "Interface de Kinda Mini"
+        "alt": "Interface de Lilt, le plugin vocal"
       },
       {
         "src": "/kinda/plugin-led.png",
@@ -227,7 +227,7 @@
       },
       {
         "src": "/kinda/kinda-mini.png",
-        "alt": "Interface de Kinda Mini"
+        "alt": "Interface de Lilt, le plugin vocal"
       },
       {
         "src": "/kinda/news.png",
@@ -262,7 +262,7 @@
     },
     {
       "q": "Je suis un artiste qui émerge, comment me faire connaître ?",
-      "a": "Écris-nous avec un lien vers ta musique. Faire une place aux artistes qui arrivent, c'est la raison d'être de Kinda News."
+      "a": "Écris-nous avec un lien vers ta musique. Kinda News veut devenir un média majeur de la musique électronique, et s'en servir pour faire une place aux artistes qui arrivent, à côté des grands noms."
     }
   ],
   "contact": {
@@ -277,7 +277,7 @@
     },
     "projects": {
       "kinda-plugin": "Kinda Plugin · plugins audio qui ont du caractère",
-      "kinda-mini": "Kinda Mini · plugin vocal gratuit, VST3 et AU (macOS)",
+      "kinda-mini": "Lilt · plugin vocal gratuit Kinda Mini, VST3 et AU (macOS)",
       "kinda-news": "Kinda News · actu électro et festivals en France",
       "kinda": "KINDA · la maison des artistes électro qui émergent"
     },
@@ -289,7 +289,7 @@
     "branchesHeading": "Cinq murs, une branche pour chacun",
     "roadmapHeading": "Ce qui existe déjà, ce qui arrive",
     "faqHeading": "Ce qu'on nous demande",
-    "miniTag": "Plugin gratuit · bientôt",
+    "miniTag": "Kinda Mini · gratuit",
     "sourcePrefix": "Source :",
     "heroSecondary": "Voir la vision",
     "contactCta": "Écrire à KINDA",
@@ -316,6 +316,16 @@
       "open": "Ouvrir le menu",
       "close": "Fermer le menu"
     }
+  },
+  "lilt": {
+    "eyebrow": "Plugin vocal gratuit",
+    "title": "Lilt",
+    "text": "Le premier plugin de Kinda Mini, notre gamme gratuite. Tu poses une voix : Pitch la monte, Gloss la colore, Halo l'entoure, Wide l'élargit, Stutter la découpe en rythme.",
+    "tag": "Kinda Mini · gratuit · bientôt",
+    "hint": "Touche les réglages : ce sont ceux du plugin.",
+    "screenshotAlt": "Interface de Lilt : boutons roses Pitch, Gloss, Halo et Stutter sur fond nuit",
+    "mockupLabel": "Interface de Lilt à manipuler : Pitch, Gloss, Halo, Wide et Stutter",
+    "noJs": "Sans JavaScript, voici l'interface de Lilt en image."
   },
   "ring": [
     "/kinda/kinda-mini.png",

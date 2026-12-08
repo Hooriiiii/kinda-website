@@ -447,3 +447,51 @@
 - evidence: none
 - history:
   - 2026-12-07 lead: created from WEB-026.
+
+### WEB-029 Copy: Kinda News ambition and interviews; Kinda Mini plugin renamed Lilt
+- status: waiting-theo
+- role: web-content
+- claim: web-content, 2026-12-08, tree: main
+- mission: MSN-03
+- gate: G4
+- depends: none
+- theo: decide
+- ask: approve the Kinda News sentence and the Lilt naming on the page
+- done when:
+  - 0 occurrence of "fauteuil" in src/; Kinda News says interviews + other formats, the ambition (a major electronic-music media) and the place given to young artists next to known names
+  - the vocal plugin is named Lilt (DAW name "Lilt Mini", range Kinda Mini, free, « Bientôt ») everywhere in src/; keys for the Lilt section exist in site.json
+- evidence: grep fauteuil in src = 0; Lilt in all visible copy; `lilt` key (8 fields); npm run build OK (lead re-run 2026-12-08)
+- history:
+  - 2026-12-08 lead: created from Théo's feedback (« le fauteuil rose, ça s'appellera pas comme ça […] juste des interviews »; « le nouveau nom de ce plugin […] mini lilt »).
+  - 2026-12-08 web-content: copy done; Lilt title A/B/C for Théo; screenshot still shows the old header.
+  - 2026-12-08 lead: verified (build, greps); waiting for Théo's verdict on the lines.
+
+### WEB-030 Lilt section in pixel mode with the interactive mockup
+- status: ready
+- role: web-design-engineer
+- claim: none
+- mission: MSN-03
+- gate: G4
+- depends: WEB-029
+- theo: decide
+- ask: feel of the pixel section and the clickable mockup
+- done when:
+  - the section renders as an LED/pixel screen (engine from kinda-ecran / kinda-mini-motion), shows a current screenshot of the plugin and the v2-n3 mockup clickable in the page (no mic request, no external font or CDN), reduced-motion and no-JS fallbacks; Lighthouse mobile perf ≥ 90, LCP < 2.5 s
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from Théo's feedback (« adopte le motion […] du plugin », « mets la maquette HTML […] interactive », « toute la partie mini lilt en mode pixel »).
+
+### WEB-031 UI/UX audit by three specialists (art direction, UX/a11y, motion and craft)
+- status: claimed
+- role: ad-hoc reviewers (general-purpose, read-only)
+- claim: 3 auditors, 2026-12-08
+- mission: MSN-03
+- gate: G4
+- depends: none
+- theo: decide
+- ask: which findings to apply
+- done when:
+  - three independent reports in design/audit-2026-12-08/, each with charter compliance, ranked findings with file:line and screenshot evidence
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from Théo's request (sous-agents UI/UX, personnalités et expertises différentes).
