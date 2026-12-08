@@ -32,3 +32,4 @@
 - 2026-12-08 lead: WEB-037 verified and merged; waiting Théo (rose vs nuit screen).
 - 2026-12-08 lead: 4 audits (Salomé UX 6, Hugo UI 6.8, Nora content 7, Arthur charter 7) in design/audit-2026-12-08b/. WEB-038 polish lot proposed; decisions listed for Théo.
 - 2026-12-08 lead: WEB-038 verified and merged; waiting Théo's look.
+- 2026-12-08 lead: Théo: pixels reserved for Kinda Plugin. WEB-039 claimed (plateau without LEDs; Lilt block full-height pixel motion with pixelated plugin).

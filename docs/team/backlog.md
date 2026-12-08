@@ -628,3 +628,21 @@
   - 2026-12-08 lead: created from the four audits (Théo: « lance une équipe de sous-agent en design UX-UI, content managment, design, repect de la charte », 2026-12-08).
   - 2026-12-08 lead: Théo: « go pour le lot de finitions » (2026-12-08). Split: content typography in site.json/projects by web-content; the rest by web-design-engineer.
   - 2026-12-08 lead: both parts verified and merged; Théo to look (phone plateau verbs 28 px caps; programme highlight without rose-50 row). Next: ui.skipLink and Lilt hint keys to site.json (web-content).
+
+### WEB-039 Pixels only for Kinda Plugin: plateau without LEDs; Kinda Plugin block as a full-height pixel motion screen with the pixelated plugin inside
+- status: claimed
+- role: web-design-engineer (+ web-content for the scene copy)
+- claim: web-design-engineer run WEB-039 (tree: worktree) + web-content run WEB-039-copy (main, uncommitted), 2026-12-08
+- mission: MSN-03
+- gate: G4
+- depends: WEB-038
+- theo: listen — ask: does the plateau stay cool without pixels, and does the pixel block present Kinda Plugin well?
+- ask: none
+- done when:
+  - no LED/pixel drawing outside #lilt (plateau screen replaced by a non-pixel graphic idea, keeps one index sync and the WEB-037 checks)
+  - #lilt is one LED screen whose scenes fill the whole block height: name, features, Kinda Mini = free range, Kinda + plugin name = paid version later, goal = accessible tools for young artists; the plugin appears in the same LED grid, pixelated like the original mockup render; clicking it (or Enter) dissolves it to the next scene
+  - all scene text also in HTML for screen readers; reduced motion and no-JS readable; no sound, no mic, no third-party
+  - build, e2e 375/768/1440, axe 0, Lighthouse mobile >= 95
+- evidence: none
+- history:
+  - 2026-12-08 lead: created from Théo's words (2026-12-08): « les pixels sont réservés à kinda plugin … trouver une autre idée … rester sur quelque chose de graphiquement cool » ; « que tout soit pixelisé en mode animé, comme dans … kinda-ecran … sur toute la hauteur du bloc … que le plugin apparaisse aussi entre ces motions … pixelisé comme sur le rendu de base … que je puisse cliquer dessus et qu'il disparaisse pour laisser place à d'autres animations … explique la gamme kinda mini … version payante … outils accessibles pour les jeunes artistes ». Open: the name « Kinda Plugin » itself (Théo unsure).
