@@ -2,23 +2,29 @@
 // Aujourd'hui / Demain (#ou-on-va), on pale. Each row carries an Étiquette
 // (word + style, never colour alone): filled for a product status that is
 // live or announced (aujourd'hui, bientôt, the same filled « Bientôt » as the
-// Kinda Mini band), outline for demain. The row gap tightens on hover / focus (CSS).
+// Kinda Mini band), outline for demain. Étiquettes are shown in sentence case as in
+// the brandboard, whatever the case in site.json. Hover (wide, fine pointer): the text
+// column nudges 6 px and a prune rule draws under the row (CSS; no layout animation).
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
 import { ui } from "../ui";
 const isStatus = (y: string) => /aujourd|bient/i.test(y);
+const sentence = (y: string) => {
+  const t = y.trim().toLocaleLowerCase("fr");
+  return t.charAt(0).toLocaleUpperCase("fr") + t.slice(1);
+};
 ---
 <section id="ou-on-va" class="section" data-surface="pale" aria-labelledby="ou-on-va-title">
   <div class="container roadmap-grid">
-    <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text={ui.roadmapHeading} mark={["on va"]} />
+    <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text={ui.roadmapHeading} />
     <ul class="roadmap-rows">
       {site.awards.map((r) => (
         <li class="roadmap-row">
-          <p><span class:list={["etiquette", { "etiquette--fill": isStatus(r.year) }]}>{r.year}</span></p>
-          <div>
-            <h3 class="h3 roadmap-name">{r.project}</h3>
-            <p class="body roadmap-text">{fr(r.award)}</p>
+          <p class="roadmap-tag"><span class:list={["etiquette", { "etiquette--fill": isStatus(r.year) }]}>{sentence(r.year)}</span></p>
+          <div class="roadmap-body">
+            <h3 class="h2 roadmap-name">{r.project}</h3>
+            <p class="legende roadmap-text">{fr(r.award)}</p>
           </div>
         </li>
       ))}

@@ -1,10 +1,11 @@
 /* KINDA vitrine. Tokens from the Figma brandboard (design/brand/brand-figma.md),
-   layout from design/redesign-spec.md. Base: Elias Vent template (MIT). */
+   layout from design/redesign-spec.md, polish from design/audit-2026-12-08 (WEB-032).
+   Base: Elias Vent template (MIT). */
 :root {
   /* Charter primitives (Figma « KINDA · Couleurs ») */
   --rose-50: #fff7fa;   /* content backgrounds; text/logo on rose */
   --rose-100: #fedcec;  /* secondary backgrounds */
-  --rose-500: #fd8bc3;  /* impact flats, surlignage, signs. NEVER text */
+  --rose-500: #fd8bc3;  /* impact flats, surlignage, signs (rules). NEVER text */
   --rose-700: #d6438b;  /* ordinals >= 24px on pale only */
   --prune-900: #3a0f26; /* all text */
   --prune-950: #2a0a1b; /* the single night block */
@@ -15,57 +16,72 @@
   --ink: var(--prune-900);
   --ink-muted: var(--mauve-500);
   --mark: var(--rose-500);
-  --line: rgba(58, 15, 38, 0.14);
+  --line: var(--rose-500); /* rules are signs: rose-500 on pale/soft, rose-50 on rose */
   --focus: var(--prune-900);
   --btn-bg: var(--prune-900);
   --btn-ink: var(--rose-50);
 
-  /* Type: Archivo Narrow, KINDA/* styles, Regular unless stated; fluid 375 -> 1440 px */
+  /* Type: Archivo Narrow, KINDA/* styles, Regular unless stated.
+     Fluid 375 -> 1440 px, in rem so a larger default font size enlarges the text. */
   --font: "Archivo Narrow", "Arial Narrow", sans-serif;
-  --t-chiffre: 400 clamp(72px, 51.5px + 5.446vw, 130px) / 1.05 var(--font);
-  --t-display: 400 clamp(48px, 33.9px + 3.756vw, 88px) / 1.09 var(--font);
-  --t-h1: 400 clamp(40px, 28.7px + 3.005vw, 72px) / 1.11 var(--font);
-  --t-h2: 400 clamp(30px, 24.4px + 1.502vw, 46px) / 1.22 var(--font);
-  --t-ui-l: 400 clamp(26px, 21.1px + 1.315vw, 40px) / 1.15 var(--font);
-  --t-corps: 400 clamp(20px, 16.5px + 0.939vw, 30px) / 1.33 var(--font);
-  --t-legende: 400 clamp(18px, 15.9px + 0.563vw, 24px) / 1.33 var(--font);
-  --t-body: 400 18px / 1.55 var(--font); /* DERIVED, not a Figma style: Tiphaine to confirm */
-  --t-ui-acc: 600 15px / 1.33 var(--font);
-  --t-ui-cap: 400 13px / 1.38 var(--font);
-  --t-label: 500 12px / 1.33 var(--font);
+  --t-chiffre: 400 clamp(4.5rem, 3.219rem + 5.446vw, 8.125rem) / 1.05 var(--font);   /* Chiffre 130/136 */
+  --t-display: 400 clamp(3rem, 2.119rem + 3.756vw, 5.5rem) / 1.09 var(--font);       /* Display 88/96 */
+  --t-h1: 400 clamp(2.5rem, 1.794rem + 3.005vw, 4.5rem) / 1.11 var(--font);          /* H1 72/80 */
+  --t-h2: 400 clamp(1.875rem, 1.525rem + 1.502vw, 2.875rem) / 1.22 var(--font);      /* H2 46/56 */
+  --t-ui-l: 400 clamp(1.625rem, 1.319rem + 1.315vw, 2.5rem) / 1.15 var(--font);      /* Console L 40/46 */
+  --t-corps: 400 clamp(1.25rem, 1.031rem + 0.939vw, 1.875rem) / 1.33 var(--font);    /* Corps 30/40 */
+  --t-legende: 400 clamp(1.125rem, 0.9938rem + 0.563vw, 1.5rem) / 1.33 var(--font);  /* Légende 24/32 */
+  --t-ui-s: 600 1.125rem / 1.333 var(--font);    /* Console S SemiBold 18/24 */
+  --t-nav: 400 1.125rem / 1.333 var(--font);     /* Console S size, Regular (nav) */
+  --t-body: 400 1.125rem / 1.55 var(--font);     /* Console S size, Regular, reading leading. Tiphaine to confirm a Web Corps style */
+  --t-ui-acc: 600 0.9375rem / 1.33 var(--font);  /* Console accent SemiBold 15/20 */
+  --t-ui-cap: 400 0.8125rem / 1.38 var(--font);  /* Console légende 13/18 */
+  --t-label: 500 0.75rem / 1.33 var(--font);     /* Console libellé Medium 12/16 */
   --tr-chiffre: -0.03em;
   --tr-display: -0.03em;
   --tr-h1: -0.03em;
   --tr-h2: -0.015em;
   --tr-corps: -0.01em;
-  --tr-label: 0.05em;
+  --tr-label: 0.05em; /* = +0.6 px at 12 px (libellé) */
 
-  /* Space, radius, motion */
+  /* Space, radius */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
   --space-section: clamp(72px, 48px + 6.4vw, 144px);
   --radius-card: 8px;
   --radius-pill: 999px;
   --border: 1.5px;
+  --hairline: 1px;
   --bar-h: 64px;
   --pad-x: 48px;
   --gutter: 32px;
   --measure: 62ch;
+  --etiquette-h: 28px;
+
+  /* Motion (design/audit-2026-12-08/ines.md) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.44, 0, 0.56, 1);
   --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-reveal: cubic-bezier(0.2, 0.7, 0.1, 1);  /* one-shot reveals */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);   /* things that arrive and plant */
+  --ease-pen: cubic-bezier(0.6, 0, 0.2, 1);       /* the surlignage stroke */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);        /* things that leave */
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1); /* star pop */
+  --ease-panel: cubic-bezier(0.7, 0, 0.2, 1);     /* phone menu */
+  --dur-word: 0.55s;
+  --dur-block: 0.7s;
+  --dur-mark: 0.42s;
+  --stagger-word: 22ms;
 }
 @media (max-width: 1199px) { :root { --pad-x: 32px; --gutter: 24px; } }
-@media (max-width: 809px) {
-  :root { --t-body: 400 17px / 1.55 var(--font); --pad-x: 20px; --gutter: 16px; --bar-h: 56px; }
-}
+@media (max-width: 809px) { :root { --pad-x: 20px; --gutter: 16px; --bar-h: 56px; } }
 
-[data-surface="pale"] { --bg: var(--rose-50); --ink: var(--prune-900); --ink-muted: var(--mauve-500); --mark: var(--rose-500); }
-[data-surface="soft"] { --bg: var(--rose-100); --ink: var(--prune-900); --ink-muted: var(--mauve-500); --mark: var(--rose-500); }
-[data-surface="rose"] { --bg: var(--rose-500); --ink: var(--prune-900); --ink-muted: var(--prune-900); --mark: var(--rose-50); --btn-bg: var(--prune-900); --btn-ink: var(--rose-50); }
+[data-surface="pale"] { --bg: var(--rose-50); --ink: var(--prune-900); --ink-muted: var(--mauve-500); --mark: var(--rose-500); --line: var(--rose-500); }
+[data-surface="soft"] { --bg: var(--rose-100); --ink: var(--prune-900); --ink-muted: var(--mauve-500); --mark: var(--rose-500); --line: var(--rose-500); }
+[data-surface="rose"] { --bg: var(--rose-500); --ink: var(--prune-900); --ink-muted: var(--prune-900); --mark: var(--rose-50); --line: var(--rose-50); --btn-bg: var(--prune-900); --btn-ink: var(--rose-50); }
 [data-surface="night"] {
   --bg: var(--prune-950); --ink: var(--rose-50); --ink-muted: var(--rose-100); --mark: var(--rose-500);
-  --line: rgba(254, 220, 236, 0.14); --focus: var(--rose-500);
+  --line: var(--mauve-500); --focus: var(--rose-500);
 }
 [data-surface] { background: var(--bg); color: var(--ink); }
 
@@ -103,14 +119,15 @@ section[id], [id="top"] { scroll-margin-top: var(--bar-h); }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* ---------- Type mapping ---------- */
+/* ---------- Type mapping: section titles .h1, items .h2, leads .corps ---------- */
 .display { font: var(--t-display); letter-spacing: var(--tr-display); color: var(--ink); }
 .h1 { font: var(--t-h1); letter-spacing: var(--tr-h1); color: var(--ink); }
 .h2 { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--ink); }
-.h3 { font: var(--t-ui-l); letter-spacing: var(--tr-h2); color: var(--ink); }
+.h3 { font: var(--t-ui-l); letter-spacing: var(--tr-corps); color: var(--ink); }
 .corps { font: var(--t-corps); letter-spacing: var(--tr-corps); }
+.legende { font: var(--t-legende); }
 .body { font: var(--t-body); }
-.label { font: var(--t-label); letter-spacing: var(--tr-label); text-transform: uppercase; }
+.label { font: var(--t-label); letter-spacing: var(--tr-label); }
 .balance { text-wrap: balance; }
 .nowrap { white-space: nowrap; }
 .logo-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -124,34 +141,35 @@ section[id], [id="top"] { scroll-margin-top: var(--bar-h); }
 .section { padding-block: var(--space-section); position: relative; }
 
 /* ---------- Brand components ---------- */
-/* Texte / Surlignage: the KINDA signature. Drawn once (scripts/fx/surlignage.ts). */
+/* Texte / Surlignage: the KINDA signature, at most three on the page.
+   A flat bar hung from about the x-height to just under the baseline, overhanging
+   into the margin so the word stays on the grid (Figma: square ends, no tilt).
+   Drawn once like a marker stroke (clip-path, scripts/fx/surlignage.ts). */
 mark.surlignage {
   background: none;
   color: inherit;
   position: relative;
   isolation: isolate;
-  padding: 0 0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  padding: 0;
+  white-space: nowrap;
 }
 mark.surlignage::before {
   content: "";
   position: absolute;
-  inset: 0.14em -0.04em 0.06em;
+  inset: 0.5em -0.08em 0.16em;
   background: var(--mark);
   z-index: -1;
-  transform-origin: left center;
-  transform: scaleX(var(--drawn, 1));
-  transition: transform 0.6s var(--ease-out);
+  clip-path: inset(0 var(--undrawn, 0%) 0 0);
+  transition: clip-path var(--dur-mark) var(--ease-pen);
 }
-.js mark.surlignage:not(.is-drawn) { --drawn: 0; }
+.js mark.surlignage:not(.is-drawn) { --undrawn: 100%; }
 
-/* Élément / Étiquette */
+/* Élément / Étiquette: sentence case, as in the brandboard */
 .etiquette {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 var(--s-3);
-  font: var(--t-label); letter-spacing: var(--tr-label); text-transform: uppercase;
+  display: inline-flex; align-items: center; height: var(--etiquette-h); padding: 0 var(--s-3);
+  font: var(--t-label); letter-spacing: var(--tr-label);
   border-radius: var(--radius-pill); border: var(--border) solid var(--rose-500);
-  color: var(--ink); white-space: nowrap;
+  color: var(--ink); white-space: nowrap; text-decoration: none;
 }
 .etiquette--fill { background: var(--rose-500); color: var(--prune-900); }
 [data-surface="night"] .etiquette--fill { color: var(--prune-950); }
@@ -161,67 +179,129 @@ mark.surlignage::before {
 /* Bloc / Carte */
 .carte--pleine { background: var(--rose-500); color: var(--prune-900); border-radius: var(--radius-card); padding: var(--s-6); }
 
-/* Buttons (pills) */
+/* Buttons (pills). The background never changes; the label underline draws
+   from the left and retracts to the right, the arrow nudges, a press dips. */
 .btn {
   display: inline-flex; align-items: center; gap: var(--s-3);
-  min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill);
+  min-height: 52px; padding: 0 var(--s-6); border-radius: var(--radius-pill);
   background: var(--btn-bg); color: var(--btn-ink);
   border: var(--border) solid var(--btn-bg);
-  font: var(--t-ui-acc); font-size: 17px; text-decoration: none; cursor: pointer;
+  font: var(--t-ui-s); text-decoration: none; cursor: pointer;
+  transition: scale 0.25s var(--ease-back);
 }
+.btn:active { scale: 0.97; transition-duration: 0.08s; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn--sm { min-height: 44px; padding: 0 var(--s-5); font-size: 15px; }
-.btn-arrow { display: inline-block; transition: transform 0.3s var(--ease-out); }
+.btn--sm { min-height: 44px; padding: 0 var(--s-5); font: var(--t-ui-acc); }
+.btn-label {
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.3s var(--ease-pen);
+}
+.btn-arrow { display: inline-block; transition: translate 0.3s var(--ease-settle); }
+.btn:focus-visible .btn-label { background-position: 0 100%; background-size: 100% 1px; }
+.btn:focus-visible .btn-arrow { translate: 4px 0; }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover .btn-label { text-decoration: underline; text-underline-offset: 4px; }
-  .btn:hover .btn-arrow { transform: translateX(4px); }
+  .btn:hover .btn-label { background-position: 0 100%; background-size: 100% 1px; }
+  .btn:hover .btn-arrow { translate: 4px 0; }
 }
 .text-link { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .text-link:hover { text-decoration-thickness: 2px; }
 
-.star { position: absolute; display: block; color: var(--rose-50); pointer-events: none; }
+/* Élément / Étoile: two sizes (24, 44), small tilts, at most three per rose block.
+   A slow sway; with scroll-driven animations, a little depth on scroll. */
+.star {
+  position: absolute; display: block; color: var(--rose-50); pointer-events: none;
+  animation: star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both;
+}
 .star svg { width: 100%; height: 100%; }
+@keyframes star-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes star-pop { from { scale: 0; } }
+@keyframes star-depth { from { translate: 0 calc(var(--depth, 0.1) * 160px); } to { translate: 0 calc(var(--depth, 0.1) * -160px); } }
+.js .hero .star {
+  animation: star-pop 0.5s var(--ease-back) calc(1.2s + var(--k, 0) * 60ms) both,
+    star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both;
+}
+@supports (animation-timeline: view()) {
+  .star {
+    animation: star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both, star-depth linear both;
+    animation-timeline: auto, view();
+  }
+  .js .hero .star {
+    animation: star-pop 0.5s var(--ease-back) calc(1.2s + var(--k, 0) * 60ms) both,
+      star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both, star-depth linear both;
+    animation-timeline: auto, auto, view();
+  }
+}
 
-/* ScrollWords / ScrollFade (scripts/reveal.ts) */
-.sw { display: inline-block; will-change: opacity, filter; }
+/* ---------- Reveals (scripts/reveal.ts): one-shot, time-based, never reversed ----------
+   Headings (ScrollWords, [data-reveal]): words rise 0.35em and fade in, 22 ms apart (capped).
+   Blocks (ScrollFade, .sf): fade and rise 20 px. No blur except on the hero H1. */
+.sw { display: inline-block; }
 .sf { display: block; width: 100%; }
 .sw.sw-inline, .js .sw-load.sw-inline { display: inline; }
 .js .sw-load:not(.sw-inline) { display: inline-block; }
-.js .sw-load { animation: word-in 0.7s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
-@keyframes word-in { from { opacity: 0; filter: blur(14px); transform: translateY(0.12em); } }
+.js [data-reveal] .sw {
+  opacity: 0; translate: 0 0.35em;
+  transition: opacity var(--dur-word) var(--ease-reveal), translate var(--dur-word) var(--ease-reveal);
+  transition-delay: calc(var(--i, 0) * var(--stagger-word));
+}
+.js [data-reveal].is-in .sw { opacity: 1; translate: none; }
+.js .sf {
+  opacity: 0; translate: 0 20px;
+  transition: opacity var(--dur-block) var(--ease-reveal), translate var(--dur-block) var(--ease-reveal);
+}
+.js .sf.is-in { opacity: 1; translate: none; }
+/* Hero: the sentence first (words with a light 6 px blur), then the CTAs, the mark, the logo, the stars. */
+.js .sw-load { animation: word-in var(--dur-word) var(--ease-reveal) both; animation-delay: calc(var(--i) * var(--stagger-word)); }
+@keyframes word-in { from { opacity: 0; filter: blur(6px); translate: 0 0.35em; } }
 
 /* ---------- Topbar ---------- */
-.topbar {
-  position: sticky; top: 0; z-index: 20; width: 100%;
-  background: var(--rose-50); border-bottom: 1px solid var(--line);
-}
+.topbar { position: sticky; top: 0; z-index: 20; width: 100%; background: var(--rose-50); }
 .topbar-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); height: var(--bar-h); }
 .topbar-logo { display: inline-flex; align-items: center; color: var(--rose-500); min-height: 44px; }
-.topbar-logo svg { height: 28px; width: auto; }
+.topbar-logo svg { height: 36px; width: auto; }
 .topbar-links { display: flex; align-items: center; gap: var(--s-5); }
 .topbar-link {
-  font: var(--t-ui-acc); color: var(--mauve-500); text-decoration: none;
-  padding-block: var(--s-3); border-bottom: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease;
+  font: var(--t-nav); color: var(--mauve-500); text-decoration: none;
+  padding-block: var(--s-2); border-bottom: 2px solid transparent;
+  transition: color 0.2s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 .topbar-link:hover { color: var(--prune-900); }
-.topbar-link.is-current { color: var(--prune-900); border-bottom-color: var(--prune-900); }
+.topbar-link.is-current { color: var(--prune-900); border-bottom-color: var(--rose-500); }
 .topbar-menu {
   display: none; min-height: 44px; padding: 0 var(--s-2); border: 0; background: none;
   font: var(--t-ui-acc); color: var(--prune-900); cursor: pointer;
 }
+/* Phone menu: an opaque panel wiped down from the bar (never a see-through fade
+   over the hero), then the links rise in. Closing reverses, faster. */
 .topbar-mobile {
   position: fixed; inset: var(--bar-h) 0 auto 0; height: calc(100dvh - var(--bar-h));
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--rose-50); padding: var(--s-7) var(--pad-x);
   display: flex; flex-direction: column; gap: var(--s-4);
-  opacity: 0; visibility: hidden; transform: translateY(-8px);
-  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
+  visibility: hidden; clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.35s var(--ease-panel) 0.1s, visibility 0s linear 0.45s;
 }
-.topbar-mobile.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.topbar-mobile a { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--prune-900); text-decoration: none; }
-.topbar-mobile a.is-current { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.topbar-mobile.is-open { visibility: visible; clip-path: inset(0); transition: clip-path 0.5s var(--ease-panel), visibility 0s; }
+.topbar-mobile a {
+  font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--prune-900); text-decoration: none;
+  opacity: 0; translate: 0 28px;
+  transition: opacity 0.15s linear, translate 0s linear 0.15s;
+}
+.topbar-mobile.is-open a {
+  opacity: 1; translate: none;
+  transition: opacity 0.5s var(--ease-settle), translate 0.5s var(--ease-settle);
+  transition-delay: calc(180ms + var(--k, 0) * 45ms);
+}
+.topbar-mobile a:nth-child(2) { --k: 1; }
+.topbar-mobile a:nth-child(3) { --k: 2; }
+.topbar-mobile a:nth-child(4) { --k: 3; }
+.topbar-mobile a:nth-child(5) { --k: 4; }
+.topbar-mobile a.is-current { text-decoration: underline; text-decoration-color: var(--rose-500); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 /* Phone: the menu button needs JS. Without it the links wrap under the logo
    and the bar scrolls away with the page instead of covering it. */
 @media (max-width: 809px) {
+  .topbar-logo svg { height: 30px; }
   .js .topbar-links { display: none; }
   .js .topbar-menu { display: inline-flex; align-items: center; }
   html:not(.js) .topbar { position: relative; }
@@ -240,11 +320,16 @@ mark.surlignage::before {
 }
 .hero-inner { position: relative; z-index: 2; margin-block: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .hero-title { grid-column: 1 / span 9; text-wrap: balance; }
-.hero-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: 40px; }
+.hero-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-7); }
+.js .hero-actions > * { animation: rise 0.5s var(--ease-reveal) calc(550ms + var(--k, 0) * 70ms) both; }
+.js .hero-actions > :nth-child(2) { --k: 1; }
+@keyframes rise { from { opacity: 0; translate: 0 12px; } }
 .hero-logo {
   position: absolute; z-index: 1; color: var(--rose-50);
   width: min(78vw, 1180px); right: -12%; bottom: -20%; pointer-events: none;
 }
+.js .hero-logo { animation: logo-settle 1.1s var(--ease-settle) 0.6s both; }
+@keyframes logo-settle { from { opacity: 0; translate: 0 24px; scale: 1.02; } }
 .hero-logo svg { width: 100%; height: auto; }
 @media (max-width: 1199px) { .hero-title { grid-column: 1 / -1; } }
 @media (max-width: 809px) {
@@ -252,15 +337,13 @@ mark.surlignage::before {
   .hero-inner { margin-block: 0; }
   .hero-logo { position: relative; width: 120vw; right: auto; bottom: auto; left: 50%; transform: translateX(-50%); margin-top: var(--s-7); margin-bottom: -16vw; }
 }
-.float { animation: float var(--dur, 9s) var(--ease-soft) infinite alternate; }
-@keyframes float { from { translate: 0 -6px; } to { translate: 0 6px; } }
 
-/* ---------- Ticker ---------- */
-.ticker { width: 100%; overflow: clip; margin-top: var(--s-8); border-top: var(--border) solid var(--line); padding-block: var(--s-4); position: relative; z-index: 2; }
+/* ---------- Ticker: its own rose band, layered over the logo (the logo dives under it) ---------- */
+.ticker { width: 100%; overflow: clip; margin-top: var(--s-8); padding-block: var(--s-4); position: relative; z-index: 2; background: var(--bg); }
 .ticker-track { display: flex; width: max-content; animation: ticker 48s linear infinite; will-change: transform; }
 .ticker-group { display: flex; align-items: center; white-space: nowrap; }
 .ticker-item { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--prune-900); }
-.ticker-star { width: 0.6em; height: 0.6em; margin-inline: 0.5em; color: var(--rose-50); font-size: clamp(30px, 24.4px + 1.502vw, 46px); }
+.ticker-star { width: 0.6em; height: 0.6em; margin-inline: 0.5em; color: var(--rose-50); font: var(--t-h2); }
 .ticker-star svg { width: 100%; height: 100%; }
 @keyframes ticker { to { transform: translate3d(-50%, 0, 0); } }
 
@@ -272,55 +355,90 @@ mark.surlignage::before {
 @media (max-width: 1199px) { .mission-statement, .mission-bio { grid-column: 1 / -1; } }
 
 /* ---------- Branches (five walls -> five branches) ---------- */
-.branches-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-5); margin-bottom: var(--s-7); }
+.branches-head { margin-bottom: var(--s-7); }
 .branches-names { display: none; }
 .branch + .branch { margin-top: var(--s-6); }
 .branch-name { margin-bottom: var(--s-4); }
 .branch-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
-.branch-wall { font: var(--t-label); letter-spacing: var(--tr-label); text-transform: uppercase; }
-.branch-title { font: var(--t-h2); letter-spacing: var(--tr-h2); }
-.branch-text { font: var(--t-corps); letter-spacing: var(--tr-corps); }
+.branch-wall { font: var(--t-label); letter-spacing: var(--tr-label); }
+.branch-title { font: var(--t-corps); letter-spacing: var(--tr-corps); }
+.branch-text { font: var(--t-legende); }
 .branches-meta { display: none; }
-/* The switcher exists only with JS (html.js); without it every width keeps the stacked Cartes. */
-@media (min-width: 810px) and (min-height: 641px) {
+/* The switcher exists only with JS (html.js) and full motion; otherwise every width keeps the stacked Cartes. */
+@media (min-width: 810px) and (min-height: 641px) and (prefers-reduced-motion: no-preference) {
   .js .branches-scroll { position: relative; height: calc(var(--n) * 60vh + 100vh - var(--bar-h)); }
   .js .branches-stage {
     position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h));
-    display: flex; flex-direction: column; justify-content: center; gap: var(--s-7);
+    display: flex; flex-direction: column; justify-content: flex-start; gap: var(--s-7);
+    padding-block: clamp(var(--s-6), 9vh, var(--s-9)) var(--s-6);
   }
-  .js .branches-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .js .branches-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   .js .branches-names { display: flex; flex-direction: column; gap: var(--s-2); grid-column: 1 / span 6; }
   .js .branches-name {
     display: block; width: fit-content; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
-    font: var(--t-h1); letter-spacing: var(--tr-h1); color: var(--mauve-500); transition: color 0.4s var(--ease-out);
+    font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--mauve-500); transition: color 0.4s var(--ease-out);
+  }
+  /* Active branch: prune + a rose-500 rule under the word (not a surlignage). The outgoing
+     rule retracts to the right, the incoming one draws from the left just after. */
+  .js .branches-word { position: relative; display: inline-block; }
+  .js .branches-word::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 2px;
+    background: var(--rose-500); transform: scaleX(0); transform-origin: right center;
+    transition: transform 0.25s var(--ease-exit);
   }
   .js .branches-names li.is-active .branches-name { color: var(--prune-900); }
+  .js .branches-names li.is-active .branches-word::after { transform: none; transform-origin: left center; transition: transform var(--dur-mark) var(--ease-pen) 80ms; }
   .js .branches-name:hover { color: var(--prune-900); }
-  .js .branches-names mark.surlignage.surlignage { --drawn: 0; }
-  .js .branches-names li.is-active mark.surlignage.surlignage { --drawn: 1; }
-  .js .branches-panels { grid-column: 7 / -1; display: grid; }
-  .js .branch { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(12px); transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); }
-  .js .branch.is-active { opacity: 1; transform: none; }
+  /* Top of the Carte on the first name's cap line. */
+  .js .branches-panels { grid-column: 7 / -1; display: grid; margin-top: var(--s-3); }
+  /* Out first (0.18 s, accelerating up), then in (settling up from below): never two cards at once. */
+  .js .branch {
+    grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: opacity 0.18s var(--ease-exit), transform 0s linear 0.18s, visibility 0s linear 0.18s;
+  }
+  .js .branch.is-out { transform: translateY(-8px); transition: opacity 0.18s var(--ease-exit), transform 0.18s var(--ease-exit), visibility 0s linear 0.18s; }
+  .js .branch.is-active {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity 0.45s var(--ease-settle) 0.18s, transform 0.45s var(--ease-settle) 0.18s, visibility 0s linear 0.18s;
+  }
   .js .branch-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .js .branches-meta { display: flex; flex-direction: column; gap: var(--s-3); }
-  .js .branches-counter { font: var(--t-ui-cap); color: var(--mauve-500); }
-  .js .branches-progress { width: 100%; height: 2px; background: var(--line); overflow: clip; }
-  .js .branches-fill { height: 100%; background: var(--prune-900); transform-origin: left; transition: transform 0.5s var(--ease-out); }
+  .js .branches-meta { display: block; margin-top: auto; }
+  /* Progress follows the scroll continuously; five ticks keep the steps readable. */
+  .js .branches-progress {
+    position: relative; width: 100%; height: 2px; overflow: clip;
+    background: var(--rose-50);
+  }
+  .js .branches-progress::after {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(to right, transparent 0 calc(20% - 1px), var(--rose-100) calc(20% - 1px) 20%);
+  }
+  .js .branches-fill { height: 100%; background: var(--rose-500); transform-origin: left; }
   .js .branches-head { margin-bottom: 0; }
 }
 
 /* ---------- Où on va ---------- */
 .roadmap-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .roadmap-title { grid-column: 1 / -1; margin-bottom: var(--s-7); }
-.roadmap-rows { grid-column: 1 / span 9; border-top: 1px solid var(--line); }
+.roadmap-rows { grid-column: 1 / span 9; border-top: var(--hairline) solid var(--line); }
 .roadmap-row {
-  display: grid; grid-template-columns: 180px 1fr; column-gap: 80px; align-items: baseline;
-  padding-block: var(--s-5); border-bottom: 1px solid var(--line);
-  transition: column-gap 0.3s var(--ease-in-out);
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gutter); align-items: start;
+  padding-block: var(--s-5); border-bottom: var(--hairline) solid var(--line);
 }
-.roadmap-row:hover, .roadmap-row:focus-within { column-gap: 48px; }
-.roadmap-name { margin-bottom: var(--s-2); text-transform: none; }
+/* Étiquette centred on the title's first line: the wrapper is one H2 line box tall. */
+.roadmap-tag { font: var(--t-h2); height: 1.22em; display: flex; align-items: center; }
+.roadmap-name { margin-bottom: var(--s-2); }
 .roadmap-text { color: var(--ink-muted); max-width: var(--measure); }
+.roadmap-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--hairline)); height: var(--border);
+  background: var(--prune-900); transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.3s var(--ease-exit);
+}
+.roadmap-body { transition: translate 0.35s var(--ease-settle); }
+@media (hover: hover) and (pointer: fine) and (min-width: 1200px) {
+  .roadmap-row:hover::after { transform: none; transition: transform 0.4s var(--ease-settle); }
+  .roadmap-row:hover .roadmap-body { translate: 6px 0; }
+}
 .roadmap-aside { grid-column: 10 / -1; display: flex; align-items: flex-end; justify-content: center; }
 .roadmap-aside img { width: 220px; height: auto; }
 @media (max-width: 1199px) {
@@ -329,6 +447,7 @@ mark.surlignage::before {
 }
 @media (max-width: 809px) {
   .roadmap-row { grid-template-columns: 1fr; row-gap: var(--s-3); }
+  .roadmap-tag { height: auto; }
 }
 
 /* ---------- Kinda Mini band (the only night block) ---------- */
@@ -341,63 +460,71 @@ mark.surlignage::before {
 .mini-media img { width: 100%; height: auto; }
 @media (max-width: 1199px) { .mini-text, .mini-media { grid-column: 1 / -1; } }
 
-/* ---------- Statement + figure ---------- */
+/* ---------- Statement + figure (the one centred poster moment) ---------- */
 .statement { overflow: clip; }
 .statement-inner { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .statement-title { grid-column: 2 / span 10; text-align: center; text-wrap: balance; }
 .figure { grid-column: 3 / span 8; margin-top: var(--s-7); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
-.figure-value { font: var(--t-chiffre); letter-spacing: var(--tr-chiffre); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.figure-label { max-width: 32ch; }
-.figure figcaption { font: var(--t-ui-cap); margin-top: var(--s-2); max-width: 48ch; }
+/* The final value sits invisibly under the counting copy, so the width never changes. */
+.figure-value { display: grid; font: var(--t-chiffre); letter-spacing: var(--tr-chiffre); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figure-value > [aria-hidden] { grid-area: 1 / 1; }
+.figure-ghost { visibility: hidden; }
+.figure-label { max-width: 26ch; text-wrap: balance; }
+.figure figcaption { font: var(--t-ui-cap); margin-top: var(--s-2); max-width: 64ch; }
 .statement-licorne { position: absolute; right: 6%; bottom: 8%; width: 180px; height: auto; pointer-events: none; }
 @media (max-width: 1199px) { .statement-title, .figure { grid-column: 1 / -1; } }
 @media (max-width: 809px) { .statement-licorne { display: none; } .star--desk { display: none; } }
 
 /* ---------- Principes ---------- */
 .principles-title { margin-bottom: var(--s-7); max-width: 20ch; }
-.principles-list { border-top: 1px solid var(--line); }
+.principles-list { border-top: var(--hairline) solid var(--line); }
 .principle {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-3);
-  padding-block: var(--s-6); border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  padding-block: var(--s-6); border-bottom: var(--hairline) solid var(--line);
 }
 .principle-head { grid-column: 1 / span 6; display: flex; gap: var(--s-5); align-items: baseline; }
-.principle-num { font: var(--t-ui-l); color: var(--rose-700); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.principle-num { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--rose-700); flex: 0 0 auto; min-width: 2ch; font-variant-numeric: tabular-nums; }
 .principle-text { grid-column: 7 / -1; max-width: var(--measure); text-wrap: pretty; }
 @media (max-width: 809px) { .principle-head, .principle-text { grid-column: 1 / -1; } }
 
 /* ---------- Questions ---------- */
 .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-.faq-grid > .h2 { grid-column: 1 / span 4; }
-.faq-list { grid-column: 6 / -1; border-top: 1px solid var(--line); }
-.faq-item { border-bottom: 1px solid var(--line); }
+.faq-grid > .h1 { grid-column: 1 / span 5; text-wrap: balance; }
+.faq-list { grid-column: 7 / -1; border-top: var(--hairline) solid var(--line); }
+.faq-item { border-bottom: var(--hairline) solid var(--line); }
 .faq-q { margin: 0; font: var(--t-legende); }
 .faq-btn {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--s-5);
   padding: var(--s-5) 0; min-height: 44px; background: none; border: 0; text-align: left; cursor: pointer;
   font: var(--t-legende); color: var(--prune-900);
 }
-.faq-toggle { font: var(--t-h2); line-height: 1; flex: 0 0 auto; transition: transform 0.3s var(--ease-in-out); }
-.faq-btn[aria-expanded="true"] .faq-toggle { transform: rotate(45deg); }
-.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease-in-out), visibility 0s linear 0.3s; visibility: hidden; }
+.faq-toggle { font: var(--t-h2); line-height: 1; flex: 0 0 auto; transition: transform 0.26s var(--ease-exit); }
+.faq-btn[aria-expanded="true"] .faq-toggle { transform: rotate(45deg); transition: transform 0.42s var(--ease-settle); }
+/* Opens slower than it closes; the answer fades up just after the row starts to open. */
+.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.26s var(--ease-exit), visibility 0s linear 0.26s; visibility: hidden; }
 .faq-panel > div { overflow: hidden; }
-.faq-panel p { padding-bottom: var(--s-5); max-width: var(--measure); }
-.faq-item.is-open .faq-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
-@media (max-width: 1199px) { .faq-grid > .h2, .faq-list { grid-column: 1 / -1; } }
+.faq-panel p { padding-bottom: var(--s-5); max-width: var(--measure); opacity: 0; translate: 0 6px; transition: opacity 0.15s linear, translate 0s linear 0.15s; }
+.faq-item.is-open .faq-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.42s var(--ease-settle), visibility 0s; }
+.faq-item.is-open .faq-panel p { opacity: 1; translate: none; transition: opacity 0.3s var(--ease-reveal) 80ms, translate 0.3s var(--ease-reveal) 80ms; }
+@media (max-width: 1199px) { .faq-grid > .h1, .faq-list { grid-column: 1 / -1; } }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
 .contact-main { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
 .contact-main .corps { max-width: var(--measure); }
 .contact-address { font: var(--t-ui-acc); user-select: all; }
-.contact-side { grid-column: 9 / -1; display: flex; flex-direction: column; gap: var(--s-4); align-self: end; }
-.social-link { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; font: var(--t-ui-acc); }
+.contact-side { grid-column: 9 / -1; display: flex; flex-direction: column; gap: var(--s-4); align-self: start; }
+.social-link { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; font: var(--t-ui-acc); text-decoration: none; }
+.social-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.social-link:hover .social-name { text-decoration-thickness: 2px; }
 @media (max-width: 1199px) { .contact-main, .contact-side { grid-column: 1 / -1; } }
 
 /* ---------- Footer ---------- */
 .footer { overflow: clip; padding-top: var(--s-8); }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-6); }
-.footer-col { display: flex; flex-direction: column; gap: var(--s-2); }
-.footer-col a { font: var(--t-ui-acc); color: var(--prune-900); text-underline-offset: 4px; min-height: 28px; display: inline-flex; align-items: center; }
+.footer-col { display: flex; flex-direction: column; }
+.footer-col a { font: var(--t-ui-acc); color: var(--prune-900); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
 .footer-copy { font: var(--t-ui-cap); margin-top: var(--s-7); }
 .footer-logo { color: var(--rose-50); margin-top: var(--s-5); margin-bottom: -6%; }
 .footer-logo svg { width: 100%; height: auto; }
@@ -407,11 +534,10 @@ mark.surlignage::before {
 .nf-inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
 .nf-inner img { width: 200px; height: auto; }
 
-/* ---------- Reduced motion ---------- */
+/* ---------- Reduced motion: everything in place, nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-  .ticker-track { animation: none; }
-  .float { animation: none; }
-  .js .sw-load { animation: none; }
-  .js mark.surlignage:not(.is-drawn) { --drawn: 1; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .ticker-track, .star, .js .hero .star, .js .sw-load, .js .hero-actions > *, .js .hero-logo { animation: none; }
+  .js [data-reveal] .sw, .js .sf { opacity: 1; translate: none; }
+  .js mark.surlignage:not(.is-drawn) { --undrawn: 0%; }
 }

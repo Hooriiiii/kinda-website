@@ -1,9 +1,10 @@
 // Behaviour for Topbar.astro.
-import { Spring, reducedMotion } from "../lib";
+import { Spring, onScrollFrame, reducedMotion } from "../lib";
 
 // Always shown while #top (the hero) is on screen; past it, hides on scroll-down
-// and reveals on scroll-up (spring 520/42/0.7, y 0 -> -120px, opacity 1 -> 0).
-// While the phone menu is open it stays shown.
+// and reveals on scroll-up (spring 520/42/0.7, y 0 -> -100 %; no fade, the bar
+// slides out whole). The direction check runs once per frame and the hero's
+// bottom is measured on resize only. While the phone menu is open it stays shown.
 const header = document.querySelector<HTMLElement>("[data-topbar]");
 if (header) {
   const btn = header.querySelector<HTMLButtonElement>("[data-menu-btn]")!;
@@ -18,8 +19,7 @@ if (header) {
 
   const render = () => {
     const p = spring.x;
-    header.style.transform = p ? `translate3d(0, ${(-120 * p).toFixed(2)}px, 0)` : "";
-    header.style.opacity = p ? String(1 - p) : "";
+    header.style.transform = p ? `translate3d(0, ${(-100 * p).toFixed(2)}%, 0)` : "";
   };
   const tick = (t: number) => {
     const dt = last ? (t - last) / 1000 : 1 / 60;
@@ -64,6 +64,14 @@ if (header) {
     if (!phone.matches && open) setOpen(false);
   });
 
+  const hero = document.getElementById("top");
+  let heroBottom = 0;
+  const measure = () => {
+    heroBottom = hero ? hero.getBoundingClientRect().bottom + (window.scrollY || 0) : window.innerHeight * 5;
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
   const onScroll = () => {
     const cur = window.scrollY || 0;
     if (Date.now() < suppress || open) {
@@ -71,8 +79,6 @@ if (header) {
       setHidden(0);
       return;
     }
-    const hero = document.getElementById("top");
-    const heroBottom = hero ? hero.getBoundingClientRect().bottom + cur : window.innerHeight * 5;
     const down = cur > lastY + 2;
     const up = cur < lastY - 2;
     if (cur < heroBottom - 40) setHidden(0);
@@ -80,9 +86,9 @@ if (header) {
     else if (up) setHidden(0);
     lastY = cur;
   };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  onScrollFrame(onScroll);
+  // A keyboard user tabbing into the bar always sees it.
+  header.addEventListener("focusin", () => setHidden(0));
 
   // Current section: prune + 2 px underline on its nav link, driven by IntersectionObserver.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-topbar] [data-anchor]"));
