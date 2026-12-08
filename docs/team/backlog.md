@@ -647,3 +647,20 @@
 - history:
   - 2026-12-08 lead: created from Théo's words (2026-12-08): « les pixels sont réservés à kinda plugin … trouver une autre idée … rester sur quelque chose de graphiquement cool » ; « que tout soit pixelisé en mode animé, comme dans … kinda-ecran … sur toute la hauteur du bloc … que le plugin apparaisse aussi entre ces motions … pixelisé comme sur le rendu de base … que je puisse cliquer dessus et qu'il disparaisse pour laisser place à d'autres animations … explique la gamme kinda mini … version payante … outils accessibles pour les jeunes artistes ». Open: the name « Kinda Plugin » itself (Théo unsure).
   - 2026-12-08 lead: verified and merged; Théo to look (phone scene density, outline weight).
+
+### WEB-040 Final fixes from audit 2026-12-08c (code lot) + positioning copy
+- status: claimed
+- role: web-design-engineer (code); copy applied by lead from the audit's ready-to-paste text
+- claim: web-design-engineer run WEB-040 (tree: worktree), 2026-12-09
+- mission: MSN-03
+- gate: G4
+- depends: WEB-039
+- theo: listen — ask: final look before partners
+- ask: none
+- done when:
+  - phone/tablet plateau: panel verb = first readable card at every scroll step (375/768); desktop verbs never cross when scrolling back; verb optically centred; outline max(1.5px, 0.028em); programme hover and aligned numbers; last card not left faded; no empty strip above the sticky panel
+  - #lilt: plugin scene second; pass hint on every scene, touch wording on coarse pointers (lilt.ecran.pluginInviteTouch); plugin readable on phone (portrait crop at 2x); posters regenerated from current site.json; visible focus with label clear of the seams
+  - stale code fallbacks updated; build, e2e, axe 0, Lighthouse mobile >= 95; checks failing first
+- evidence: none
+- history:
+  - 2026-12-09 lead: created from Théo: « go pour le lot et le positionnement, Par contre, la phrase d'accueil de base, elle était très bien. » (2026-12-08). Copy applied by lead: positioning 1,2,4–7,9–16 of design/audit-2026-12-08c/ines-marie-positionnement.md (tagline kept; scene 2 kept as Théo chose it), Gaspard F2, F3, F4, F7, N3, pluginInviteTouch.

@@ -1,7 +1,7 @@
 {
   "name": "KINDA",
   "role": "Plugins et média électro pour ceux qui émergent",
-  "description": "KINDA aide les artistes électro qui émergent : Kinda Plugin pour leur son, Kinda News pour leur scène, et demain un label et des événements.",
+  "description": "KINDA accompagne les artistes électro, de ceux qui émergent aux plus grands : un média sur toute la musique électronique, et bientôt des plugins.",
   "tagline": "KINDA fait grandir les artistes électro qui émergent : des plugins pour leur son, un média pour leur scène.",
   "email": "team.at.kinda@gmail.com",
   "phone": {
@@ -53,7 +53,7 @@
   ],
   "about": {
     "statement": "Aider les artistes qui émergent à créer, être découverts, se développer et rencontrer leur public",
-    "bio": "KINDA est une maison bretonne pour les artistes électro qui commencent à émerger. Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour chacun. Théo pour le son et le code, Tiphaine pour l’image, Kévin pour le réseau.",
+    "bio": "KINDA est une maison bretonne pour les artistes électro. On repère ceux qui commencent à émerger, on les aide à grandir, et on reste là quand ils sont devenus grands. Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour chacun. Théo pour le son et le code, Tiphaine pour l’image, Kévin pour le réseau.",
     "contactLead": "Festival, marque, label, artiste ou presse : écris-nous à",
     "contactTail": "et on en parle."
   },
@@ -61,7 +61,7 @@
     {
       "project": "Kinda Plugin",
       "award": "Des plugins audio qui ont du caractère dès qu’on les ouvre",
-      "year": "AUJOURD’HUI",
+      "year": "BIENTÔT",
       "cover": "/kinda/plugin-led.png",
       "alt": "Logo Kinda Plugin en LED"
     },
@@ -74,7 +74,7 @@
     },
     {
       "project": "Kinda News",
-      "award": "L’actu électro et festivals, prise à la source. Le cap : devenir un média majeur de la musique électronique",
+      "award": "L’actu de toute la musique électronique, par passion et prise à la source. Le cap : en devenir un média majeur",
       "year": "AUJOURD’HUI",
       "cover": "/kinda/news.png",
       "alt": "Logo Kinda News"
@@ -88,14 +88,14 @@
     },
     {
       "project": "Interviews et nouveaux formats",
-      "award": "Kinda News donne la parole aux grands noms, et une vraie place à ceux qui arrivent",
+      "award": "Kinda News donnera la parole aux têtes d’affiche, et une vraie place aux nouveaux noms",
       "year": "DEMAIN",
       "cover": "/kinda/licorne.png",
       "alt": "La licorne KINDA"
     },
     {
       "project": "Un label, des événements",
-      "award": "Et un réseau, pour accompagner les artistes jusqu’à leur public",
+      "award": "Et un réseau, pour accompagner les artistes jusqu’à leur public, et bien après",
       "year": "DEMAIN",
       "cover": "/kinda/kinda.png",
       "alt": "Logo KINDA"
@@ -104,14 +104,14 @@
   "principles": [
     {
       "title": "Viser ceux qui émergent",
-      "description": "Pas ceux qui débutent : ceux qui ont déjà un premier public et une vision. On veut être leur coup de pouce.",
+      "description": "Pas ceux qui débutent : ceux qui ont déjà un premier public et une vision. On leur donne un coup de pouce, et on reste là quand ils grandissent.",
       "icon": "target",
       "image": "/kinda/glow-1.png",
       "alt": ""
     },
     {
-      "title": "Parler des grands pour montrer les petits",
-      "description": "Les têtes d’affiche ramènent du monde. On s’en sert pour montrer ceux qui arrivent.",
+      "title": "Parler de toute la musique électronique",
+      "description": "Des têtes d’affiche à ceux qui arrivent : on en parle par passion, pour informer. Et l’audience des grands aide à découvrir les autres.",
       "icon": "sparkles",
       "image": "/kinda/glow-2.png",
       "alt": ""
@@ -131,14 +131,14 @@
       "alt": ""
     }
   ],
-  "ticker": "KINDA PLUGIN · MINI LILT · KINDA NEWS · POUR CEUX QUI ÉMERGENT · DEPUIS LA BRETAGNE · ",
+  "ticker": "KINDA PLUGIN · MINI LILT · KINDA NEWS · DE CEUX QUI ÉMERGENT AUX PLUS GRANDS · DEPUIS LA BRETAGNE · ",
   "services": [
     {
       "name": "Créer",
       "image": "/kinda/kinda-mini.png",
       "alt": "Interface de Mini Lilt, le plugin vocal",
       "captions": [
-        "Kinda Plugin · aujourd’hui",
+        "Kinda Plugin · bientôt",
         "Des raccourcis créatifs",
         "Peu de réglages, beaucoup de caractère"
       ],
@@ -150,7 +150,7 @@
       "alt": "Logo Kinda News",
       "captions": [
         "Kinda News · aujourd’hui",
-        "Toute la scène électro française",
+        "Informer sur toute l’électro",
         "Les grands noms, et ceux qui arrivent"
       ],
       "wall": "Le mur médiatique"
@@ -246,11 +246,11 @@
   "faq": [
     {
       "q": "KINDA, c’est quoi ?",
-      "a": "Une maison bretonne pour les artistes électro qui émergent. Aujourd’hui, des plugins audio (Kinda Plugin) et un média (Kinda News). Demain, un label, des événements et un réseau."
+      "a": "Une maison bretonne pour les artistes électro : on aide ceux qui émergent à grandir, et on continue avec eux ensuite. Aujourd’hui, un média (Kinda News) ; bientôt, nos premiers plugins (Kinda Plugin). Demain, un label, des événements et un réseau."
     },
     {
       "q": "Pourquoi des plugins et un média ensemble ?",
-      "a": "Parce que l’un fait avancer l’autre. Les plugins font connaître KINDA chez les producteurs ; le média construit une audience et la tourne vers ceux qui arrivent. Séparés, ce serait un éditeur de plus et un compte parmi d’autres."
+      "a": "Parce que l’un fait avancer l’autre. Les plugins feront connaître KINDA chez les producteurs ; le média informe sur toute la musique électronique, et son audience aide aussi à découvrir ceux qui arrivent. Séparés, ce serait un éditeur de plus et un compte parmi d’autres."
     },
     {
       "q": "Qui est derrière KINDA ?",
@@ -261,19 +261,19 @@
       "a": "C’est pour ça que ce site existe. Dis-nous qui tu es et ce que tu as en tête : on est trois, c’est l’un de nous qui te lit."
     },
     {
-      "q": "Je suis un artiste qui émerge, comment me faire connaître ?",
-      "a": "Écris-nous avec un lien vers ta musique. Kinda News veut devenir un média majeur de la musique électronique, et s’en servir pour faire une place aux artistes qui arrivent, à côté des grands noms."
+      "q": "Je suis artiste, comment travailler avec KINDA ?",
+      "a": "Écris-nous avec un lien vers ta musique. Tu émerges : on veut t’aider à grandir, puis rester à tes côtés. Tu es déjà installé : Kinda News couvre toute la musique électronique, ton actu nous intéresse aussi."
     }
   ],
   "contact": {
     "heading": "On construit KINDA avec celles et ceux qui y croient",
     "label": "ÉCRIRE À KINDA",
-    "text": "Festival, marque, label, artiste ou presse : dis-nous qui tu es, on t’oriente vers la bonne personne."
+    "text": "Festival, marque, label, artiste ou presse : un message suffit, on t’oriente vers la bonne personne."
   },
   "seo": {
     "home": {
-      "title": "KINDA · Plugins et média électro pour ceux qui émergent",
-      "description": "KINDA aide les artistes électro qui émergent : Kinda Plugin pour leur son, Kinda News pour leur scène, et demain un label et des événements."
+      "title": "KINDA · Un média et des plugins pour la scène électro",
+      "description": "KINDA accompagne les artistes électro, de ceux qui émergent aux plus grands : un média sur toute la musique électronique, et bientôt des plugins."
     },
     "projects": {
       "kinda-plugin": "Kinda Plugin · plugins audio qui ont du caractère",
@@ -284,6 +284,7 @@
     "notFound": "Page introuvable · KINDA"
   },
   "ui": {
+    "skipLink": "Aller au contenu",
     "principlesHeading": "Quatre principes qu’on tient, toujours",
     "manifesteEyebrow": "Notre raison d’être",
     "branchesHeading": "Cinq murs, une branche pour chacun",
@@ -323,7 +324,7 @@
     "text": "Le premier plugin de Kinda Mini, notre gamme gratuite. Tu poses une voix : Pitch la monte, Gloss la colore, Halo l’entoure, Wide l’élargit, Stutter la découpe en rythme.",
     "tag": "Kinda Mini · gratuit · bientôt",
     "hint": "Touche les réglages : ce sont ceux du plugin.",
-    "screenshotAlt": "Interface de Mini Lilt : boutons roses Pitch, Character, Gloss, Halo, Wide et Stutter sur fond nuit",
+    "screenshotAlt": "L’interface de Mini Lilt, dessinée en pixels sur l’écran",
     "mockupLabel": "Interface de Mini Lilt à manipuler : Pitch, Gloss, Halo, Wide et Stutter",
     "noJs": "Sans JavaScript, voici l’interface de Mini Lilt en image.",
     "ecran": {
@@ -331,11 +332,12 @@
         { "id": "nom", "grand": "KINDA PLUGIN", "petit": "LES PLUGINS AUDIO DE KINDA" },
         { "id": "but", "grand": "POUR CEUX QUI", "petit": "ÉMERGENT, DES OUTILS SIMPLES" },
         { "id": "gamme", "grand": "KINDA MINI", "petit": "NOTRE GAMME DE PLUGINS GRATUITS" },
-        { "id": "premier", "grand": "MINI LILT", "petit": "PREMIER PLUGIN VOCAL, BIENTÔT" },
+        { "id": "premier", "grand": "MINI LILT", "petit": "NOTRE PREMIER PLUGIN, BIENTÔT" },
         { "id": "gestes", "grand": "CINQ GESTES", "petit": "TU POSES TA VOIX, IL LA TRAVAILLE", "liste": ["PITCH", "GLOSS", "HALO", "WIDE", "STUTTER"] },
         { "id": "payant", "grand": "ET DEMAIN", "petit": "KINDA LILT, LA VERSION COMPLÈTE" }
       ],
       "pluginInvite": "CLIQUE POUR CONTINUER",
+      "pluginInviteTouch": "TOUCHE POUR CONTINUER",
       "pluginPasser": "Passer à la scène suivante",
       "srTitre": "Kinda Plugin, les plugins audio de KINDA"
     }
