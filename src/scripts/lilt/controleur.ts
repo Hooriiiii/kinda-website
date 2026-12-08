@@ -5,9 +5,24 @@
  * keeps the accessible sliders in sync, sizes the panel and pauses it off screen.
  * Browsers without transferControlToOffscreen run the same engine here, capped.
  * Never asks for the microphone, never plays sound.
+ *
+ * WEB-035: the block is one LED screen (kinda-ecran's engine, ../ecran/), a second canvas behind the
+ * whole section, drawn in the same Worker loop. This file sizes it to the section, sends it the zones
+ * of the page (title band, text, plugin window, ticker) and runs both only while the section is near.
+ * The plugin window gets an integer device-pixel scale of its 456 x 352 window (crisp, like the real
+ * plugin) whenever that gives at least 300 CSS px; narrower phones fit the width instead.
  */
 import { BOUTONS } from "./etat.js";
 import { W, H, POLICE_LILT } from "./constantes.js";
+import { grille } from "../ecran/panneau.js";
+
+/** Largest window <= 912 CSS px (the reference at x2) at an integer device-pixel scale. */
+export function largeurFenetre(dispo: number, dpr: number) {
+  const max = Math.min(dispo, 912);
+  const s = Math.floor((max * dpr) / W);
+  const css = (s * W) / dpr;
+  return s >= 1 && css >= Math.min(300, max) ? css : max;
+}
 
 type Msg = { type: string; [k: string]: unknown };
 type Moteur = { recevoir: (m: Msg) => void };
@@ -51,6 +66,10 @@ export async function monter(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>("[data-lilt-canvas]");
   const controls = root.querySelector<HTMLElement>("[data-lilt-controls]");
   if (!box || !canvas || !controls) return;
+  const ecran = root.querySelector<HTMLCanvasElement>("[data-lilt-ecran]");
+  let textes: { eyebrow: string; title: string; tag: string } | null = null;
+  try { textes = JSON.parse(root.dataset.liltTextes || "null"); } catch { textes = null; }
+  const avecEcran = !!(ecran && textes);
 
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator as Navigator & { deviceMemory?: number };
@@ -73,7 +92,9 @@ export async function monter(root: HTMLElement) {
     worker.onerror = () => root.classList.remove("is-live");
     const t: Transferable[] = [off];
     if (lilt) t.push(lilt.image);
-    worker.postMessage({ type: "init", canvas: off, fps, calme, lilt }, t);
+    let offEcran: OffscreenCanvas | null = null;
+    if (avecEcran) { offEcran = ecran!.transferControlToOffscreen(); t.push(offEcran); }
+    worker.postMessage({ type: "init", canvas: off, fps, calme, lilt, ecran: offEcran, textes: avecEcran ? textes : null }, t);
     envoyer = (m, tr) => worker.postMessage(m, tr ?? []);
   } else {
     const { creerMoteur } = await import("./moteur.js");
@@ -85,24 +106,58 @@ export async function monter(root: HTMLElement) {
       fps: Math.min(fps, 24),
       calme,
       lilt,
+      ecran: avecEcran ? ecran : null,
+      textes: avecEcran ? textes : null,
     }) as Moteur;
     moteur = m;
     envoyer = (msg) => moteur?.recevoir(msg);
   }
 
-  // ---- size: the box has a fixed aspect ratio, the canvas fills it ----
+  // ---- size: the window width at an integer scale; the box keeps the 456 / 352 ratio ----
+  const cadre = box.parentElement!;
+  const placer = () => {
+    const w = largeurFenetre(cadre.clientWidth, window.devicePixelRatio || 1);
+    box.style.width = `${w}px`;
+  };
   const taille = () => {
     const r = box.getBoundingClientRect();
     envoyer({ type: "taille", w: r.width, h: r.height, dpr: window.devicePixelRatio || 1 });
   };
+  new ResizeObserver(placer).observe(cadre);
+  placer();
   new ResizeObserver(taille).observe(box);
   taille();
+
+  // ---- the LED screen: the whole section, a whole number of device pixels per LED ----
+  if (avecEcran) {
+    const zone = (el: Element | null) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect(), o = root.getBoundingClientRect();
+      return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+    };
+    const ecranTaille = () => {
+      const r = root.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      const g = grille(r.width, r.height, dpr);
+      ecran!.style.width = `${g.cssW}px`;
+      ecran!.style.height = `${g.cssH}px`;
+      envoyer({ type: "ecran-taille", w: r.width, h: r.height, dpr });
+      envoyer({ type: "ecran-zones", z: {
+        titre: zone(root.querySelector("[data-zone='titre']")),
+        texte: zone(root.querySelector("[data-zone='texte']")),
+        plugin: zone(box),
+        bandeau: zone(root.querySelector("[data-zone='bandeau']")),
+      } });
+    };
+    new ResizeObserver(ecranTaille).observe(root);
+    new ResizeObserver(ecranTaille).observe(box);
+    ecranTaille();
+  }
 
   // ---- run only near the viewport, never in a hidden tab ----
   let visible = false;
   let ratio = 0;
   const activer = () => envoyer({ type: "actif", on: visible && !document.hidden });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; activer(); }, { rootMargin: "200px 0px" }).observe(box);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; activer(); }, { rootMargin: "200px 0px" }).observe(root);
   document.addEventListener("visibilitychange", activer);
   let attendBoot = false;
   const boot = () => {
