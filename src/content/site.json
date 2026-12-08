@@ -329,11 +329,11 @@
     "ecran": {
       "scenes": [
         { "id": "nom", "grand": "KINDA PLUGIN", "petit": "LES PLUGINS AUDIO DE KINDA" },
-        { "id": "but", "grand": "DES OUTILS", "petit": "ACCESSIBLES AUX JEUNES ARTISTES" },
+        { "id": "but", "grand": "POUR CEUX QUI", "petit": "ÉMERGENT, DES OUTILS SIMPLES" },
         { "id": "gamme", "grand": "KINDA MINI", "petit": "NOTRE GAMME DE PLUGINS GRATUITS" },
         { "id": "premier", "grand": "MINI LILT", "petit": "PREMIER PLUGIN VOCAL, BIENTÔT" },
         { "id": "gestes", "grand": "CINQ GESTES", "petit": "TU POSES TA VOIX, IL LA TRAVAILLE", "liste": ["PITCH", "GLOSS", "HALO", "WIDE", "STUTTER"] },
-        { "id": "payant", "grand": "KINDA LILT", "petit": "DEMAIN, COMPLÈTE ET PAYANTE" }
+        { "id": "payant", "grand": "ET DEMAIN", "petit": "KINDA LILT, LA VERSION COMPLÈTE" }
       ],
       "pluginInvite": "CLIQUE POUR CONTINUER",
       "pluginPasser": "Faire disparaître Mini Lilt et voir la suite",
