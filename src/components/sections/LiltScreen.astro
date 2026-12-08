@@ -1,0 +1,233 @@
+---
+// Mini Lilt (WEB-030): the night LED block, right after « Ce qu'on fait ».
+// The page dithers into a night LED screen (scrubbed Bayer seams, from kinda-ecran),
+// the eyebrow, title and tag are LED signs in the plugin's pixel font, and the panel
+// is Théo's approved mockup (kinda-mini-motion v2-n3), live and clickable:
+// drag the drops, double-click to reset, click the stutter steps, change the Gloss
+// character. It never asks for the microphone and never plays sound.
+// Loading: the poster (a frame of the same mockup) holds the box; the engine is
+// imported about one viewport before (scripts/lilt/section.ts) and draws in a Worker.
+// Without JS: poster + its alt + the noJs line. Reduced motion: one still frame,
+// redrawn only after a gesture; static seams; the title mark drawn from the start.
+import LedText from "../LedText.astro";
+import { site } from "../../lib/site";
+import { fr } from "../typo";
+import { ui } from "../ui";
+import { NOMS_MOTIFS, SATURATIONS, BOUTONS, creerEtat } from "../../scripts/lilt/etat.js";
+import { seamPath, SEAM_ROWS } from "../../scripts/lilt/seuil";
+
+const l = site.lilt;
+const etat = creerEtat(); // the mockup's starting values, so the sliders start in sync
+const widths = [480, 800, 1200];
+const srcset = (ext: string) => widths.map((w) => `/lilt/mini-lilt-${w}.${ext} ${w}w`).join(", ");
+const sizes = "(min-width: 1200px) 700px, 100vw";
+// Static seams (no JS, reduced motion): a 32-cell tile repeated across, no diagonal.
+const TILE = 32;
+const seamTop = seamPath(TILE, SEAM_ROWS, 0.6, "top", false);
+const seamBottom = seamPath(TILE, SEAM_ROWS, 0.7, "bottom", false);
+const sliders = (["pitch", "character", "wide", "gloss", "halo"] as const).map((k) => ({
+  k,
+  label: BOUTONS[k].label.charAt(0) + BOUTONS[k].label.slice(1).toLowerCase(),
+  min: BOUTONS[k].min,
+  max: BOUTONS[k].max,
+  step: BOUTONS[k].pas,
+  value: etat.v[k],
+}));
+const title = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+---
+<section id="lilt" class="lilt" data-surface="night" aria-labelledby="lilt-title" data-lilt>
+  <div class="lilt-seam lilt-seam--top" data-seam="top" aria-hidden="true">
+    <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
+      <defs>
+        <pattern id="lilt-seam-top" width={TILE} height={SEAM_ROWS} patternUnits="userSpaceOnUse" patternTransform="scale(8)">
+          <path d={seamTop} fill="currentColor" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#lilt-seam-top)" />
+    </svg>
+  </div>
+
+  <div class="container lilt-grid">
+    <div class="lilt-text">
+      <p class="lilt-eyebrow"><span class="sr-only">{l.eyebrow}</span><LedText text={l.eyebrow} /></p>
+      <h2 id="lilt-title" class="lilt-title" data-lilt-mark>
+        <span class="sr-only">{l.title}</span><LedText text={l.title} variant="mark" />
+      </h2>
+      <p class="corps lilt-body">{fr(l.text)}</p>
+      <p class="lilt-tag"><span class="sr-only">{l.tag}</span><LedText text={l.tag} /></p>
+      <p class="lilt-hint" id="lilt-hint">{fr(l.hint)}</p>
+      <noscript><p class="lilt-hint lilt-nojs">{fr(l.noJs)}</p></noscript>
+    </div>
+
+    <div class="lilt-screen">
+      <div class="lilt-box" data-lilt-box role="group" aria-label={l.mockupLabel} aria-describedby="lilt-hint" tabindex="-1">
+        <picture class="lilt-poster">
+          <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+          <source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
+          <img src="/lilt/mini-lilt-1200.webp" alt={l.screenshotAlt} width="1200" height="926" loading="lazy" decoding="async" />
+        </picture>
+        <canvas class="lilt-canvas" data-lilt-canvas aria-hidden="true"></canvas>
+        <div class="lilt-controls" data-lilt-controls data-semitones={ui.liltSemitones} hidden>
+          {sliders.map((s) => (
+            <label>
+              <span lang="en">{s.label}</span>
+              <input type="range" data-k={s.k} min={s.min} max={s.max} step={s.step} value={s.value} />
+            </label>
+          ))}
+          <label>
+            <input type="checkbox" role="switch" data-k="stutter" checked />
+            <span lang="en">Stutter</span>
+          </label>
+          <label>
+            <span lang="en">Pattern</span>
+            <select data-k="motif">
+              {NOMS_MOTIFS.map((m, i) => <option value={i} lang="en" selected={i === etat.motif}>{title(m)}</option>)}
+            </select>
+          </label>
+          <label>
+            <span lang="en">Gloss saturation</span>
+            <select data-k="sat">
+              {SATURATIONS.map((m, i) => <option value={i} lang="en" selected={i === etat.sat}>{m}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lilt-seam lilt-seam--bottom" data-seam="bottom" aria-hidden="true">
+    <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
+      <defs>
+        <pattern id="lilt-seam-bottom" width={TILE} height={SEAM_ROWS} patternUnits="userSpaceOnUse" patternTransform="scale(8)">
+          <path d={seamBottom} fill="currentColor" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#lilt-seam-bottom)" />
+    </svg>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/lilt/section";
+</script>
+
+<style>
+  .lilt {
+    --seam: 96px;
+    /* unlit LED, the plugin ramp's first step (kinda-mini-motion ui.js #0b0306), from the night token */
+    --lilt-off: color-mix(in srgb, var(--prune-950) 30%, black);
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: calc(var(--seam) + var(--s-8));
+    /* the dotted LED grid of the screen */
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--rose-100) 9%, transparent) 0 1px, transparent 1.6px);
+    background-size: var(--s-2) var(--s-2);
+    background-position: center top;
+    overflow: clip;
+  }
+
+  /* ---- seams ---- */
+  .lilt-seam {
+    position: absolute;
+    inset-inline: 0;
+    height: var(--seam);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .lilt-seam--top { top: 0; color: var(--rose-100); }
+  .lilt-seam--bottom { bottom: 0; color: var(--rose-50); }
+  .lilt-seam svg { display: block; }
+  .lilt-seam :global(.lilt-seam-canvas) {
+    display: block;
+    height: var(--seam);
+    image-rendering: pixelated;
+  }
+  .lilt-seam:global(.is-live) .lilt-seam-static { display: none; }
+
+  /* ---- layout ---- */
+  .lilt-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-7);
+    align-items: center;
+  }
+  .lilt-text {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-5);
+  }
+  .lilt-screen { grid-column: 6 / -1; }
+  @media (max-width: 1199px) {
+    .lilt-text, .lilt-screen { grid-column: 1 / -1; }
+  }
+  @media (max-width: 809px) {
+    /* the screen runs edge to edge on phones */
+    .lilt-screen { margin-inline: calc(-1 * var(--pad-x)); }
+  }
+
+  /* ---- LED signs ---- */
+  .lilt-eyebrow, .lilt-title, .lilt-tag { width: 100%; }
+  .lilt-eyebrow { --led: 3px; color: var(--rose-100); }
+  .lilt-title { --led: clamp(6px, 4.6px + 0.3vw, 9px); color: var(--rose-50); }
+  .lilt-tag { --led: 3px; color: var(--rose-500); }
+  .lilt-title :global(.led-mark) { transition: clip-path 0.42s steps(14, end); }
+  :global(.js) .lilt:not(:global(.is-marked)) .lilt-title :global(.led-mark) { clip-path: inset(0 100% 0 0); }
+
+  .lilt-body { max-width: var(--measure); color: var(--ink); }
+  .lilt-hint { font: var(--t-legende); color: var(--ink-muted); max-width: 40ch; }
+  :global(html:not(.js)) .lilt-hint:not(.lilt-nojs) { display: none; }
+
+  /* ---- the screen ---- */
+  .lilt-box {
+    position: relative;
+    aspect-ratio: 456 / 352;
+    width: 100%;
+    background: var(--lilt-off);
+    outline: none;
+  }
+  .lilt-box:has(:focus-visible), .lilt-box:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: var(--s-1);
+  }
+  .lilt-poster, .lilt-poster img, .lilt-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .lilt-poster img { object-fit: cover; }
+  .lilt-canvas {
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lilt:global(.is-live) .lilt-canvas { opacity: 1; }
+  .lilt:global(.is-live) .lilt-poster { visibility: hidden; transition: visibility 0s 200ms; }
+
+  /* real controls for keyboard and screen readers; their focus shows on the panel */
+  .lilt-controls label, .lilt-controls input, .lilt-controls select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lilt-canvas, .lilt-title :global(.led-mark) { transition: none; }
+    .lilt:global(.is-live) .lilt-poster { transition: none; }
+  }
+</style>
