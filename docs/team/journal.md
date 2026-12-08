@@ -35,3 +35,4 @@
 - 2026-12-08 lead: Théo: pixels reserved for Kinda Plugin. WEB-039 claimed (plateau without LEDs; Lilt block full-height pixel motion with pixelated plugin).
 - 2026-12-08 lead: WEB-039 verified and merged; all checks pass.
 - 2026-12-09 lead: positioning copy applied (tagline kept, scene 2 kept); WEB-040 claimed for the code lot.
+- 2026-12-09 lead: WEB-040 verified and merged; all checks pass.
