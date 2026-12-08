@@ -587,7 +587,7 @@
   - 2026-12-08 lead: Théo chose B: « on part sur la B » (2026-12-08). Build in WEB-037.
 
 ### WEB-037 Build « Cinq murs » as direction B, le plateau
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer, run WEB-037, 2026-12-08, tree: worktree
 - mission: MSN-03
@@ -601,6 +601,8 @@
   - phone: sticky screen, lower-thirds scroll under; no-JS and reduced motion readable; étoile not clipped
   - if the dark screen doubles the Lilt night block once WEB-035 lands, use the kinda-ecran « rose » theme and show both to Théo
   - build, e2e 375/768/1440, axe serious/critical 0, Lighthouse mobile perf >= 95
-- evidence: none
+- evidence: e36a61b merged; lead re-ran tests/web-037-checks.mjs (all pass) and redesign-e2e (only the WEB-034 target-size false positive) on the merged build; looked at design/web-037 rose/nuit 1440 and 375; ships theme rose (THEME in Services.astro), nuit available
 - history:
   - 2026-12-08 lead: created from Théo's choice of B (2026-12-08); waits for WEB-035 to finish (one item per role).
+  - 2026-12-08 web-design-engineer: plateau built, one index, desync 88/546 frames -> 0; ghost text never reproduced on old code.
+  - 2026-12-08 lead: verified and merged; Théo picks rose or nuit.

@@ -29,3 +29,4 @@
 - 2026-12-08 lead: Théo likes the Cinq murs idea, render not pro. WEB-036 (3 directions) claimed by web-art-director; build after WEB-035.
 - 2026-12-08 lead: Théo chose B (le plateau) for Cinq murs. WEB-037 ready, starts after WEB-035.
 - 2026-12-08 lead: WEB-035 verified and merged (e2f415b), waiting Théo. WEB-037 claimed.
+- 2026-12-08 lead: WEB-037 verified and merged; waiting Théo (rose vs nuit screen).
