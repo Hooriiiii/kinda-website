@@ -8,7 +8,7 @@
 //    no cut card / empty rose-50 strip under the sticky screen (375, 768),
 //    kicker on the section rhythm, étoile 44 px inside the container, programme étiquettes one style
 //    per row, active verb not SemiBold;
-//  Mini Lilt: seams rest at a 4-5 row dither band across the width, plugin header scripts without
+//  Mini Lilt: (WEB-047: no seams any more, see web-047-checks), plugin header scripts without
 //    #FFFFFF, the pixel font keeps « BIENTÔT »'s Ô (WEB-039 rebuilt the block as one LED screen and
 //    removed the text column, the controls and the drag: see tests/web-039-checks.mjs);
 //  grid spine at column 7, roadmap cols 1-3 / 4-9, measures in em on the text, one eyebrow rule,
@@ -188,36 +188,7 @@ await safe("1440", async () => {
 });
 
 // ---------- Mini Lilt ----------
-for (const w of [375, 1440]) await safe(`${w} seams`, async () => {
-  const { ctx, p } = await open(w, w < 800 ? 812 : 900);
-  const res = [];
-  for (const side of ["top", "bottom"]) {
-    await p.evaluate((side) => {
-      const el = document.querySelector(`[data-seam="${side}"]`); const r = el.getBoundingClientRect();
-      const y = scrollY + r.top - innerHeight * 0.5;
-      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-    }, side);
-    await p.waitForTimeout(600);
-    res.push(await p.evaluate((side) => {
-      const el = document.querySelector(`[data-seam="${side}"]`); const c = el.querySelector("canvas");
-      if (!c) return { side, rows: -1 };
-      const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
-      let mixed = 0; const q = [0, 0, 0, 0].map(() => ({ on: 0, off: 0 }));
-      for (let y = 0; y < c.height; y++) {
-        let on = 0;
-        for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 128) on++;
-        if (on > 0 && on < c.width) {
-          mixed++;
-          for (let x = 0; x < c.width; x++) { const k = Math.min(3, Math.floor((x / c.width) * 4)); if (d[(y * c.width + x) * 4 + 3] > 128) q[k].on++; else q[k].off++; }
-        }
-      }
-      const cover = c.getBoundingClientRect().width >= el.getBoundingClientRect().width - 1;
-      return { side, rows: mixed, full: cover && q.every((z) => z.on > 0 && z.off > 0) };
-    }, side));
-  }
-  for (const r of res) ck(r.rows >= 4 && r.rows <= 5 && r.full, `${w} ${r.side} seam rests at a ${r.rows}-row dither band across the full width (${r.full ? "full width" : "not full width"})`);
-  await ctx.close();
-});
+// WEB-047: the dither seams are gone (straight edges); tests/web-047-checks.mjs asserts there is none.
 
 await b.close();
 const third = [...hosts].filter((hh) => hh && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(hh));

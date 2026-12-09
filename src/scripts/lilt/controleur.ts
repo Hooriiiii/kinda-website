@@ -2,7 +2,7 @@
  * Page side of the #lilt LED screen (WEB-030, WEB-035, WEB-039). Loaded with import() only when the
  * block is about one viewport away (section.ts). The drawing runs in a Worker on an OffscreenCanvas
  * (moteur.js); this file only sizes the screen to the block, runs it while it is near and the tab is
- * shown, forwards the pass button, and mirrors the current scene (data-scene, data-ecran: its kinda-ecran scene, data-plugin-rect, data-indice) for
+ * shown, forwards the pass button, and mirrors the current scene (data-scene, data-ecran: its kinda-ecran scenes, data-plugin-rect, data-logo-rect, data-indice) for
  * the cursor and the tests. Browsers without transferControlToOffscreen run the same engine here,
  * capped at 24 fps. Never asks for the microphone, never plays sound.
  */
@@ -58,6 +58,7 @@ export async function monter(root: HTMLElement) {
     else if (m.type === "scene") { root.dataset.scene = String(m.id); root.dataset.ecran = String(m.ecran); }
     else if (m.type === "plugin") root.dataset.pluginRect = JSON.stringify(m.r);
     else if (m.type === "indice") root.dataset.indice = JSON.stringify(m.r);
+    else if (m.type === "logo") root.dataset.logoRect = JSON.stringify(m.r);
   };
 
   if ("transferControlToOffscreen" in canvas && typeof Worker === "function") {

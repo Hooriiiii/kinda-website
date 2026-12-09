@@ -1,25 +1,29 @@
 ---
 // Kinda Plugin (WEB-030, WEB-035, rebuilt in WEB-039): the night block, right after « Ce qu'on fait ».
+// WEB-047 (Théo, 2026-12-10: « une transition juste nette » ; « les étoiles en fond … et juste le logo qui
+// bouge au milieu … des petits messages » ; « le truc breaking news … je déteste … La carte kinda, ça
+// dégage … garder les premières animations de kinda écran … mettre en avant kinda mini »): straight edges
+// (no dither seams), one hyperespace starfield behind every scene, the KINDA logo alive in the centre
+// (Apparition, Respiration, Tracé, Tramage; Licorne on « ET DEMAIN »), taking its « mini » for Kinda Mini,
+// one short pixel-font message per scene under it; no Actus, glitch or Motif (scripts/ecran/scenes.js).
 // WEB-043 (Théo, 2026-12-09: « ça pourrait être plus haut … partir vraiment sur celles de kinda-ecran »): at
-// least one full viewport high, no cap; the scenes are kinda-ecran's own code (scripts/ecran/scenes.js:
-// Apparition and Pixels, Actus in Signal rose on Tramage, Motif, Hyperespace, Tempo, Licorne), drawn at
-// kinda-ecran's resolution and passed through the block's LEDs; data-ecran names the one on screen.
+// least one full viewport high, no cap; the scenes are kinda-ecran's own code, drawn at kinda-ecran's
+// resolution and passed through the block's LEDs; data-ecran names the ones on screen.
 // WEB-039 (Théo, 2026-12-08: « que tout soit pixelisé en mode animé, comme dans kinda-ecran, sur toute la
 // hauteur du bloc … que le plugin apparaisse aussi entre ces motions … pixelisé comme sur le rendu de
 // base … que je puisse cliquer dessus et qu'il disparaisse »): the whole block is ONE LED screen, about
 // one viewport high (WEB-043: at least), kinda-ecran's engine (scripts/ecran/), looping scenes that each fill it: the name,
 // the goal, the free range Kinda Mini, Mini Lilt, its five gestures, the paid version later; Mini Lilt
 // itself is one scene, drawn through the same LEDs, alive. Click, tap, Enter or Space on the pass button
-// (it covers the block) dissolves the scene in Bayer dither and the next one comes. Pixels are reserved
+// (it covers the block) moves to the next scene. Pixels are reserved
 // for this block (Théo, 2026-12-08).
 // Screen readers: srTitre as the heading, every scene's text as a list in reading order.
 // Loading: the poster (a still of the screen) holds the box; the engine is imported about one viewport
 // before (scripts/lilt/section.ts) and draws in a Worker. No sound, no microphone, no third party.
-// Without JS: the poster, then the scene list as text. Reduced motion: a still poster frame (the logo,
-// the name and the range); the pass button steps through still scenes.
+// Without JS: the poster, then the scene list as text. Reduced motion: a still frame on still stars (the
+// KINDA mini logo and its message); the pass button steps through still scenes.
 // Copy: site.lilt.ecran (web-content); the fallbacks below keep the build green until it lands.
 import { site } from "../../lib/site";
-import { seamPath, SEAM_ROWS, SEAM_REST } from "../../scripts/lilt/seuil";
 
 type Scene = { id: string; grand: string; petit: string; liste?: string[] };
 type Ecran = { scenes?: Scene[]; pluginInvite?: string; pluginInviteTouch?: string; pluginPasser?: string; srTitre?: string };
@@ -49,10 +53,6 @@ const lignes = textes.scenes.flatMap((s, i) => [
 // Posters: the reduced-motion still of the screen, phone (portrait) and wide.
 const wide = [1440, 2880].map((w) => (ext: string) => `/lilt/kinda-plugin-${w}.${ext} ${w}w`);
 const srcWide = (ext: string) => wide.map((f) => f(ext)).join(", ");
-// Static seams (no JS, reduced motion): a 32-cell tile repeated across, at the resting coverage.
-const TILE = 32;
-const seamTop = seamPath(TILE, SEAM_ROWS, SEAM_REST, "top", false);
-const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
 ---
 <section id="lilt" class="lilt" data-surface="night" aria-labelledby="lilt-title" data-lilt data-lilt-textes={JSON.stringify(textes)}>
   <h2 id="lilt-title" class="sr-only">{srTitre}</h2>
@@ -72,26 +72,6 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
 
   <button type="button" class="lilt-passer" data-lilt-passer><span class="lilt-passer-nom">{passer}</span></button>
 
-  <div class="lilt-seam lilt-seam--top" data-seam="top" aria-hidden="true">
-    <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
-      <defs>
-        <pattern id="lilt-seam-top" width={TILE} height={SEAM_ROWS} patternUnits="userSpaceOnUse" patternTransform="scale(8)">
-          <path d={seamTop} fill="currentColor" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#lilt-seam-top)" />
-    </svg>
-  </div>
-  <div class="lilt-seam lilt-seam--bottom" data-seam="bottom" aria-hidden="true">
-    <svg class="lilt-seam-static" width="100%" height="96" shape-rendering="crispEdges" focusable="false">
-      <defs>
-        <pattern id="lilt-seam-bottom" width={TILE} height={SEAM_ROWS} patternUnits="userSpaceOnUse" patternTransform="scale(8)">
-          <path d={seamBottom} fill="currentColor" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#lilt-seam-bottom)" />
-    </svg>
-  </div>
 </section>
 
 <script>
@@ -100,7 +80,6 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
 
 <style>
   .lilt {
-    --seam: 96px;
     /* WEB-043: at least one full viewport on every screen, no cap. On very wide screens (wider than 2:1)
        it grows to half the width, so the kinda-ecran scenes (drawn for 16:9) never shrink to a strip. */
     position: relative;
@@ -150,11 +129,11 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  /* keyboard focus (WEB-040): a rose-50 frame inside the seams on all four sides, and the label shown as
-     a pill under the top seam; otherwise the label is for screen readers only */
+  /* keyboard focus (WEB-040): a rose-50 frame inside the block on all four sides, and the label shown as
+     a pill at the top; otherwise the label is for screen readers only */
   .lilt-passer:focus-visible { outline: none; }
   .lilt-passer:focus-visible::after {
-    content: ""; position: absolute; inset: calc(var(--seam) + var(--s-2)) var(--s-3);
+    content: ""; position: absolute; inset: var(--s-3);
     border: 3px solid var(--rose-50); pointer-events: none;
   }
   .lilt-passer-nom {
@@ -163,32 +142,13 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
   }
   .lilt-passer:focus-visible > .lilt-passer-nom {
     width: auto; height: auto; margin: 0; overflow: visible; clip: auto;
-    top: calc(var(--seam) + var(--s-5)); left: 50%; transform: translateX(-50%);
+    top: var(--s-5); left: 50%; transform: translateX(-50%);
     padding: var(--s-1) var(--s-4); border-radius: var(--radius-pill); white-space: nowrap;
     background: var(--rose-50); color: var(--prune-900); font: var(--t-ui-s);
   }
 
-  /* ---- seams ---- */
-  .lilt-seam {
-    position: absolute;
-    inset-inline: 0;
-    height: var(--seam);
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .lilt-seam--top { top: 0; color: var(--rose-100); } /* « Trois temps » above is soft (WEB-044) */
-  .lilt-seam--bottom { bottom: 0; color: var(--rose-500); } /* the rose statement follows */
-  .lilt-seam svg { display: block; }
-  .lilt-seam :global(.lilt-seam-canvas) {
-    display: block;
-    height: var(--seam);
-    image-rendering: pixelated;
-  }
-  .lilt-seam:global(.is-live) .lilt-seam-static { display: none; }
-
   /* ---- without JS: the poster in the flow, then the scenes as text ---- */
-  :global(html:not(.js)) .lilt { height: auto; padding-bottom: var(--seam); }
+  :global(html:not(.js)) .lilt { height: auto; padding-bottom: var(--s-6); }
   :global(html:not(.js)) .lilt-poster { position: relative; display: block; height: auto; }
   :global(html:not(.js)) .lilt-poster img { position: static; height: auto; }
   :global(html:not(.js)) .lilt-passer { display: none; }
