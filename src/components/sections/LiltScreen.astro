@@ -1,9 +1,13 @@
 ---
 // Kinda Plugin (WEB-030, WEB-035, rebuilt in WEB-039): the night block, right after « Ce qu'on fait ».
+// WEB-043 (Théo, 2026-12-09: « ça pourrait être plus haut … partir vraiment sur celles de kinda-ecran »): at
+// least one full viewport high, no cap; the scenes are kinda-ecran's own code (scripts/ecran/scenes.js:
+// Apparition and Pixels, Actus in Signal rose on Tramage, Motif, Hyperespace, Tempo, Licorne), drawn at
+// kinda-ecran's resolution and passed through the block's LEDs; data-ecran names the one on screen.
 // WEB-039 (Théo, 2026-12-08: « que tout soit pixelisé en mode animé, comme dans kinda-ecran, sur toute la
 // hauteur du bloc … que le plugin apparaisse aussi entre ces motions … pixelisé comme sur le rendu de
 // base … que je puisse cliquer dessus et qu'il disparaisse »): the whole block is ONE LED screen, about
-// one viewport high, kinda-ecran's engine (scripts/ecran/), looping scenes that each fill it: the name,
+// one viewport high (WEB-043: at least), kinda-ecran's engine (scripts/ecran/), looping scenes that each fill it: the name,
 // the goal, the free range Kinda Mini, Mini Lilt, its five gestures, the paid version later; Mini Lilt
 // itself is one scene, drawn through the same LEDs, alive. Click, tap, Enter or Space on the pass button
 // (it covers the block) dissolves the scene in Bayer dither and the next one comes. Pixels are reserved
@@ -11,8 +15,8 @@
 // Screen readers: srTitre as the heading, every scene's text as a list in reading order.
 // Loading: the poster (a still of the screen) holds the box; the engine is imported about one viewport
 // before (scripts/lilt/section.ts) and draws in a Worker. No sound, no microphone, no third party.
-// Without JS: the poster, then the scene list as text. Reduced motion: a still poster frame (the name
-// and the range); the pass button steps through still scenes.
+// Without JS: the poster, then the scene list as text. Reduced motion: a still poster frame (the logo,
+// the name and the range); the pass button steps through still scenes.
 // Copy: site.lilt.ecran (web-content); the fallbacks below keep the build green until it lands.
 import { site } from "../../lib/site";
 import { seamPath, SEAM_ROWS, SEAM_REST } from "../../scripts/lilt/seuil";
@@ -97,15 +101,13 @@ const seamBottom = seamPath(TILE, SEAM_ROWS, SEAM_REST, "bottom", false);
 <style>
   .lilt {
     --seam: 96px;
-    /* about one viewport: at least 35rem (560 px) on phones, 47.5rem (760 px) wide */
-    --lilt-min: 35rem;
-    --lilt-max: 60rem;
+    /* WEB-043: at least one full viewport on every screen, no cap. On very wide screens (wider than 2:1)
+       it grows to half the width, so the kinda-ecran scenes (drawn for 16:9) never shrink to a strip. */
     position: relative;
-    height: clamp(var(--lilt-min), 100svh, var(--lilt-max));
+    height: max(100svh, 50vw);
     background: var(--prune-950);
     overflow: clip;
   }
-  @media (min-width: 810px) { .lilt { --lilt-min: 47.5rem; } }
 
   /* ---- the poster (still of the screen) holds the box until the first frame ---- */
   .lilt-poster, .lilt-poster img {

@@ -1,0 +1,1 @@
+- [#lilt kinda-ecran port](lilt-ecran-port.md) — logical ~256 px canvas, Worker font load, scratchpad scripts under worktree isolation
