@@ -36,3 +36,4 @@
 - 2026-12-08 lead: WEB-039 verified and merged; all checks pass.
 - 2026-12-09 lead: positioning copy applied (tagline kept, scene 2 kept); WEB-040 claimed for the code lot.
 - 2026-12-09 lead: WEB-040 verified and merged; all checks pass.
+- 2026-12-09 lead: WEB-041 claimed (motion finish after the reference site).

@@ -665,3 +665,21 @@
 - history:
   - 2026-12-09 lead: created from Théo: « go pour le lot et le positionnement, Par contre, la phrase d'accueil de base, elle était très bien. » (2026-12-08). Copy applied by lead: positioning 1,2,4–7,9–16 of design/audit-2026-12-08c/ines-marie-positionnement.md (tagline kept; scene 2 kept as Théo chose it), Gaspard F2, F3, F4, F7, N3, pluginInviteTouch.
   - 2026-12-09 lead: verified and merged; Théo: « c'est le cap, mets-le au futur » applied (048b2bb). Waiting Théo's final look.
+
+### WEB-041 Motion finish: one motion system, transform/opacity only, line reveals, magnetic CTAs
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer run WEB-041 (tree: worktree), 2026-12-09
+- mission: MSN-03
+- gate: G4
+- depends: WEB-040
+- theo: listen — ask: does the site now feel as clean as the reference?
+- ask: none
+- done when:
+  - one set of motion tokens (easings, durations, staggers) used by every reveal; only transform and opacity animated (surlignage bar exempt, it is the signature)
+  - section titles reveal line by line from a mask; blocks reveal in batches; hero has one intro timeline; footer logo scrubbed; ticker speeds up with scroll velocity; CTAs magnetic on fine pointers
+  - reduced motion = everything visible at once; no-JS = everything visible; CLS 0; no new dependency unless justified
+  - build, all checks, e2e, axe 0, Lighthouse mobile >= 95
+- evidence: none
+- history:
+  - 2026-12-09 lead: created from Théo: « appliquer cette propreté dans le site de kinda » (2026-12-09), reference = a private preview (WordPress theme with GSAP 3.15 + ScrollTrigger + Lenis); timings read by lead.
