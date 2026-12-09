@@ -736,3 +736,21 @@
 - history:
   - 2026-12-09 lead: from Théo « je veux un rendu plus "epuré" et "minimaliste" » (2026-12-09).
   - 2026-12-09 lead: Théo « go A » (2026-12-09). Built by lead: Services + roadmap merged into « Trois temps » (#ou-on-va, Awards.astro, soft), Services/plateau code and web-037 checks removed, nav « Où on va » dropped, Lilt seams recoloured; web-038/039/040/041 checks and e2e pass.
+
+### WEB-045 Alternative version of the site built with GSAP, Lenis and React Bits (+ 21st.dev)
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer run WEB-045 (tree: worktree, branch proto/designer-tools), 2026-12-09
+- mission: MSN-03
+- gate: G3
+- depends: none
+- theo: listen — ask: does the alternative look designer-made, better than the current one?
+- ask: none
+- done when:
+  - a separate alternative of the whole one-page site on its own branch, same content (site.json), current site untouched
+  - GSAP (+ ScrollTrigger) for motion, Lenis for scroll, React Bits components (text, backgrounds, buttons) through Astro React islands, 21st.dev where it helps
+  - charter, pixels only in the Kinda Plugin block, positioning and W-005 respected; no third-party requests at runtime; reduced motion and no-JS readable
+  - build, e2e, axe 0, Lighthouse mobile >= 90; screenshots and a short screen recording
+- evidence: none
+- history:
+  - 2026-12-09 lead: from Théo: « refais plutôt une autre version de mon site, une version alternative … en utilisant ces 3 outils … GSAP … Lenis … React Bits … petit bonus 21st.dev » (2026-12-09).
