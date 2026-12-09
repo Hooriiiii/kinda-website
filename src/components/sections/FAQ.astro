@@ -11,7 +11,7 @@ import { ui } from "../ui";
     <ScrollWords as="h2" id="questions-title" class="h1" text={ui.faqHeading} />
     <div class="faq-list" data-faq>
       {site.faq.map((it, i) => (
-        <div class="faq-item is-open">
+        <div class="faq-item sf is-open">
           <h3 class="faq-q">
             <button type="button" class="faq-btn" aria-expanded="true" aria-controls={`faq-${i}`} id={`faq-q-${i}`}>
               <span>{fr(it.q)}</span>

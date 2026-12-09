@@ -20,7 +20,7 @@ const sentence = (y: string) => {
     <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text={ui.roadmapHeading} />
     <ul class="roadmap-rows">
       {site.awards.map((r) => (
-        <li class="roadmap-row">
+        <li class="roadmap-row sf">
           <p class="roadmap-tag"><span class:list={["etiquette", { "etiquette--fill": isStatus(r.year) }]}>{sentence(r.year)}</span></p>
           <div class="roadmap-body">
             <h3 class="h2 roadmap-name">{r.project}</h3>
