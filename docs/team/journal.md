@@ -42,3 +42,4 @@
 - 2026-12-09 lead: WEB-044 A built and merged (Trois temps replaces Cinq murs + roadmap).
 - 2026-12-09 lead: WEB-043 verified and merged; all checks pass.
 - 2026-12-09 lead: WEB-045 claimed (alternative site with GSAP, Lenis, React Bits).
+- 2026-12-09 lead: WEB-045 verified; alternative served on 4400.

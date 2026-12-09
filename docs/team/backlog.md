@@ -738,7 +738,7 @@
   - 2026-12-09 lead: Théo « go A » (2026-12-09). Built by lead: Services + roadmap merged into « Trois temps » (#ou-on-va, Awards.astro, soft), Services/plateau code and web-037 checks removed, nav « Où on va » dropped, Lilt seams recoloured; web-038/039/040/041 checks and e2e pass.
 
 ### WEB-045 Alternative version of the site built with GSAP, Lenis and React Bits (+ 21st.dev)
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer run WEB-045 (tree: worktree, branch proto/designer-tools), 2026-12-09
 - mission: MSN-03
@@ -751,6 +751,7 @@
   - GSAP (+ ScrollTrigger) for motion, Lenis for scroll, React Bits components (text, backgrounds, buttons) through Astro React islands, 21st.dev where it helps
   - charter, pixels only in the Kinda Plugin block, positioning and W-005 respected; no third-party requests at runtime; reduced motion and no-JS readable
   - build, e2e, axe 0, Lighthouse mobile >= 90; screenshots and a short screen recording
-- evidence: none
+- evidence: branch proto/designer-tools 0ec558b; lead rebuilt it and re-ran tests/web-045-shots.mjs and redesign-e2e (all pass, axe 0); Lighthouse mobile 99/100/100 (agent); design/web-045/ on that branch; served on 127.0.0.1:4400 for Théo
 - history:
   - 2026-12-09 lead: from Théo: « refais plutôt une autre version de mon site, une version alternative … en utilisant ces 3 outils … GSAP … Lenis … React Bits … petit bonus 21st.dev » (2026-12-09).
+  - 2026-12-09 lead: verified; 21st.dev not used (needs Tailwind + framer-motion). Théo compares 4321 (current) and 4400 (alternative).
