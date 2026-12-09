@@ -8,7 +8,6 @@ import "./smooth-scroll";
 import "./fx/topbar";
 import "./reveal";
 import "./fx/surlignage";
-import "./fx/services";
 import "./fx/faq";
 import "./fx/ticker";
 import "./fx/magnetic";

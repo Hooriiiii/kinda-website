@@ -16,10 +16,6 @@
     },
     {
       "label": "Ce qu’on fait",
-      "href": "/#branches"
-    },
-    {
-      "label": "Où on va",
       "href": "/#ou-on-va"
     },
     {
@@ -34,10 +30,6 @@
     },
     {
       "label": "Ce qu’on fait",
-      "href": "/#branches"
-    },
-    {
-      "label": "Où on va",
       "href": "/#ou-on-va"
     },
     {
@@ -59,46 +51,19 @@
   },
   "awards": [
     {
-      "project": "Kinda Plugin",
-      "award": "Des plugins audio qui ont du caractère dès qu’on les ouvre",
-      "year": "BIENTÔT",
-      "cover": "/kinda/plugin-led.png",
-      "alt": "Logo Kinda Plugin en LED"
-    },
-    {
-      "project": "Mini Lilt",
-      "award": "Le premier plugin de Kinda Mini, notre gamme gratuite : il travaille la voix",
-      "year": "BIENTÔT",
-      "cover": "/kinda/kinda-mini.png",
-      "alt": "Interface de Mini Lilt, boutons roses sur fond nuit"
-    },
-    {
       "project": "Kinda News",
-      "award": "L’actu électro et festivals, par passion et prise à la source. Le cap : parler de toute la musique électronique, et en devenir un média majeur",
-      "year": "AUJOURD’HUI",
-      "cover": "/kinda/news.png",
-      "alt": "Logo Kinda News"
+      "award": "L’actu électro et festivals, par passion et prise à la source. Le cap : parler de toute la musique électronique.",
+      "year": "Aujourd’hui"
     },
     {
-      "project": "D’autres plugins",
-      "award": "Dont les premiers payants, comme Kinda Lilt, la version complète de notre plugin vocal",
-      "year": "DEMAIN",
-      "cover": "/kinda/pixel-rose.png",
-      "alt": "Interface de Mini Lilt en rose pâle"
+      "project": "Kinda Plugin, et Mini Lilt",
+      "award": "Des plugins audio qui ont du caractère dès qu’on les ouvre. Mini Lilt ouvre Kinda Mini, notre gamme gratuite.",
+      "year": "Bientôt"
     },
     {
-      "project": "Interviews et nouveaux formats",
-      "award": "Kinda News donnera la parole aux têtes d’affiche, et une vraie place aux nouveaux noms",
-      "year": "DEMAIN",
-      "cover": "/kinda/licorne.png",
-      "alt": "La licorne KINDA"
-    },
-    {
-      "project": "Un label, des événements",
-      "award": "Et un réseau, pour accompagner les artistes jusqu’à leur public, et bien après",
-      "year": "DEMAIN",
-      "cover": "/kinda/kinda.png",
-      "alt": "Logo KINDA"
+      "project": "Un label, un réseau, des événements, des interviews, d’autres plugins",
+      "award": "Pour accompagner les artistes, de ceux qui émergent aux plus grands, jusqu’à leur public, et bien après.",
+      "year": "Demain"
     }
   ],
   "principles": [
@@ -132,63 +97,6 @@
     }
   ],
   "ticker": "KINDA PLUGIN · MINI LILT · KINDA NEWS · DE CEUX QUI ÉMERGENT AUX PLUS GRANDS · DEPUIS LA BRETAGNE · ",
-  "services": [
-    {
-      "name": "Créer",
-      "image": "/kinda/kinda-mini.png",
-      "alt": "Interface de Mini Lilt, le plugin vocal",
-      "captions": [
-        "Kinda Plugin · bientôt",
-        "Des raccourcis créatifs",
-        "Peu de réglages, beaucoup de caractère"
-      ],
-      "wall": "Le mur technique"
-    },
-    {
-      "name": "Être vu",
-      "image": "/kinda/news.png",
-      "alt": "Logo Kinda News",
-      "captions": [
-        "Kinda News · aujourd’hui",
-        "Informer, et demain sur toute l’électro",
-        "Les grands noms, et ceux qui arrivent"
-      ],
-      "wall": "Le mur médiatique"
-    },
-    {
-      "name": "Sortir",
-      "image": "/kinda/pixel-rose.png",
-      "alt": "Interface de Mini Lilt en rose pâle",
-      "captions": [
-        "Le label · demain",
-        "Sortir et développer ses projets",
-        "Utile quand l’artiste grandit"
-      ],
-      "wall": "Le mur professionnel"
-    },
-    {
-      "name": "Se rencontrer",
-      "image": "/kinda/plugin-led.png",
-      "alt": "Logo Kinda Plugin en LED",
-      "captions": [
-        "Le réseau · demain",
-        "Artistes, labels, lieux, techniciens",
-        "Les bonnes personnes au même endroit"
-      ],
-      "wall": "Le mur relationnel"
-    },
-    {
-      "name": "Jouer",
-      "image": "/kinda/licorne.png",
-      "alt": "La licorne KINDA",
-      "captions": [
-        "Les événements · demain",
-        "Soirées, showcases, ateliers",
-        "Face à un vrai public"
-      ],
-      "wall": "Le mur de la scène"
-    }
-  ],
   "gallery": {
     "heading": "Le talent ne manque pas. ",
     "headingMuted": "La place, si.",
@@ -287,7 +195,6 @@
     "skipLink": "Aller au contenu",
     "principlesHeading": "Quatre principes qu’on tient, toujours",
     "manifesteEyebrow": "Notre raison d’être",
-    "branchesHeading": "Cinq murs, une branche pour chacun",
     "roadmapHeading": "Ce qui existe déjà, ce qui arrive",
     "faqHeading": "Ce qu’on nous demande",
     "miniTag": "Kinda Mini · gratuit",

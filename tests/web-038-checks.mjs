@@ -120,58 +120,20 @@ await safe("1440", async () => {
   const label = await p.evaluate(() => document.querySelector(".figure-label")?.textContent || "");
   ck(label.includes("1 000"), `figure label « 1 000 » with U+202F (${JSON.stringify(label)})`);
 
-  // plateau
-  await goEl(p, "#branches", 0);
-  await p.waitForTimeout(400);
-  const head = await p.evaluate(() => {
-    const sec = document.querySelector("#branches"), vis = document.querySelector("#vision");
-    const kick = sec.querySelector(".plateau-head p");
-    return { kick: kick.getBoundingClientRect().top - sec.getBoundingClientRect().top, rhythm: parseFloat(getComputedStyle(vis).paddingTop) };
-  });
-  ck(Math.abs(head.kick - head.rhythm) <= 8, `plateau kicker on the section rhythm (${Math.round(head.kick)} px from the section top, sections use ${head.rhythm} px)`);
-  await goEl(p, "#branches .plateau-scroll", 0.4);
-  await p.waitForTimeout(1500);
-  const pl = await p.evaluate(() => {
-    const root = document.querySelector("[data-plateau]"); const scr = root.querySelector("[data-ecran]");
-    const n = root.querySelectorAll("[data-branch]").length;
-    const per = (root.offsetHeight - (innerHeight - 64)) / n / innerHeight;
-    const star = document.querySelector("[data-etoile]").getBoundingClientRect();
-    const cont = root.querySelector(".container"); const cr = cont.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(cont).paddingRight);
-    return { sizes: [...new Set([...scr.querySelectorAll("[data-mot]")].map((m) => getComputedStyle(m).fontSize))], per,
-      star: { w: star.width, h: star.height, inside: star.right <= cr.right - pad + 0.5 && star.left >= cr.left + pad - 0.5 } };
-  });
-  ck(pl.sizes.length === 1, `1440 the five verbs at one size (${pl.sizes.join(", ")})`);
-  ck(pl.per >= 0.35 && pl.per <= 0.45, `1440 scroll per branch ${(pl.per * 100).toFixed(0)} svh (~40)`);
-  ck(Math.abs(pl.star.w - 44) <= 1 && Math.abs(pl.star.h - 44) <= 1 && pl.star.inside, `plateau étoile 44 px inside the container (${pl.star.w} x ${pl.star.h}, inside ${pl.star.inside})`);
-  // programme: one style per row, active verb Regular
-  const prog = async () => p.evaluate(() => [...document.querySelectorAll("#branches .prog-btn")].map((bt) => {
-    const e = bt.querySelector(".etiquette"); const s = getComputedStyle(e);
-    return { cur: bt.getAttribute("aria-current") === "true", etq: `${s.backgroundColor}|${s.borderTopColor}|${s.color}`, w: getComputedStyle(bt.querySelector(".prog-verbe")).fontWeight };
-  }));
-  const a1 = await prog();
-  await p.locator('#branches button[aria-controls="branch-3"]').click();
-  await p.waitForTimeout(1600);
-  const a2 = await prog();
-  const changed = a1.map((r, i) => r.etq !== a2[i].etq ? i : -1).filter((i) => i >= 0);
-  const i1 = a1.findIndex((r) => r.cur), i2 = a2.findIndex((r) => r.cur);
-  ck(changed.length === 0 && i1 !== i2 && i2 === 3, `programme étiquettes keep one style when the highlight moves ${i1} -> ${i2} (rows changed: ${changed.join(",") || "none"})`);
-  const weights = new Set([...a1, ...a2].map((r) => r.w));
-  ck(weights.size === 1 && [...weights][0] === "400", `programme active verb Regular like the others (weights ${[...weights].join(",")})`);
-
   // grid spine and measures
   const grid = await p.evaluate(() => {
     const L = (s) => document.querySelector(s)?.getBoundingClientRect().left ?? NaN;
     const cont = document.querySelector("#ou-on-va .container"); const cs = getComputedStyle(cont); const cr = cont.getBoundingClientRect();
     const x0 = cr.left + parseFloat(cs.paddingLeft), inner = cr.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const g = parseFloat(getComputedStyle(document.querySelector(".roadmap-grid")).columnGap); const col = (inner - 11 * g) / 12;
+    const g = parseFloat(getComputedStyle(document.querySelector(".temps-grid")).columnGap); const col = (inner - 11 * g) / 12;
     const colX = (k) => x0 + (k - 1) * (col + g);
     const m = (sel) => { const e = document.querySelector(sel); const s = getComputedStyle(e); return { mw: parseFloat(s.maxWidth), fs: parseFloat(s.fontSize) }; };
     const wrap = getComputedStyle(document.querySelector(".mission-bio")).maxWidth;
     return { bio: L(".mission-bio .corps"), princ: L(".principle-text"), faq: L(".faq-list"), col7: colX(7), col4: colX(4), col1: colX(1),
-      body: L(".roadmap-body"), tag: L(".roadmap-tag"), bioM: m(".mission-bio .corps"), wrap };
+      body: L(".temps-nom"), tag: L(".temps-statut"), bioM: m(".mission-bio .corps"), wrap };
   });
   ck([grid.bio, grid.princ, grid.faq].every((x) => Math.abs(x - grid.col7) <= 1), `second column at column 7: mission bio ${Math.round(grid.bio)}, principles ${Math.round(grid.princ)}, FAQ ${Math.round(grid.faq)} (col 7 = ${Math.round(grid.col7)})`);
-  ck(Math.abs(grid.tag - grid.col1) <= 1 && Math.abs(grid.body - grid.col4) <= 1, `roadmap tag at col 1 (${Math.round(grid.tag)}/${Math.round(grid.col1)}), body at col 4 (${Math.round(grid.body)}/${Math.round(grid.col4)})`);
+  ck(Math.abs(grid.tag - grid.col1) <= 1 && Math.abs(grid.body - grid.col4) <= 1, `trois temps: status at col 1 (${Math.round(grid.tag)}/${Math.round(grid.col1)}), name at col 4 (${Math.round(grid.body)}/${Math.round(grid.col4)})`);
   const em = (m) => m.mw / m.fs;
   ck(em(grid.bioM) >= 24 && em(grid.bioM) <= 36 && grid.wrap === "none", `mission bio measure on the text: ${em(grid.bioM).toFixed(1)} em of its own size (wrapper max-width ${grid.wrap})`);
 
@@ -184,15 +146,13 @@ await safe("1440", async () => {
     const sr = soc?.getBoundingClientRect();
     const foot = document.querySelector(".footer .social-link .etiquette");
     return {
-      mission: gap("#vision .mission-head p", "#vision-title"), plateau: gap("#branches .plateau-head p", "#branches-title"),
+      mission: gap("#vision .mission-head p", "#vision-title"),
       tickerTop: `${tk.borderTopWidth} ${tk.borderTopColor}`, tickerBottom: `${tk.borderBottomWidth} ${tk.borderBottomColor}`,
       under: sr ? sr.top >= addr.bottom - 1 && Math.abs(sr.left - addr.left) <= 1 : false,
       footer: !!foot,
-      wrap: ["#ou-on-va-title", ".figure figcaption", ".faq-panel p", ".tiers-ligne"].map((s) => [s, getComputedStyle(document.querySelector(s)).textWrap || getComputedStyle(document.querySelector(s)).textWrapStyle]),
+      wrap: ["#ou-on-va-title", ".figure figcaption", ".faq-panel p"].map((s) => [s, getComputedStyle(document.querySelector(s)).textWrap || getComputedStyle(document.querySelector(s)).textWrapStyle]),
     };
   });
-  ck(misc.mission && misc.plateau && Math.abs(misc.mission.gap - misc.plateau.gap) <= 2 && misc.mission.fs === misc.plateau.fs && misc.mission.ls === misc.plateau.ls,
-    `one eyebrow rule: gap to title mission ${misc.mission ? Math.round(misc.mission.gap) : "?"} / plateau ${misc.plateau ? Math.round(misc.plateau.gap) : "?"} px`);
   ck(/^1(\.5)?px rgb\(255, 247, 250\)$/.test(misc.tickerTop) && /^1(\.5)?px rgb\(255, 247, 250\)$/.test(misc.tickerBottom), `hero ticker has rose-50 edges (${misc.tickerTop} / ${misc.tickerBottom})`);
   ck(misc.under, "contact: the social link sits under the address, aligned");
   ck(misc.footer, "footer: the social link uses the same étiquette + name pattern");
@@ -224,36 +184,6 @@ await safe("1440", async () => {
   }
   const off = top < 0 ? NaN : (top + bot) / 2 - info.height / 2;
   ck(Math.abs(off) <= 1.5, `FAQ « + » centred on its row (ink centre ${off.toFixed(1)} px from the centre)`);
-  await ctx.close();
-});
-
-// ---------- phone 375 x 812 (dpr 2) and tablet 768: plateau ----------
-for (const [w, h] of [[375, 812], [768, 1024]]) await safe(`${w} plateau`, async () => {
-  const { ctx, p } = await open(w, h, { deviceScaleFactor: 2 });
-  await goEl(p, "#branches", 0);
-  await p.waitForTimeout(1500);
-  const sampled = await p.evaluate(async () => {
-    const root = document.querySelector("#branches"); const mast = root.querySelector("[data-mast]");
-    const cards = [...root.querySelectorAll("[data-branch]")];
-    const bar = 56;
-    const r0 = root.getBoundingClientRect(); const y0 = scrollY + r0.top, y1 = y0 + root.offsetHeight;
-    const bad = [];
-    for (let y = y0; y < y1; y += 23) {
-      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const mr = mast.getBoundingClientRect();
-      if (mr.top > (w => w)(bar) + 30) continue; // not stuck yet
-      for (const c of cards) {
-        const cr = c.getBoundingClientRect(); const o = parseFloat(getComputedStyle(c).opacity);
-        if (cr.bottom > mr.bottom + 1 && cr.top < mr.bottom - 24 && o > 0.5) bad.push(`y${Math.round(y - y0)} card ${c.dataset.branch} ${Math.round(mr.bottom - cr.top)}px under, opacity ${o.toFixed(2)}`);
-      }
-    }
-    return bad;
-  });
-  ck(sampled.length === 0, `${w} no cut card or empty rose-50 strip under the sticky screen (${sampled.length} frames${sampled[0] ? "; e.g. " + sampled[0] : ""})`);
-  // one size for the five verbs (WEB-039: type panel, no LEDs)
-  const sizes = await p.evaluate(() => [...new Set([...document.querySelectorAll("#branches [data-mot]")].map((m) => getComputedStyle(m).fontSize))]);
-  ck(sizes.length === 1, `${w} the five verbs at one size (${sizes.join(", ")})`);
   await ctx.close();
 });
 

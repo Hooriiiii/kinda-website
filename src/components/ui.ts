@@ -9,7 +9,6 @@ import { site } from "../lib/site";
 type Aria = { main?: string; menu?: string; footer?: string };
 type Extra = {
   manifesteEyebrow?: string;
-  branchesHeading?: string;
   roadmapHeading?: string;
   faqHeading?: string;
   miniTag?: string;
@@ -28,7 +27,6 @@ export const ui = {
   principlesHeading: raw.principlesHeading,
   // An empty string hides the eyebrow.
   manifesteEyebrow: raw.manifesteEyebrow ?? "Le manifeste",
-  branchesHeading: raw.branchesHeading ?? "Cinq murs, une branche pour chacun",
   roadmapHeading: raw.roadmapHeading ?? "Où on va",
   faqHeading: raw.faqHeading ?? "Questions fréquentes",
   miniTag: raw.miniTag ?? "Kinda Plugin",

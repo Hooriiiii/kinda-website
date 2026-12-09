@@ -1,36 +1,24 @@
 ---
-// Aujourd'hui / Demain (#ou-on-va), on pale. Each row carries an Étiquette
-// (word + style, never colour alone): filled for a product status that is
-// live or announced (aujourd'hui, bientôt, the same filled « Bientôt » as the
-// Kinda Mini band), outline for demain. Étiquettes are shown in sentence case as in
-// the brandboard, whatever the case in site.json. Hover (wide, fine pointer): the text
-// column nudges 6 px and a prune rule draws under the row (CSS; no layout animation).
+// « Trois temps » (WEB-044 A, Théo « go A », 2026-12-09): what KINDA does, told once.
+// Replaces both « Cinq murs » (Services) and the old roadmap. On soft, typography only:
+// status word, names at H2, one short line; prune hairlines. No étiquettes, no ornament.
 import { site } from "../../lib/site";
 import ScrollWords from "../ScrollWords.astro";
 import { fr } from "../typo";
 import { ui } from "../ui";
-const isStatus = (y: string) => /aujourd|bient/i.test(y);
-const sentence = (y: string) => {
-  const t = y.trim().toLocaleLowerCase("fr");
-  return t.charAt(0).toLocaleUpperCase("fr") + t.slice(1);
-};
 ---
-<section id="ou-on-va" class="section" data-surface="pale" aria-labelledby="ou-on-va-title">
-  <div class="container roadmap-grid">
-    <ScrollWords as="h2" id="ou-on-va-title" class="h1 roadmap-title" text={ui.roadmapHeading} />
-    <ul class="roadmap-rows">
+<section id="ou-on-va" class="section temps" data-surface="soft" aria-labelledby="ou-on-va-title">
+  <div class="container temps-grid">
+    <p class="label temps-kicker">{site.nav[1]?.label}</p>
+    <ScrollWords as="h2" id="ou-on-va-title" class="h2 temps-title" text={ui.roadmapHeading} />
+    <ul class="temps-rows">
       {site.awards.map((r) => (
-        <li class="roadmap-row sf">
-          <p class="roadmap-tag"><span class:list={["etiquette", { "etiquette--fill": isStatus(r.year) }]}>{sentence(r.year)}</span></p>
-          <div class="roadmap-body">
-            <h3 class="h2 roadmap-name">{r.project}</h3>
-            <p class="legende roadmap-text">{fr(r.award)}</p>
-          </div>
+        <li class="temps-row sf">
+          <h3 class="label temps-statut">{r.year}</h3>
+          <p class="h2 temps-nom">{fr(r.project)}</p>
+          <p class="temps-ligne">{fr(r.award)}</p>
         </li>
       ))}
     </ul>
-    <div class="roadmap-aside">
-      <img src="/brand/licorne-rose.webp" alt="" width="261" height="297" loading="lazy" decoding="async" />
-    </div>
   </div>
 </section>

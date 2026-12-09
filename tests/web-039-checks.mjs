@@ -62,85 +62,14 @@ const shares = async (p, clip) => {
   }, buf.toString("base64"));
 };
 
-// ---------- page: no canvas / LED outside #lilt; plateau at 1440 ----------
-await safe("1440 plateau", async () => {
+// ---------- page: no canvas / LED outside #lilt ----------
+await safe("1440 page", async () => {
   const { ctx, p } = await open(1440, 900);
-  const outside = await p.evaluate(() => [...document.querySelectorAll("canvas, svg.led-sign, .led, [class*='plateau-led'], [data-led]")].filter((e) => !e.closest("#lilt")).map((e) => (e.closest("section")?.id || "?") + ":" + e.tagName.toLowerCase()));
-  ck(outside.length === 0, `no canvas or LED sign outside #lilt (${outside.join(", ") || "none"})`);
-  const branches = await p.evaluate(() => document.querySelectorAll("#branches canvas").length);
-  ck(branches === 0, `no canvas in #branches (${branches})`);
-
-  const wrapY = async (i) => p.evaluate((i) => {
-    const wrap = document.querySelector("#branches [style*='--n']"); const r = wrap.getBoundingClientRect();
-    return scrollY + r.top + ((i + 0.5) / 5) * Math.max(wrap.offsetHeight - innerHeight, 1);
-  }, i);
-  const bad = [];
-  let sizes = null;
-  for (const i of [0, 1, 2, 3, 4, 2]) {
-    await goY(p, await wrapY(i));
-    await p.waitForTimeout(900);
-    const s = await p.evaluate(() => {
-      const root = document.querySelector("#branches");
-      const btns = [...root.querySelectorAll("[data-prog]")];
-      const active = btns.findIndex((x) => x.getAttribute("aria-current") === "true");
-      const panel = root.querySelector("[data-ecran]");
-      const mots = [...root.querySelectorAll("[data-mot]")];
-      const pr = panel ? panel.getBoundingClientRect() : null;
-      // the verb readable in the panel: the one whose box sits inside the panel and is visible
-      const shown = mots.filter((m) => { const r = m.getBoundingClientRect(); const st = getComputedStyle(m); return st.visibility !== "hidden" && Math.abs(r.top - pr.top) < pr.height * 0.2; }).map((m) => Number(m.dataset.mot));
-      const verbe = active >= 0 ? btns[active].querySelector(".prog-verbe").textContent.trim().toUpperCase() : "";
-      const texte = shown.length === 1 ? [...mots[shown[0]].children].map((c) => c.textContent.trim()).join(" ").toUpperCase() : "";
-      const fit = mots.map((m) => [...m.children].map((c) => { const g = document.createRange(); g.selectNodeContents(c); return g.getBoundingClientRect().width; }));
-      const inner = panel.clientWidth;
-      const etq = [...root.querySelectorAll(".prog-etq .etiquette")].map((e) => e.classList.contains("etiquette--fill"));
-      const style = mots.map((m) => { const st = getComputedStyle(m); return { fs: st.fontSize, hollow: st.color === "rgba(0, 0, 0, 0)" && parseFloat(st.webkitTextStrokeWidth) > 0 }; });
-      return { active, index: panel ? Number(panel.dataset.index) : null, shown, verbe, texte, fit, inner, etq, style };
-    });
-    sizes = s;
-    if (!(s.active === i && s.index === i && s.shown.length === 1 && s.shown[0] === i && s.texte === s.verbe)) bad.push(`slice ${i}: name ${s.active}, index ${s.index}, panel ${s.shown.join("+")} « ${s.texte} » vs « ${s.verbe} »`);
-    if (i === 0) await p.screenshot({ path: path.join(out, "plateau-1440-today.png") });
-    if (i === 3) await p.screenshot({ path: path.join(out, "plateau-1440-tomorrow.png") });
-  }
-  ck(bad.length === 0, `1440 panel verb in sync with the programme (one index) ${bad.join(" | ")}`);
-  const fs1 = new Set(sizes.style.map((x) => x.fs));
-  ck(fs1.size === 1, `1440 the five verbs at one size (${[...fs1].join(", ")})`);
-  ck(parseFloat(sizes.style[0].fs) >= 88, `1440 verb at Display size or larger (${sizes.style[0].fs} >= 88px)`);
-  const over = sizes.fit.flat().filter((w) => w > sizes.inner);
-  ck(over.length === 0, `1440 every verb line inside the panel (widest ${Math.round(Math.max(...sizes.fit.flat()))} of ${sizes.inner}px)`);
-  const two = sizes.fit.filter((l) => l.length === 2).length;
-  ck(two === 1, `1440 SE RENCONTRER on two lines, the others on one (${sizes.fit.map((l) => l.length).join("")})`);
-  const pair = sizes.style.map((x, i) => x.hollow === !sizes.etq[i]);
-  ck(pair.every(Boolean), `today solid, tomorrow outlined (${sizes.style.map((x, i) => (sizes.etq[i] ? "today:" : "tomorrow:") + (x.hollow ? "outline" : "solid")).join(" ")})`);
+  const outside = await p.evaluate(() => [...document.querySelectorAll("canvas, svg.led-sign, .led, [data-led]")].filter((e) => !e.closest("#lilt")).map((e) => (e.closest("section")?.id || "?") + ":" + e.tagName.toLowerCase()));
+  ck(outside.length === 0, `no canvas / LED outside #lilt (${outside.join(", ") || "none"})`);
   await ctx.close();
 });
 
-// ---------- plateau at 375 (sticky panel) ----------
-await safe("375 plateau", async () => {
-  const { ctx, p } = await open(375, 812);
-  const bad = [];
-  for (const i of [0, 1, 3]) {
-    await p.evaluate((i) => {
-      const root = document.querySelector("#branches"); const c = document.getElementById("branch-" + i);
-      const y = i === 0 ? scrollY + root.querySelector("[data-ecran]").getBoundingClientRect().top - 120 : scrollY + c.getBoundingClientRect().top - 56 - root.querySelector("[data-mast]").offsetHeight - 8;
-      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-    }, i);
-    await p.waitForTimeout(800);
-    const s = await p.evaluate(() => {
-      const root = document.querySelector("#branches"); const panel = root.querySelector("[data-ecran]");
-      const on = [...root.querySelectorAll("[data-mot].is-on")].map((m) => Number(m.dataset.mot));
-      const fs = new Set([...root.querySelectorAll("[data-mot]")].map((m) => getComputedStyle(m).fontSize));
-      return { index: Number(panel.dataset.index), on, fs: [...fs] };
-    });
-    if (!(s.index === i && s.on.length === 1 && s.on[0] === i && s.fs.length === 1)) bad.push(`card ${i}: index ${s.index}, on ${s.on.join("+")}, sizes ${s.fs.join("/")}`);
-    if (i === 0) await p.screenshot({ path: path.join(out, "plateau-375-today.png") });
-    if (i === 3) await p.screenshot({ path: path.join(out, "plateau-375-tomorrow.png") });
-  }
-  ck(bad.length === 0, `375 sticky panel follows the lower-third, one size ${bad.join(" | ")}`);
-  await ctx.close();
-});
-
-// ---------- #lilt at 1440 and 375 ----------
-// (the phone at 2x, as phones are: at 1x a 3 px LED pitch blurs the joints into sub-pixels)
 for (const [w, h, dpr] of [[1440, 900, 1], [375, 740, 2]]) await safe(`${w} lilt`, async () => {
   const { ctx, p } = await open(w, h, { deviceScaleFactor: dpr });
   await goEl(p, "#lilt");

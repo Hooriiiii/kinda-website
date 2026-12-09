@@ -20,8 +20,6 @@ if (header) {
   const render = () => {
     const p = spring.x;
     header.style.transform = p ? `translate3d(0, ${(-100 * p).toFixed(2)}%, 0)` : "";
-    // how much of the bar is hidden: the phone plateau's sticky panel follows it (no strip above it)
-    document.documentElement.style.setProperty("--bar-hidden", Math.min(1, Math.max(0, p)).toFixed(3));
   };
   const tick = (t: number) => {
     const dt = last ? (t - last) / 1000 : 1 / 60;

@@ -720,7 +720,7 @@
   - 2026-12-09 lead: from Théo « pour la partie kinda plugins ça pourrait être plus haut et amélioré … Revoir les animations et partir vraiment sur celle de kinda-ecran » (2026-12-09).
 
 ### WEB-044 « Cinq murs »: three minimal, épuré directions
-- status: waiting-theo
+- status: done
 - role: web-art-director
 - claim: web-art-director run WEB-044 (design/ only), 2026-12-09
 - mission: MSN-03
@@ -734,3 +734,4 @@
 - evidence: design/web-044/{a-trois-temps,b-cinq-verbes,c-la-phrase}/ (HTML + PNG 1440/390, shot by lead), comparatif.md; AD recommends A
 - history:
   - 2026-12-09 lead: from Théo « je veux un rendu plus "epuré" et "minimaliste" » (2026-12-09).
+  - 2026-12-09 lead: Théo « go A » (2026-12-09). Built by lead: Services + roadmap merged into « Trois temps » (#ou-on-va, Awards.astro, soft), Services/plateau code and web-037 checks removed, nav « Où on va » dropped, Lilt seams recoloured; web-038/039/040/041 checks and e2e pass.
