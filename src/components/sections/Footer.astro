@@ -1,10 +1,16 @@
 ---
 // Footer on the rose flat: email, socials (same pattern as the contact block), anchor nav,
 // © line, then the pâle logo at full container width, bleeding off the bottom (brandboard 06). No shader.
+// The logo is drawn letter by letter here (not the <use> sprite) so its letters can rise with the
+// scroll as the footer enters (scripts/fx/footer.ts).
 import { site } from "../../lib/site";
-import Logo from "../Logo.astro";
+import raw from "../../../public/brand/logo-kinda-rose.svg?raw";
 import Socials from "../Socials.astro";
 import { ui } from "../ui";
+
+// shortcut: the path order of logo-kinda-rose.svg is hard-coded (K, A, D, N, I stem, I dot); re-check if the file changes
+const d = [...raw.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1]);
+const letters = [[0], [4, 5], [3], [2], [1]].map((g) => g.map((i) => d[i]));
 ---
 <footer class="footer" data-surface="rose">
   <div class="container">
@@ -18,6 +24,10 @@ import { ui } from "../ui";
       </nav>
     </div>
     <p class="footer-copy">© {site.year} {site.name}</p>
-    <Logo class="footer-logo" />
+    <span class="footer-logo">
+      <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        {letters.map((paths) => <g fill="currentColor" data-letter>{paths.map((p) => <path d={p} />)}</g>)}
+      </svg>
+    </span>
   </div>
 </footer>

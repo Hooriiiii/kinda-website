@@ -1,9 +1,10 @@
 ---
-// Word-by-word reveal (see scripts/reveal.ts): once, when the heading enters
-// the viewport, words rise and fade in 22 ms apart (the stagger is capped at
-// 14 words). `mark` lists phrases of `text` to wrap in the KINDA Surlignage
-// (<mark class="surlignage">), drawn after the words (scripts/fx/surlignage.ts).
-// The page budget is three marks. `load` reveals on page load (hero) instead.
+// Line-by-line title reveal (scripts/reveal.ts): at runtime the words are grouped
+// into lines, each line rises out of its own mask, once, when the title enters the
+// viewport (`load`: on page load, the hero's intro). The words are atoms for that
+// grouping. `mark` lists phrases of `text` to wrap in the KINDA Surlignage
+// (<mark class="surlignage">), drawn after its line (scripts/fx/surlignage.ts).
+// The page budget is three marks.
 import { fr } from "./typo";
 
 interface Props {
@@ -38,12 +39,11 @@ while (rest.length) {
   rest = rest.slice(best + phrase.length);
 }
 
-// Words are inline-blocks (they blur and lift). A token glued to the previous
+// Words are inline-blocks (a word never breaks across two lines). A token glued to the previous
 // one with no space (punctuation after a mark, « : » after a no-break space)
 // stays inline, so the line can never break inside the glue.
-let n = 0;
 let prevSpace = true;
-type Tok = { space: boolean; t: string; i: number; glued: boolean };
+type Tok = { space: boolean; t: string; glued: boolean };
 const tokens = (s: string): Tok[] =>
   s
     .split(/( +)/)
@@ -51,9 +51,9 @@ const tokens = (s: string): Tok[] =>
     .map((t) => {
       if (/^ +$/.test(t)) {
         prevSpace = true;
-        return { space: true, t: " ", i: 0, glued: false };
+        return { space: true, t: " ", glued: false };
       }
-      const tok = { space: false, t, i: n++, glued: !prevSpace || t.startsWith(" ") };
+      const tok = { space: false, t, glued: !prevSpace || t.startsWith(" ") };
       prevSpace = false;
       return tok;
     });
@@ -64,18 +64,16 @@ parts.forEach((p, k) => {
   const next = parts[k + 1];
   if (p.mark && next && next.toks[0] && !next.toks[0].space && next.toks[0].glued) p.tail.push(next.toks.shift()!);
 });
-const base = load ? "sw-load" : "sw";
-const cls = (k: Tok) => (k.glued ? `${base} sw-inline` : base);
-const styleOf = (k: Tok) => `--i:${load ? k.i : Math.min(k.i, 14)}`;
+const cls = (k: Tok) => (k.glued ? "sw sw-inline" : "sw");
 ---
-<Tag class={className} id={id} data-reveal={load ? undefined : ""}>{parts.map((p) =>
+<Tag class={className} id={id} data-reveal={load ? "load" : ""}>{parts.map((p) =>
   p.mark ? (
     p.tail.length ? (
-      <span class="nowrap"><mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)} style={styleOf(k)}>{k.t}</span>))}</mark>{p.tail.map((k) => <span class={cls(k)} style={styleOf(k)}>{k.t}</span>)}</span>
+      <span class="nowrap"><mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)}>{k.t}</span>))}</mark>{p.tail.map((k) => <span class={cls(k)}>{k.t}</span>)}</span>
     ) : (
-      <mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)} style={styleOf(k)}>{k.t}</span>))}</mark>
+      <mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)}>{k.t}</span>))}</mark>
     )
   ) : (
-    p.toks.map((k) => (k.space ? " " : <span class={cls(k)} style={styleOf(k)}>{k.t}</span>))
+    p.toks.map((k) => (k.space ? " " : <span class={cls(k)}>{k.t}</span>))
   )
 )}</Tag>

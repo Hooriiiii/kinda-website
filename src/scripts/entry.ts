@@ -4,9 +4,12 @@
  * current page does nothing. Loaded once from layouts/Base.astro as a module
  * (deferred, so it never blocks the first paint). No WebGL.
  */
+import "./smooth-scroll";
 import "./fx/topbar";
 import "./reveal";
 import "./fx/surlignage";
 import "./fx/services";
 import "./fx/faq";
-import "./smooth-scroll";
+import "./fx/ticker";
+import "./fx/magnetic";
+import "./fx/footer";
