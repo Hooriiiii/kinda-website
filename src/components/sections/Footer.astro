@@ -1,8 +1,9 @@
 ---
-// Footer on the rose flat: email, socials (same pattern as the contact block), anchor nav,
-// © line, then the pâle logo at full container width, bleeding off the bottom (brandboard 06). No shader.
-// The logo is drawn letter by letter here (not the <use> sprite) so its letters can rise with the
-// scroll as the footer enters (scripts/fx/footer.ts).
+// Footer on the rose flat. WEB-046 layout from twblocks footer1 (tommyjepsen, 21st.dev « footer »): two
+// columns, the brand and its line left, link columns right. KINDA version: the block's dark bg-foreground
+// becomes the rose flat (text prune), the brand name is KINDA's role line at H2, the address/legal column
+// is the email and the networks, one link column (footerNav); then the pâle logo at full width, bleeding
+// off the bottom (brandboard 06), its letters rising as the footer enters (scripts/fx/footer.ts).
 import { site } from "../../lib/site";
 import raw from "../../../public/brand/logo-kinda-rose.svg?raw";
 import Socials from "../Socials.astro";
@@ -14,12 +15,15 @@ const letters = [[0], [4, 5], [3], [2], [1]].map((g) => g.map((i) => d[i]));
 ---
 <footer class="footer" data-surface="rose">
   <div class="container">
-    <div class="footer-top">
-      <div class="footer-col">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <Socials />
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-8 items-start">
+      <div class="flex flex-col items-start gap-6">
+        <p class="h2 max-w-[14em]">{site.role}</p>
+        <div class="footer-col">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <Socials />
+        </div>
       </div>
-      <nav class="footer-col" aria-label={ui.aria.footer}>
+      <nav class="footer-col lg:justify-self-end" aria-label={ui.aria.footer}>
         {site.footerNav.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
     </div>

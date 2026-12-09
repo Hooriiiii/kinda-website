@@ -240,66 +240,28 @@ mark.surlignage::before {
 @keyframes star-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 @keyframes star-pop { from { scale: 0; } }
 @keyframes star-depth { from { translate: 0 calc(var(--depth, 0.1) * 160px); } to { translate: 0 calc(var(--depth, 0.1) * -160px); } }
-/* hero: the étoiles pop at the end of the intro timeline (.hero.is-in, scripts/reveal.ts) */
-.js .hero:not(.is-in) .star { scale: 0; }
-.js .hero.is-in .star {
-  animation: star-pop 0.5s var(--ease-back) calc(1s + var(--k, 0) * 60ms) both,
-    star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both;
-}
 @supports (animation-timeline: view()) {
   .star {
     animation: star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both, star-depth linear both;
     animation-timeline: auto, view();
   }
-  .js .hero.is-in .star {
-    animation: star-pop 0.5s var(--ease-back) calc(1s + var(--k, 0) * 60ms) both,
-      star-sway 14s var(--ease-soft) var(--sway, 0s) infinite alternate both, star-depth linear both;
-    animation-timeline: auto, auto, view();
-  }
 }
 
-/* ---------- Reveals (scripts/reveal.ts): one-shot, time-based, never reversed ----------
-   Titles (ScrollWords, [data-reveal]): split into lines at runtime; each line rises out of its own
-   mask (translateY 110 % -> 0, expo out, 0.09 s apart) when the title's top reaches 88 % of the
-   viewport. Until split the title is transparent (no flash of the unsplit text); without JS or with
-   reduced motion it is never hidden. The mask is a clip-path on the line box (never animated, no
-   layout change), open above and to the sides for accents and the surlignage overhang.
-   Blocks (.sf): fade and rise 32 px, power3 out, batched (0.08 s apart within one batch, --b). */
-.sw { display: inline-block; }
-.sw.sw-inline { display: inline; }
-div.sf { display: block; width: 100%; }
-.js [data-reveal]:not(.is-split) { opacity: 0; }
-.ln { display: block; clip-path: inset(-0.5em -0.3em 0 -0.3em); }
-.ln-in {
-  display: block; transform: translateY(110%);
-  transition: transform var(--dur-line) var(--ease-out-expo) calc(var(--l, 0) * var(--stagger-line));
+/* ---------- Reveals (motion/scroll.ts, WEB-045: GSAP SplitText + ScrollTrigger on Lenis) ----------
+   Titles ([data-reveal]): SplitText wraps each line in a mask (.ln-mask) and the line rises out of it.
+   The title stays transparent until it is split (no flash of the unsplit text). The hero's CTAs,
+   ticker, logo and stars stay hidden until the intro timeline owns them (.hero.is-in).
+   Without JS or with reduced motion nothing is hidden; if the script never runs, everything shows
+   after 2.5 s anyway (kinda-safety). The mask is a clip-path, open above and to the sides for
+   accents and the surlignage overhang (SplitText's own overflow: clip would cut them). */
+:where(div.sf) { display: block; width: 100%; } /* zero specificity: a block's flex/grid utilities win */
+.js [data-reveal]:not(.is-split),
+.js .hero:not(.is-in) :is(.hero-badge, .hero-actions, .hero-loop, .hero-logo, .star) {
+  opacity: 0;
+  animation: kinda-safety 0s 2.5s forwards;
 }
-.is-in > .ln > .ln-in { transform: none; }
-.js .sf {
-  opacity: 0; translate: 0 var(--rise-block);
-  transition: opacity var(--dur-block) var(--ease-out-power3), translate var(--dur-block) var(--ease-out-power3);
-  transition-delay: calc(var(--b, 0) * var(--stagger-block));
-}
-.js .sf.is-in { opacity: 1; translate: none; }
-/* Hero: one intro timeline, started with the title (.hero.is-in): the lines (1.1 s, 0.1 s apart),
-   the CTAs and the ticker from 0.25 s (24 px, 0.08 s apart), the logo settling from 0.94, the étoiles. */
-.hero .ln-in { transition-duration: var(--dur-hero); transition-delay: calc(var(--l, 0) * var(--stagger-hero)); }
-/* (transform, not translate: the CTAs' translate is the magnetic follow, kept in the list) */
-.js .hero-actions > *, .js .hero .ticker {
-  --in: calc(0.25s + var(--k, 0) * var(--stagger-block));
-  opacity: 0; transform: translateY(var(--rise-hero));
-  transition: opacity var(--dur-block) var(--ease-out-power3) var(--in), transform var(--dur-block) var(--ease-out-power3) var(--in),
-    translate var(--dur-follow) var(--ease-out-power3), scale 0.25s var(--ease-back);
-}
-.js .hero-actions > :nth-child(2) { --k: 1; }
-.js .hero .ticker { --k: 2; }
-.js .hero-logo {
-  opacity: 0; scale: 0.94;
-  transition: opacity var(--dur-hero) var(--ease-out-expo) 0.15s, scale var(--dur-hero) var(--ease-out-expo) 0.15s;
-}
-.js .hero.is-in :is(.hero-actions > *, .ticker) { opacity: 1; transform: none; }
-.js .hero.is-in .hero-logo { opacity: 1; scale: none; }
-
+@keyframes kinda-safety { to { opacity: 1; } }
+.ln-mask { overflow: visible !important; clip-path: inset(-0.5em -0.3em 0 -0.3em); }
 /* ---------- Topbar ---------- */
 .topbar { position: sticky; top: 0; z-index: 20; width: 100%; background: var(--rose-50); }
 .topbar-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); height: var(--bar-h); }
@@ -356,97 +318,17 @@ div.sf { display: block; width: 100%; }
 }
 @media (min-width: 810px) { .topbar-mobile { display: none; } }
 
-/* ---------- Hero ---------- */
-.hero {
-  position: relative; overflow: clip;
-  min-height: max(560px, min(calc(100svh - var(--bar-h)), 900px));
-  display: flex; flex-direction: column;
-  padding-top: var(--s-9);
-}
-.hero-inner { position: relative; z-index: 2; margin-block: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.hero-title { grid-column: 1 / span 9; text-wrap: balance; }
-.hero-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-7); }
-.hero-logo {
-  position: absolute; z-index: 1; color: var(--rose-50);
-  width: min(78vw, 1180px); right: -12%; bottom: -20%; pointer-events: none;
-}
+/* ---------- WEB-046 blocks: what the utilities (styles/blocks.css) do not carry ---------- */
+.hero { min-height: max(560px, min(calc(100svh - var(--bar-h)), 940px)); }
+.hero-title { text-wrap: balance; }
 .hero-logo svg { width: 100%; height: auto; }
-@media (max-width: 1199px) { .hero-title { grid-column: 1 / -1; } }
-@media (max-width: 809px) {
-  .hero { padding-top: var(--s-7); }
-  .hero-inner { margin-block: 0; }
-  .hero-logo { position: relative; width: 120vw; right: auto; bottom: auto; left: 50%; transform: translateX(-50%); margin-top: var(--s-7); margin-bottom: -16vw; }
-}
-
-/* ---------- Ticker: its own rose band, layered over the logo (the logo dives under it) ---------- */
-.ticker {
-  width: 100%; overflow: clip; margin-top: var(--s-8); padding-block: var(--s-4); position: relative; z-index: 2; background: var(--bg);
-  /* rose-50 edges: the band reads as an object the logo passes under, not a crop */
-  border-block: var(--border) solid var(--rose-50);
-}
-.ticker-track { display: flex; width: max-content; will-change: transform; } /* moved by scripts/fx/ticker.ts */
-.ticker-group { display: flex; align-items: center; white-space: nowrap; }
-.ticker-item { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--prune-900); }
-.ticker-sep { font: var(--t-h2); color: var(--prune-900); margin-inline: 0.5em; }
-
-/* ---------- Mission ---------- */
-.mission-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-.mission-head { grid-column: 1 / span 10; }
-.mission-statement { text-wrap: balance; }
-/* The second column of the page starts at column 7 (mission bio, principles, FAQ). */
-.mission-bio { grid-column: 7 / -1; }
-.mission-bio .corps { max-width: var(--measure); text-wrap: pretty; }
-@media (max-width: 1199px) { .mission-head, .mission-bio { grid-column: 1 / -1; } }
-
-/* ---------- Trois temps (#ou-on-va, WEB-044 A) ---------- */
-.temps { --line: var(--prune-900); }
-.temps-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.temps-kicker { grid-column: 1 / 4; text-transform: uppercase; padding-top: 0.6em; }
-.temps-title { grid-column: 4 / -1; margin-bottom: var(--s-8); text-wrap: balance; }
-.temps-rows { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: var(--hairline) solid var(--line); }
-.temps-row {
-  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
-  padding-block: var(--s-6); border-bottom: var(--hairline) solid var(--line);
-}
-.temps-statut { grid-column: 1 / 4; text-transform: uppercase; }
-.temps-nom { grid-column: 4 / 10; text-wrap: balance; }
-.temps-ligne { grid-column: 10 / -1; font: var(--t-ui-cap); color: var(--ink); text-wrap: pretty; }
-@media (max-width: 809px) {
-  .temps-kicker, .temps-title, .temps-statut, .temps-nom, .temps-ligne { grid-column: 1 / -1; }
-  .temps-title { margin-bottom: var(--s-6); }
-  .temps-row { row-gap: var(--s-2); padding-block: var(--s-5); }
-}
-
-/* ---------- Statement + figure (the one centred poster moment) ---------- */
-.statement { overflow: clip; }
-.statement-inner { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.statement-title { grid-column: 2 / span 10; text-align: center; text-wrap: balance; }
-.figure { grid-column: 3 / span 8; margin-top: var(--s-7); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
-/* The true value, as it is, in every frame (no count-up: a sourced figure is never shown false). */
+.timeline-beam { transform: scaleY(var(--beam, 1)); }
 .figure-value { font: var(--t-chiffre); letter-spacing: var(--tr-chiffre); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.figure-label { max-width: 26ch; text-wrap: balance; }
-.figure figcaption { font: var(--t-ui-cap); margin-top: var(--s-2); max-width: 64ch; text-wrap: balance; }
-.statement-licorne { position: absolute; right: 6%; bottom: 8%; width: 180px; height: auto; pointer-events: none; }
-@media (max-width: 1199px) { .statement-title, .figure { grid-column: 1 / -1; } }
-@media (max-width: 809px) { .statement-licorne { display: none; } .star--desk { display: none; } }
-
-/* ---------- Principes ---------- */
-.principles-title { margin-bottom: var(--s-7); max-width: 20ch; text-wrap: balance; }
-.principles-list { border-top: var(--hairline) solid var(--line); }
-.principle {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-3);
-  align-items: baseline;
-  padding-block: var(--s-6); border-bottom: var(--hairline) solid var(--line);
-}
-.principle-head { grid-column: 1 / span 6; display: flex; gap: var(--s-5); align-items: baseline; }
-.principle-num { font: var(--t-h2); letter-spacing: var(--tr-h2); color: var(--rose-700); flex: 0 0 auto; min-width: 2ch; font-variant-numeric: tabular-nums; }
-.principle-text { grid-column: 7 / -1; max-width: var(--measure); text-wrap: pretty; }
-@media (max-width: 809px) { .principle-head, .principle-text { grid-column: 1 / -1; } }
+.caption { font: var(--t-ui-cap); }
+@media (max-width: 809px) { .star--desk { display: none; } }
 
 /* ---------- Questions ---------- */
-.faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-.faq-grid > .h1 { grid-column: 1 / span 5; text-wrap: balance; }
-.faq-list { grid-column: 7 / -1; border-top: var(--hairline) solid var(--line); }
+.faq-list { border-top: var(--hairline) solid var(--line); }
 .faq-item { border-bottom: var(--hairline) solid var(--line); }
 .faq-q { margin: 0; font: var(--t-legende); }
 .faq-btn {
@@ -470,24 +352,17 @@ div.sf { display: block; width: 100%; }
 .faq-panel p { padding-bottom: var(--s-5); max-width: var(--measure); opacity: 0; translate: 0 6px; transition: opacity 0.15s linear, translate 0s linear 0.15s; }
 .faq-item.is-open .faq-panel { grid-template-rows: 1fr; visibility: visible; }
 .faq-item.is-open .faq-panel p { opacity: 1; translate: none; transition: opacity var(--dur-state) var(--ease-out-power3), translate var(--dur-state) var(--ease-out-power3); }
-@media (max-width: 1199px) { .faq-grid > .h1, .faq-list { grid-column: 1 / -1; } }
 
 /* ---------- Contact ---------- */
-.contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-.contact-main { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
-.contact-main .corps { max-width: var(--measure); text-wrap: pretty; }
 .contact-address { font: var(--t-ui-acc); user-select: all; }
 /* The networks sit under the address, in the same pattern as the footer: étiquette + underlined name. */
 .socials { display: flex; flex-direction: column; gap: var(--s-1); }
-.contact-main .socials { margin-top: calc(-1 * var(--s-3)); }
 .social-link { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; font: var(--t-ui-acc); text-decoration: none; }
 .social-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .social-link:hover .social-name { text-decoration-thickness: 2px; }
-@media (max-width: 1199px) { .contact-main { grid-column: 1 / -1; } }
 
 /* ---------- Footer ---------- */
 .footer { overflow: clip; padding-top: var(--s-8); }
-.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-6); }
 .footer-col { display: flex; flex-direction: column; }
 .footer-col a { font: var(--t-ui-acc); color: var(--prune-900); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
 .footer-copy { font: var(--t-ui-cap); margin-top: var(--s-7); }
@@ -503,10 +378,7 @@ div.sf { display: block; width: 100%; }
 /* ---------- Reduced motion: everything in place, nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
-  .star, .js .hero.is-in .star { animation: none; }
-  .js .hero:not(.is-in) .star { scale: none; }
-  .js [data-reveal]:not(.is-split), .js .sf, .js .hero-logo { opacity: 1; translate: none; scale: none; }
-  .js .hero-actions > *, .js .hero .ticker { opacity: 1; transform: none; }
-  .ln-in { transform: none; }
+  .star { animation: none; }
+  .js [data-reveal]:not(.is-split), .js .hero:not(.is-in) :is(.hero-badge, .hero-actions, .hero-loop, .hero-logo, .star) { opacity: 1; }
   .js mark.surlignage:not(.is-drawn) { --undrawn: 0%; }
 }

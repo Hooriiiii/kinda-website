@@ -1,19 +1,21 @@
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { reducedMotion } from "./lib";
 
-// lenis smooth scrolling (lerp 0.1), exposed on window for programmatic scrolls.
-// Same-page anchor links glide too (1.1 s, expo out) instead of jumping; Lenis
-// honours each section's scroll-margin-top (the bar height, global.css).
-// Skipped entirely when the visitor prefers reduced motion (native jumps).
+// Lenis smooth scrolling (lerp 0.1), exposed on window for programmatic scrolls (ticker, scrollToY).
+// WEB-045: one rAF for the whole page: GSAP's ticker drives Lenis, and every Lenis scroll updates
+// ScrollTrigger, so scrubbed tweens follow the smoothed scroll, not the raw wheel.
+// Same-page anchor links glide (1.1 s, expo out); Lenis honours scroll-margin-top.
+// Reduced motion: no Lenis (native jumps).
+gsap.registerPlugin(ScrollTrigger);
 if (!reducedMotion()) {
   const lenis = new Lenis({
     lerp: 0.1,
     anchors: { duration: 1.1, easing: (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)) },
   });
   window.__lenis = lenis;
-  const loop = (t: number) => {
-    lenis.raf(t);
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
 }

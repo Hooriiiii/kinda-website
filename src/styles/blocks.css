@@ -1,0 +1,21 @@
+/* WEB-046: Tailwind v4 for the block layouts (twblocks, Aceternity, React Bits), utilities only.
+   No preflight (global.css is the base) and no default theme: `--*: initial` drops Tailwind's palette,
+   fonts, shadows and radii, so only KINDA tokens exist as utilities. A `bg-violet-500`, `shadow-lg`,
+   `font-sans` Inter or `rounded-2xl` copied from a block generates nothing. Imported by layouts/Base.astro
+   after global.css, unlayered, so a utility wins over a base rule on the same element. */
+@theme {
+  --*: initial;
+  --spacing: 0.25rem;
+  --breakpoint-md: 50.625rem; /* 810 px, the site's phone/tablet edge */
+  --breakpoint-lg: 75rem; /* 1200 px */
+  --color-rose-50: #fff7fa;
+  --color-rose-100: #fedcec;
+  --color-rose-500: #fd8bc3;
+  --color-rose-700: #d6438b;
+  --color-prune-900: #3a0f26;
+  --color-prune-950: #2a0a1b;
+  --color-mauve-500: #7a5468;
+  --radius-card: 8px;
+  --radius-full: 999px;
+}
+@tailwind utilities;

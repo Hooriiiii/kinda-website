@@ -1,0 +1,29 @@
+---
+// Contact (#contact). WEB-046 layout from twblocks cta1 (tommyjepsen, 21st.dev « cta »): one centred
+// panel with a badge, a heading, a line and the action. KINDA version: the panel is the rose-100 field
+// with the 8 px radius (the block's bg-muted rounded-md, no shadow), badge = outline étiquette with
+// contact.label, the heading carries « y croient » in surlignage, one action only (mailto; the block's
+// « Jump on a call » pair and Lucide icons gone), wrapped in React Bits Magnet (leans to the pointer on
+// fine pointers; still on touch and with reduced motion). The address as plain text, then the networks.
+import { site } from "../../lib/site";
+import ScrollWords from "../ScrollWords.astro";
+import Socials from "../Socials.astro";
+import Magnet from "../reactbits/Magnet";
+import { fr } from "../typo";
+import { ui } from "../ui";
+const { contact } = site;
+---
+<section id="contact" class="section" data-surface="pale" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="sf flex flex-col items-center gap-6 text-center rounded-card bg-rose-100 px-5 py-16 md:px-14 lg:py-24">
+      <p class="etiquette">{contact.label}</p>
+      <ScrollWords as="h2" id="contact-title" class="h1 max-w-[14em]" text={contact.heading} mark={["y croient"]} />
+      <p class="corps max-w-[26em]">{fr(contact.text)}</p>
+      <Magnet client:visible padding={90} magnetStrength={4} maxOffset={14}>
+        <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{ui.contactCta}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+      </Magnet>
+      <p class="contact-address">{site.email}</p>
+      <Socials class="items-center" />
+    </div>
+  </div>
+</section>

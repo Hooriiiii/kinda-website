@@ -1,0 +1,30 @@
+---
+// Statement and its proof. WEB-046 layout from twblocks stats2 (tommyjepsen, 21st.dev « stats-section-
+// with-text »): words left, figures right. KINDA has one sourced figure (W-010), so the right column is
+// that figure alone, at Chiffre size, with its label and its source; no trend arrows, no deltas, no
+// bordered rounded tiles, no invented numbers. On the rose flat, the statement carries « La place » in
+// surlignage; the licorne sits under the figure, two étoiles. The figure is never counted up.
+import { site } from "../../lib/site";
+import { sourceLine } from "../ui";
+import ScrollWords from "../ScrollWords.astro";
+import Star from "../Star.astro";
+import { fr } from "../typo";
+const { gallery, figure } = site;
+const statement = `${gallery.heading.trim()} ${gallery.headingMuted.trim()}`;
+const stars = [
+  { size: 24, rotate: 10, style: "top:10%;left:6%;--depth:0.1;--sway:-3s", desk: true },
+  { size: 44, rotate: -8, style: "bottom:12%;left:44%;--depth:0.14;--sway:-5s", desk: true },
+];
+---
+<section class="section statement relative overflow-clip" data-surface="rose" aria-labelledby="statement-title">
+  {stars.map((s) => <Star class={`star${s.desk ? " star--desk" : ""}`} size={s.size} rotate={s.rotate} style={s.style} />)}
+  <div class="container relative z-1 grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-8 items-center">
+    <ScrollWords as="h2" id="statement-title" class="display max-w-[9em]" text={statement} mark={["La place"]} />
+    <figure class="sf relative flex flex-col gap-3 border-t-2 border-rose-50 pt-6">
+      <p class="figure-value">{fr(figure.value)}</p>
+      <p class="corps max-w-[16em]">{fr(figure.label)}</p>
+      <figcaption class="caption max-w-[36em]">{fr(sourceLine(figure.source))}</figcaption>
+      <img class="hidden md:block absolute right-0 bottom-full mb-4 w-[120px] h-auto pointer-events-none" src="/brand/licorne-contour-pale.webp" alt="" width="269" height="297" loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</section>

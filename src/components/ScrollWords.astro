@@ -1,10 +1,9 @@
 ---
-// Line-by-line title reveal (scripts/reveal.ts): at runtime the words are grouped
-// into lines, each line rises out of its own mask, once, when the title enters the
-// viewport (`load`: on page load, the hero's intro). The words are atoms for that
-// grouping. `mark` lists phrases of `text` to wrap in the KINDA Surlignage
-// (<mark class="surlignage">), drawn after its line (scripts/fx/surlignage.ts).
-// The page budget is three marks.
+// Line-by-line title reveal (motion/scroll.ts, WEB-045): GSAP SplitText cuts the title into masked
+// lines at runtime and each line rises out of its mask, once, when the title enters the viewport
+// (`load`: on page load, the hero's intro). The markup stays plain text, so no-JS and screen readers
+// get one ordinary heading. `mark` lists phrases of `text` to wrap in the KINDA Surlignage
+// (<mark class="surlignage">), drawn once its line has landed. The page budget is three marks.
 import { fr } from "./typo";
 
 interface Props {
@@ -38,42 +37,5 @@ while (rest.length) {
   segs.push({ text: phrase, mark: true });
   rest = rest.slice(best + phrase.length);
 }
-
-// Words are inline-blocks (a word never breaks across two lines). A token glued to the previous
-// one with no space (punctuation after a mark, « : » after a no-break space)
-// stays inline, so the line can never break inside the glue.
-let prevSpace = true;
-type Tok = { space: boolean; t: string; glued: boolean };
-const tokens = (s: string): Tok[] =>
-  s
-    .split(/( +)/)
-    .filter(Boolean)
-    .map((t) => {
-      if (/^ +$/.test(t)) {
-        prevSpace = true;
-        return { space: true, t: " ", glued: false };
-      }
-      const tok = { space: false, t, glued: !prevSpace || t.startsWith(" ") };
-      prevSpace = false;
-      return tok;
-    });
-const parts = segs.map((s) => ({ mark: s.mark, toks: tokens(s.text), tail: [] as Tok[] }));
-// Punctuation glued to the end of a mark (« qui émergent : ») moves into a
-// no-wrap group with the mark, so it can never start the next line.
-parts.forEach((p, k) => {
-  const next = parts[k + 1];
-  if (p.mark && next && next.toks[0] && !next.toks[0].space && next.toks[0].glued) p.tail.push(next.toks.shift()!);
-});
-const cls = (k: Tok) => (k.glued ? "sw sw-inline" : "sw");
 ---
-<Tag class={className} id={id} data-reveal={load ? "load" : ""}>{parts.map((p) =>
-  p.mark ? (
-    p.tail.length ? (
-      <span class="nowrap"><mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)}>{k.t}</span>))}</mark>{p.tail.map((k) => <span class={cls(k)}>{k.t}</span>)}</span>
-    ) : (
-      <mark class="surlignage">{p.toks.map((k) => (k.space ? " " : <span class={cls(k)}>{k.t}</span>))}</mark>
-    )
-  ) : (
-    p.toks.map((k) => (k.space ? " " : <span class={cls(k)}>{k.t}</span>))
-  )
-)}</Tag>
+<Tag class={className} id={id} data-reveal={load ? "load" : ""}>{segs.map((s) => (s.mark ? <mark class="surlignage">{s.text}</mark> : s.text))}</Tag>

@@ -1,0 +1,39 @@
+---
+// Hero. WEB-046 layout from twblocks hero1 (tommyjepsen, 21st.dev « animated-hero »): one centred column,
+// a small badge, the big title, two buttons. KINDA version: on the rose flat, the badge is an outline
+// étiquette with site.role, the title is the tagline (H1 and LCP, one surlignage on « grandir »), the
+// buttons are KINDA pills (no Lucide icons, no secondary paragraph). Below, the pâle KINDA logo rises
+// from the bottom edge and the ticker words run over it on a wave (React Bits CurvedLoop, decorative).
+// Three étoiles. Entrance: motion/scroll.ts (GSAP SplitText). No image request.
+import { site } from "../../lib/site";
+import ScrollWords from "../ScrollWords.astro";
+import Logo from "../Logo.astro";
+import Star from "../Star.astro";
+import CurvedLoop from "../reactbits/CurvedLoop";
+import { ui } from "../ui";
+
+const vision = site.nav[0];
+const loop = site.ticker.split("·").map((s) => s.trim()).filter(Boolean).join(" · ");
+const stars = [
+  { size: 44, rotate: 8, style: "top:16%;left:9%;--depth:0.16;--sway:-2s", desk: true },
+  { size: 24, rotate: -10, style: "top:12%;right:8%;--depth:0.08;--sway:-7s" },
+  { size: 24, rotate: 12, style: "top:44%;right:14%;--depth:0.12;--sway:-11s", desk: true },
+];
+---
+<section id="top" class="hero relative flex flex-col overflow-clip" data-surface="rose">
+  {stars.map((s) => <Star class={`star${s.desk ? " star--desk" : ""}`} size={s.size} rotate={s.rotate} style={s.style} />)}
+  <div class="container relative z-2 flex flex-col items-center gap-8 text-center pt-16 md:pt-24">
+    <p class="hero-badge etiquette">{site.role}</p>
+    <ScrollWords as="h1" class="display hero-title max-w-[14em]" text={site.tagline} mark={["grandir"]} load />
+    <div class="hero-actions flex flex-wrap justify-center gap-4">
+      <a class="btn" href={`mailto:${site.email}`}><span class="btn-label">{ui.contactCta}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href={vision.href}><span class="btn-label">{ui.heroSecondary}</span></a>
+    </div>
+  </div>
+  <div class="hero-foot relative mt-auto pt-12">
+    <Logo class="hero-logo block mx-auto w-[min(92vw,1180px)] text-rose-50 -mb-[6%]" />
+    <div class="hero-loop absolute inset-x-0 top-[38%] z-2 text-prune-900" aria-hidden="true">
+      <CurvedLoop client:idle marqueeText={loop} shape="wave" curveAmount={120} speed={1.2} fontSize={64} fontWeight={400} separator="·" interactive />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+// Principles (#principes). WEB-046 layout from twblocks feature6 (tommyjepsen, 21st.dev « feature-section-
+// with-bento-grid »): a bento of four, wide-narrow / narrow-wide. KINDA version: flat colour fields
+// (rose-100, rose-500, rose-500, rose-100), the 8 px KINDA radius, no border, no shadow; the block's Lucide
+// icon becomes the ordinal at H1 size, the badge and sub-paragraph are gone. Cells rise in a batch
+// (motion/scroll.ts). Each cell would take a visual later (notes.md, assets wanted); it works with type only.
+import { site } from "../../lib/site";
+import ScrollWords from "../ScrollWords.astro";
+import { fr } from "../typo";
+const pad = (v: number) => String(v).padStart(2, "0");
+const cells = [
+  { span: "lg:col-span-2", surface: "soft" },
+  { span: "", surface: "rose" },
+  { span: "", surface: "rose" },
+  { span: "lg:col-span-2", surface: "soft" },
+];
+---
+<section id="principes" class="section" data-surface="pale" aria-labelledby="principes-title">
+  <div class="container flex flex-col gap-12">
+    <ScrollWords as="h2" id="principes-title" class="h1 max-w-[14em]" text={site.ui.principlesHeading} />
+    <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {site.principles.map((p, i) => (
+        <li class:list={["sf principle-cell flex flex-col justify-between gap-12 rounded-card p-6 lg:p-8 min-h-[16rem] lg:min-h-[22rem]", cells[i]?.span]} data-surface={cells[i]?.surface ?? "soft"}>
+          <span class="h1" aria-hidden="true">{pad(i + 1)}</span>
+          <div class="flex flex-col gap-3">
+            <h3 class="h2 max-w-[14em]">{p.title}</h3>
+            <p class="body max-w-[30em]">{fr(p.description)}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

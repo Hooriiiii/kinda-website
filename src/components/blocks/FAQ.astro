@@ -1,0 +1,37 @@
+---
+// Questions (#questions). WEB-046 layout from twblocks faq1 (tommyjepsen, 21st.dev « faq »): two columns,
+// the heading and one action on the left (sticky on desktop here), the accordion on the right. KINDA
+// version: the block's Radix accordion is replaced by the site's own (scripts/fx/faq.ts: one open at a
+// time, aria-expanded, « + » turning 45°, answers in the HTML so no-JS and search engines read them);
+// badge = outline étiquette with the footer's « Questions » label; Lucide PhoneCall gone; the button is
+// the KINDA ghost pill to the mail.
+import { site } from "../../lib/site";
+import ScrollWords from "../ScrollWords.astro";
+import { fr } from "../typo";
+import { ui } from "../ui";
+const badge = site.footerNav.find((l) => l.href.endsWith("#questions"))?.label;
+---
+<section id="questions" class="section" data-surface="soft" aria-labelledby="questions-title">
+  <div class="container grid gap-12 lg:grid-cols-2 lg:gap-8">
+    <div class="flex flex-col items-start gap-6 lg:sticky lg:top-[calc(var(--bar-h)_+_48px)] self-start">
+      {badge && <p class="etiquette">{badge}</p>}
+      <ScrollWords as="h2" id="questions-title" class="h1 max-w-[10em]" text={ui.faqHeading} />
+      <a class="btn btn--ghost" href={`mailto:${site.email}`}><span class="btn-label">{ui.contactCta}</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="faq-list" data-faq>
+      {site.faq.map((it, i) => (
+        <div class="faq-item sf is-open">
+          <h3 class="faq-q">
+            <button type="button" class="faq-btn" aria-expanded="true" aria-controls={`faq-${i}`} id={`faq-q-${i}`}>
+              <span>{fr(it.q)}</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+          </h3>
+          <div class="faq-panel" id={`faq-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+            <div><p class="body">{fr(it.a)}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

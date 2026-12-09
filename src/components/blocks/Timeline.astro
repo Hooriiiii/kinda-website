@@ -1,0 +1,39 @@
+---
+// « Trois temps » (#ou-on-va): today, soon, tomorrow. WEB-046 layout from Aceternity Timeline (manuarora700,
+// 21st.dev « timeline »): a vertical rail on the left, each step's label sticky beside its content, and a
+// beam that fills the rail as you scroll. KINDA version: static Astro markup (no React, no framer-motion);
+// the beam is a GSAP ScrollTrigger scrub on a CSS variable (motion/scroll.ts), a flat prune line on a
+// rose-500 hairline rail (the block's purple-to-blue gradient, faded mask, bold neutral-500 titles and
+// grey dots are gone). Labels in H1, names in H2, one line in Corps. Without JS or with reduced motion
+// the beam is full.
+import { site } from "../../lib/site";
+import ScrollWords from "../ScrollWords.astro";
+import { fr } from "../typo";
+import { ui } from "../ui";
+---
+<section id="ou-on-va" class="section temps" data-surface="soft" aria-labelledby="ou-on-va-title">
+  <div class="container">
+    <div class="grid gap-4 pl-12 lg:grid-cols-[1fr_2fr] lg:gap-8 mb-12 lg:mb-16">
+      <p class="label uppercase pt-[0.6em]">{site.nav[1]?.label}</p>
+      <ScrollWords as="h2" id="ou-on-va-title" class="h1 max-w-[16em]" text={ui.roadmapHeading} />
+    </div>
+    <div class="timeline relative" data-timeline>
+      <span class="timeline-rail absolute top-0 bottom-0 left-[11px] w-0.5 bg-rose-500" aria-hidden="true">
+        <span class="timeline-beam absolute inset-0 bg-prune-900 origin-top" data-timeline-beam></span>
+      </span>
+      <ol>
+      {site.awards.map((r) => (
+        <li class="timeline-step grid gap-4 pl-12 pb-16 lg:pb-32 lg:grid-cols-[1fr_2fr] lg:gap-8 last:pb-0">
+          <div class="lg:sticky lg:top-[calc(var(--bar-h)_+_48px)] self-start">
+            <h3 class="h1 relative"><span class="timeline-dot absolute -left-12 top-[0.38em] size-6 rounded-full bg-rose-100 border-2 border-prune-900" aria-hidden="true"></span>{r.year}</h3>
+          </div>
+          <div class="sf flex flex-col gap-5">
+            <p class="h2 max-w-[18em]">{fr(r.project)}</p>
+            <p class="corps max-w-[26em]">{fr(r.award)}</p>
+          </div>
+        </li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>

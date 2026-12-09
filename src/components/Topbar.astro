@@ -1,22 +1,27 @@
 ---
-// Pale sticky bar: KINDA logo, section anchors, contact ghost pill (ui.contactCta).
-// The current section is set by scripts/fx/topbar.ts (prune + underline, not colour alone).
+// Pale sticky bar. WEB-046 layout from twblocks header1 (tommyjepsen, 21st.dev « header »): three equal
+// columns on desktop, anchors left, KINDA logo centred, contact pill right; on phones logo left and the
+// menu button right. Kept from KINDA: the text « Menu »/« Fermer » button (no icon set), the opaque
+// slide-down panel and the current-section underline (scripts/fx/topbar.ts). Removed from the block:
+// Radix NavigationMenu and its dropdowns, the « Sign in / Get started » pair, Lucide icons, the shadow.
 // Without JS the phone menu button is hidden and the links stay visible (global.css).
 import { site } from "../lib/site";
 import { ui } from "./ui";
 import Logo from "./Logo.astro";
 
-// The last nav entry (-> #contact) is the pill; the others are anchor links.
 const links = site.nav.slice(0, -1);
 const cta = site.nav[site.nav.length - 1];
 ---
 <header class="topbar" data-topbar>
-  <div class="topbar-bar container">
-    <a href="/#top" class="topbar-logo"><Logo title={site.name} /></a>
-    <nav class="topbar-links" aria-label={ui.aria.main}>
+  <div class="topbar-bar container lg:grid! lg:grid-cols-3">
+    <nav class="topbar-links lg:justify-start" aria-label={ui.aria.main}>
       {links.map((l) => <a class="topbar-link" href={l.href} data-anchor={l.href.split("#")[1]}>{l.label}</a>)}
-      <a class="btn btn--ghost btn--sm" href={cta.href}><span class="btn-label">{ui.contactCta}</span></a>
+      <a class="btn btn--ghost btn--sm lg:hidden" href={cta.href}><span class="btn-label">{ui.contactCta}</span></a>
     </nav>
+    <a href="/#top" class="topbar-logo lg:justify-self-center lg:order-none -order-1"><Logo title={site.name} /></a>
+    <div class="hidden lg:flex justify-end">
+      <a class="btn btn--ghost btn--sm" href={cta.href}><span class="btn-label">{ui.contactCta}</span></a>
+    </div>
     <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="menu-mobile" data-menu-btn data-open={ui.menu.open} data-close={ui.menu.close}>{ui.menu.open}</button>
   </div>
   <nav id="menu-mobile" class="topbar-mobile" aria-label={ui.aria.menu} data-mobile-nav>
