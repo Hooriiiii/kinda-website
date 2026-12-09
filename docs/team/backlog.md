@@ -757,7 +757,7 @@
   - 2026-12-09 lead: verified; 21st.dev not used (needs Tailwind + framer-motion). Théo compares 4321 (current) and 4400 (alternative).
 
 ### WEB-046 Rethink the whole site from 21st.dev blocks + React Bits (GSAP, Lenis), KINDA art direction kept
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer run WEB-046 (tree: worktree, branch proto/blocks-21st), 2026-12-10
 - mission: MSN-03
@@ -769,6 +769,25 @@
   - a new version of the whole one-page site on its own branch, structure rethought from 21st.dev section blocks and React Bits components, motion with GSAP + ScrollTrigger, scroll with Lenis
   - KINDA art direction kept (palette, Archivo Narrow, logo, étoile, licorne, surlignage ≤ 3), pixels only in the Kinda Plugin block, positioning and W-005; copy from site.json
   - build, e2e, axe 0, Lighthouse mobile >= 90; screenshots per section at 1440/375; notes listing every block/component used and what was changed
-- evidence: none
+- evidence: branch proto/blocks-21st b03d28a + 24686fa (lead: hero badge used the old exclusive site.role, replaced by the positioning line); lead rebuilt and re-ran web-046-shots and redesign-e2e (all pass); fonts checked after load (Archivo Narrow; agent shots were taken before font load); served on 127.0.0.1:4410
 - history:
   - 2026-12-10 lead: from Théo « je veux que tu refasses le site. Que tu le repenses, que tu gardes la DA … que tu te bases sur un template de solution dont je t'ai donné » and his answer « Blocs 21st.dev + React Bits » (2026-12-10).
+  - 2026-12-10 lead: verified. 21st.dev registry needs an account key; blocks taken from the same authors' public MIT sources (twblocks, Aceternity). Asset wish list in design/web-046/notes.md.
+
+### WEB-047 Kinda Plugin block: clean transitions, starfield + living logo, no Actus/Motif
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer run WEB-047 (tree: worktree from proto/elias-vent), 2026-12-10
+- mission: MSN-03
+- gate: G4
+- depends: WEB-043
+- theo: listen — ask: does the block now feel right?
+- ask: none
+- done when:
+  - no pixel checkerboard seams: clean straight edges between #lilt and its neighbours
+  - one continuous hyperespace starfield behind every scene; the KINDA logo alive in the centre (kinda-ecran's first scenes: Apparition, Respiration, Tracé, Tramage); short messages from lilt.ecran around it; Kinda Mini clearly featured (KINDA mini lockup, Mini Lilt)
+  - Actus look removed (étiquettes, highlighted titles, scrolling bandeau, glitch), Motif card removed
+  - plugin scene and click-to-pass kept; checks adapted and passing; e2e, axe 0, Lighthouse mobile >= 95
+- evidence: none
+- history:
+  - 2026-12-10 lead: from Théo (2026-12-10): « la transition … un peu sèche … le damier de pixels en transition, je suis pas fan, faudrait peut-être une transition juste nette » ; « les étoiles en fond … on va très vite dans l'espace … et juste le logo qui bouge au milieu, on pourrait avoir des petits messages » ; « le truc breaking news … je déteste … La carte kinda, ça dégage. Il faut essayer de garder les premières animations de kinda écran. Et évidemment mettre en avant kinda mini ».

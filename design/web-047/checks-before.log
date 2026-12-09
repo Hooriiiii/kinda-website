@@ -1,0 +1,12 @@
+FAIL no seam element or canvas (4 seam nodes, 3 canvas)
+FAIL 1440 starfield keeps moving through a scene change (corner lit 25.6/25.6/25.6/25.6/25.6/25.6/25.6/25.6 %, every frame different)
+FAIL 1440 every scene on the hyperespace starfield, none of actus/glitch/motif/tempo: nom[apparition+pixels] > plugin[plugin] > but[actus+glitch+tramage] > gamme[motif] > premier[hyperespace] > gestes[tempo+actus] > payant[licorne]
+FAIL 1440 starfield drawn and moving on every scene (corner lit %: nom 25.6 NO, plugin 25.6 NO, but 33.9, gamme 25.6 NO, premier 25.6, gestes 28.7 NO, payant 25.6 NO)
+FAIL 1440 logo lit in its rect on every non-plugin scene (nom no rect, but no rect, gamme no rect, premier no rect, gestes no rect, payant no rect)
+PASS 1440 click on the plugin moves on within 1 s (but after 42 ms)
+FAIL 375 every scene on the hyperespace starfield, none of actus/glitch/motif/tempo: nom[apparition+pixels] > plugin[plugin] > but[actus+glitch+tramage] > gamme[motif] > premier[hyperespace] > gestes[tempo+actus] > payant[licorne]
+FAIL 375 starfield drawn and moving on every scene (corner lit %: nom 28.4 NO, plugin 28.4 NO, but 35.8, gamme 31.5, premier 28.4, gestes 29.7 NO, payant 28.4 NO)
+FAIL 375 logo lit in its rect on every non-plugin scene (nom no rect, but no rect, gamme no rect, premier no rect, gestes no rect, payant no rect)
+PASS 375 tap on the plugin moves on within 1 s (but after 44 ms)
+FAIL reduced motion: still frame (affiche, unchanged after 1 s), logo ? %, stars 25.6 %
+9 FAIL

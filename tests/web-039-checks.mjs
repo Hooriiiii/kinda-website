@@ -77,7 +77,7 @@ for (const [w, h, dpr] of [[1440, 900, 1], [375, 740, 2]]) await safe(`${w} lilt
   await p.waitForTimeout(400);
   const box = await p.evaluate(() => {
     const s = document.querySelector("#lilt"), c = s.querySelector("canvas"), r = s.getBoundingClientRect(), cr = c.getBoundingClientRect();
-    const others = [...s.querySelectorAll("canvas:not(.lilt-seam-canvas)")].length; // the seams are page-coloured dither, not LEDs
+    const others = s.querySelectorAll("canvas").length;
     return { h: r.height, ch: Math.min(cr.bottom, r.bottom) - Math.max(cr.top, r.top), canvases: others, title: document.getElementById("lilt-title")?.textContent.trim(), list: s.querySelector("[data-lilt-liste]")?.textContent || "", listClip: getComputedStyle(s.querySelector("[data-lilt-liste]")).clip, textes: JSON.parse(s.dataset.liltTextes || "null") };
   });
   // WEB-043: at least one full viewport (no 960 px cap any more)

@@ -6,7 +6,7 @@
 //    la licorne et l'étoile de ./formes.js (copie de kinda-ecran) ; pas de KINDA news ;
 //  - les Path2D sont créés au premier dessin (dans le Worker comme dans la page) ;
 //  - la police pixel est celle du site (../lilt/police-pixel.js, la même avec les accents français) ;
-//  - Archivo Narrow vient du site (self-hosted, chargée par le Worker : worker.js), jamais de Google Fonts.
+//  - WEB-047 : plus d'étiquettes ni de surlignages (le look Actus est retiré) : tout le texte est en police pixel.
 // Rien ne touche au DOM : tout tourne dans un Worker.
 import { LOGO_KINDA } from '../lilt/logo-forme.js';
 import { FORMES } from './formes.js';
@@ -59,7 +59,10 @@ const bbox = (d) => {
     x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]);
     y0 = Math.min(y0, n[i + 1]); y1 = Math.max(y1, n[i + 1]);
   }
-  return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  // Longueur approchée du tracé (somme des segments entre points) : sert au tracé progressif.
+  let L = 0;
+  for (let i = 2; i + 1 < n.length; i += 2) L += Math.hypot(n[i] - n[i - 2], n[i + 1] - n[i - 1]);
+  return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, L };
 };
 const prep = (f) => ({ ...f, p2d: f.paths.map((d) => new Path2D(d)), bb: f.paths.map(bbox) });
 let F = null;
@@ -72,8 +75,9 @@ const SOL = 141; // ligne de base des lettres (bas du K)
 
 // Dessine le logo KINDA centré en (cx, cy), haut de h pixels.
 // lettre(i, nom) peut renvoyer, pour chaque lettre : dx, dy (en pixels écran), rot (radians),
-// sx, sy (échelle), a (opacité), couleur, pivot ('centre' | 'sol'), cache (bool).
-export function logo(ctx, { cx, cy, h, couleur, lettre }) {
+// sx, sy (échelle), a (opacité), couleur, pivot ('centre' | 'sol'), cache (bool) ; contour > 0 : le trait
+// seulement, de cette épaisseur, et o.trace (0..1) la part du contour déjà dessinée (Tracé).
+export function logo(ctx, { cx, cy, h, couleur, lettre, contour = 0 }) {
   const f = formes()['logo-kinda'];
   const [, , vw, vh] = f.viewBox;
   const k = h / vh;
@@ -88,8 +92,16 @@ export function logo(ctx, { cx, cy, h, couleur, lettre }) {
     if (o.rot) ctx.rotate(o.rot);
     ctx.scale(k * (o.sx ?? 1), k * (o.sy ?? 1));
     ctx.translate(-px, -py);
-    ctx.fillStyle = o.couleur || couleur;
-    ctx.fill(f.p2d[pi]);
+    if (contour) {
+      ctx.strokeStyle = o.couleur || couleur;
+      ctx.lineWidth = contour / k;
+      if (o.trace != null) ctx.setLineDash([b.L * o.trace, b.L * 2]);
+      ctx.stroke(f.p2d[pi]);
+      ctx.setLineDash([]);
+    } else {
+      ctx.fillStyle = o.couleur || couleur;
+      ctx.fill(f.p2d[pi]);
+    }
     ctx.restore();
   });
   return { w: vw * k, h };
@@ -135,57 +147,6 @@ export function point(ctx, x, y, couleur, r = 1) {
 // Texte « afficheur » : police pixel 5 x 7 (align : 'gauche' | 'centre' | 'droite').
 export const largeurPixel = (t, s = 1) => lpPixel(t, s);
 export const textePixel = (ctx, t, x, y, couleur, s = 1, align = 'gauche') => tpPixel(ctx, t, x, y, couleur, s, align);
-
-// ---- Texte de marque (Archivo Narrow, substitut d'Arial Narrow dans Figma) ----
-export function texte(ctx, t, x, y, { px = 12, graisse = 600, couleur, align = 'left', base = 'alphabetic', espace = 0 } = {}) {
-  ctx.font = `${graisse} ${px}px "Archivo Narrow", "Arial Narrow", sans-serif`;
-  ctx.textAlign = align;
-  ctx.textBaseline = base;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = `${espace}px`;
-  ctx.fillStyle = couleur;
-  ctx.fillText(t, x, y);
-  const w = ctx.measureText(t).width;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-  return w;
-}
-export function mesure(ctx, t, px = 12, graisse = 600) {
-  ctx.font = `${graisse} ${px}px "Archivo Narrow", "Arial Narrow", sans-serif`;
-  return ctx.measureText(t).width;
-}
-// Coupe un texte en lignes de largeur max (Archivo Narrow).
-export function couper(ctx, t, max, px = 12, graisse = 600) {
-  const mots = String(t).split(/\s+/);
-  const lignes = [];
-  let l = '';
-  for (const m of mots) {
-    const essai = l ? `${l} ${m}` : m;
-    if (l && mesure(ctx, essai, px, graisse) > max) { lignes.push(l); l = m; } else l = essai;
-  }
-  if (l) lignes.push(l);
-  return lignes;
-}
-
-// Étiquette (composant « Élément / Étiquette ») : pilule pleine avec texte.
-export function etiquette(ctx, t, x, y, { px = 7, fond, couleur, align = 'left' } = {}) {
-  const w = Math.ceil(mesure(ctx, t, px, 700)) + px;
-  const h = Math.ceil(px * 1.45);
-  const x0 = Math.round(align === 'center' ? x - w / 2 : align === 'right' ? x - w : x);
-  ctx.fillStyle = fond;
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(x0, Math.round(y), w, h, h / 2); else ctx.rect(x0, Math.round(y), w, h);
-  ctx.fill();
-  texte(ctx, t, x0 + w / 2, Math.round(y) + h / 2 + 0.5, { px, graisse: 700, couleur, align: 'center', base: 'middle' });
-  return { w, h };
-}
-// Surlignage (composant « Texte / Surlignage ») : bande de couleur derrière le texte.
-export function surligne(ctx, t, x, y, { px = 12, fond, couleur, graisse = 600, progres = 1 } = {}) {
-  const w = mesure(ctx, t, px, graisse);
-  const pad = Math.ceil(px * 0.18);
-  ctx.fillStyle = fond;
-  ctx.fillRect(Math.round(x - pad), Math.round(y - px * 0.92), Math.ceil((w + pad * 2) * progres), Math.ceil(px * 1.12));
-  if (progres > 0.15) texte(ctx, t, x, y, { px, graisse, couleur });
-  return w;
-}
 
 // ---- Pixels ----
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
