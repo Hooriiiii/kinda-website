@@ -667,7 +667,7 @@
   - 2026-12-09 lead: verified and merged; Théo: « c'est le cap, mets-le au futur » applied (048b2bb). Waiting Théo's final look.
 
 ### WEB-041 Motion finish: one motion system, transform/opacity only, line reveals, magnetic CTAs
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer run WEB-041 (tree: worktree), 2026-12-09
 - mission: MSN-03
@@ -680,6 +680,7 @@
   - section titles reveal line by line from a mask; blocks reveal in batches; hero has one intro timeline; footer logo scrubbed; ticker speeds up with scroll velocity; CTAs magnetic on fine pointers
   - reduced motion = everything visible at once; no-JS = everything visible; CLS 0; no new dependency unless justified
   - build, all checks, e2e, axe 0, Lighthouse mobile >= 95
-- evidence: none
+- evidence: c97579f merged; agent stopped by Théo before its last run, lead finished on Théo's « continue » (2026-12-09): web-041 checks 10 FAIL before -> all pass; web-037/038/039/040 all pass; redesign-e2e all pass (axe 0); Lighthouse mobile perf 100, a11y 100, BP 100, LCP 1.4 s, CLS 0, TBT 40 ms; no new dependency; design/web-041/
 - history:
   - 2026-12-09 lead: created from Théo: « appliquer cette propreté dans le site de kinda » (2026-12-09), reference = a private preview (WordPress theme with GSAP 3.15 + ScrollTrigger + Lenis); timings read by lead.
+  - 2026-12-09 lead: verified and merged; waiting Théo's look.
