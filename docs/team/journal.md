@@ -40,3 +40,4 @@
 - 2026-12-09 lead: WEB-041 finished by lead after the agent was stopped; verified and merged.
 - 2026-12-09 lead: WEB-042 (Cinq murs directions, AD) and WEB-043 (Kinda Plugin on kinda-ecran scenes) claimed.
 - 2026-12-09 lead: WEB-044 A built and merged (Trois temps replaces Cinq murs + roadmap).
+- 2026-12-09 lead: WEB-043 verified and merged; all checks pass.

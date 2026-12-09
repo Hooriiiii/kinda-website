@@ -703,7 +703,7 @@
   - 2026-12-09 lead: Théo on A/B/C: « je veux un rendu plus "epuré" et "minimaliste" » (2026-12-09). None chosen; WEB-044 asks for minimal directions.
 
 ### WEB-043 Kinda Plugin block: taller, scenes ported from kinda-ecran
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer run WEB-043 (tree: worktree), 2026-12-09
 - mission: MSN-03
@@ -715,9 +715,10 @@
   - the block is taller (at least one full viewport on every screen, no 960 px cap)
   - the scenes reuse kinda-ecran's own scene code and helpers (logo apparition, tramage, signal rose, pixels, licorne, hyperespace, motif, tempo, actus-style labels and bandeau), carrying the lilt.ecran copy; the pixelated plugin scene and click-to-pass kept
   - all existing checks adapted and passing; e2e, axe 0, Lighthouse mobile >= 95
-- evidence: none
+- evidence: 638edf3 merged (33e28c1) on top of WEB-044 A; lead re-ran web-038/039/040/041/043 checks and redesign-e2e on the merged build: all pass; design/web-043/sheet-1440.png, sheet-375.png
 - history:
   - 2026-12-09 lead: from Théo « pour la partie kinda plugins ça pourrait être plus haut et amélioré … Revoir les animations et partir vraiment sur celle de kinda-ecran » (2026-12-09).
+  - 2026-12-09 lead: verified and merged; open: keep or drop « 124 BPM »; rounded card in Motif and pill étiquettes are kinda-ecran's own.
 
 ### WEB-044 « Cinq murs »: three minimal, épuré directions
 - status: done
