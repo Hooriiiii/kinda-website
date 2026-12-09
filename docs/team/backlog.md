@@ -686,7 +686,7 @@
   - 2026-12-09 lead: verified and merged; waiting Théo's look.
 
 ### WEB-042 « Cinq murs »: three new independent directions (idea and look), no pixels
-- status: claimed
+- status: waiting-theo
 - role: web-art-director
 - claim: web-art-director run WEB-042 (design/ only), 2026-12-09
 - mission: MSN-03
@@ -697,7 +697,7 @@
 - done when:
   - 3 independent directions in design/web-042/, each a self-contained HTML mock-up (1440 + 390) with real copy, no pixel/LED; at least one questions the idea itself (e.g. merged with the roadmap)
   - French comparison for Théo, anti-template check, build cost
-- evidence: none
+- evidence: design/web-042/{a-affiche,b-console,c-carrousel}/ (HTML + PNG 1440/390, shot by lead), design/web-042/comparatif.md; AD recommends A
 - history:
   - 2026-12-09 lead: from Théo « le rendu visuel et l'idée générale est pas ouf pour : Cinq murs, une branche pour chacun » (2026-12-09).
 

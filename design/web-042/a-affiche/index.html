@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-042 · A · L'affiche</title>
+<!--
+  DIRECTION A · « L'affiche » (questions the idea)
+  Idea (one line): « Cinq murs » and the roadmap « Ce qui existe déjà, ce qui arrive » become ONE
+  block, drawn as KINDA's own event poster (brandboard 06 « music all night »): the line-up is
+  KINDA's branches, billed by day: Aujourd'hui, Bientôt, Demain. Today and tomorrow told once.
+  The five walls survive as the five verbs that tag each name (« pour être vu »), and in the About
+  bio, which already says « Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour
+  chacun ». Replaces Services.astro AND Awards.astro (page about 1 viewport shorter, Camille point 4).
+
+  Borrowed from KINDA: the event visual of brandboard 06 (prune headline top left, three small
+  info columns, huge pale KINDA logo bleeding off the frame, the Pégase licorne in contour), the
+  rose-500 square formats, the étiquette, the étoile « à disperser sur les fonds rose ».
+
+  Type scale (KINDA/*): kicker libellé Medium 12 · headline Display 88/96 −3 % (48 on phone) ·
+  headliner « Kinda News » H1 72/80 −3 % · Bientôt names H2 46/56 −1.5 % · Demain names Console M
+  26/32 · verb tags libellé 12 uppercase · lines Console corps 15/22 (18 on desktop for the
+  headliner) · poster foot Console accent SemiBold 15.
+  Colour use: one rose-500 flat (impact background), all text prune-900 (7.57:1 on rose-500,
+  15:1 on rose-50 where a line crosses the logo). Logo, licorne and étoiles in rose-50 = signs.
+  No mauve (fails on rose-500). No rose text. No surlignage (page budget used).
+  Status: étiquette WORD per column (« Aujourd'hui » / « Bientôt » filled rose-50, « Demain »
+  prune outline) + billing size; never colour alone.
+  Grid: 12 columns, 32 px gutter, 48 px margins at 1440. Headline cols 1-9, licorne 10-12;
+  line-up columns 1-4 / 5-8 / 9-12. Phone: one column, 20 px margins.
+  Signature: the billing. Name size = how far the branch has come; étoiles 24 px sit between
+  names like on a festival line-up.
+  Copy: awards[] + services[] from site.json, ui.roadmapHeading as headline, nav label as kicker,
+  ticker phrase as the poster foot. PROPOSALS (content role to confirm): the verb tags
+  « pour créer / être vu / sortir / se rencontrer / jouer » (services[].name lowercased), and
+  splitting awards « Un label, des événements » into services' « Le label », « Le réseau »,
+  « Les événements ».
+
+  MOTION (site tokens from global.css, WEB-041)
+  - No pin. The block scrolls with the page.
+  - Enter: headline lines out of their mask (--dur-line, --ease-out-expo, existing line reveal);
+    then the three columns, one after another, 120 ms apart (opacity + translateY 24 px,
+    --dur-block, --ease-out-power3); the étoiles pop last (scale .6 -> 1, --dur-mark, --ease-back).
+  - Scroll-driven (CSS view-timeline, same as the WEB-041 ticker): the pale logo rises 8 % as the
+    block crosses the viewport, as if the poster were being pasted up. Transform only.
+  - Hover (fine pointer >= 810 px): a name nudges 6 px right and a prune 1.5 px rule draws under it
+    (scaleX, --dur-mark, --ease-pen). Focus-visible: prune ring. Names are not links today.
+  - prefers-reduced-motion: everything static, logo in place.
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 600; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --rose-50: #fff7fa; --rose-100: #fedcec; --rose-500: #fd8bc3;
+  --prune-900: #3a0f26;
+  --font: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --pad-x: 48px; --gutter: 32px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-50); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.affiche { position: relative; overflow: hidden; background: var(--rose-500); padding: 128px var(--pad-x) 0; }
+.wrap { position: relative; max-width: 1344px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
+
+.kicker { grid-column: 1 / -1; font: 500 12px/16px var(--font); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 24px; }
+.headline { grid-column: 1 / 10; font: 400 88px/96px var(--font); letter-spacing: -.03em; max-width: 11ch; }
+.licorne { grid-column: 10 / 13; justify-self: end; align-self: start; width: 220px; }
+
+.lineup { margin-top: 112px; row-gap: 56px; position: relative; z-index: 1; }
+.day { border-top: 1.5px solid var(--prune-900); padding-top: 20px; }
+.day:nth-child(1) { grid-column: 1 / 5; }
+.day:nth-child(2) { grid-column: 5 / 9; }
+.day:nth-child(3) { grid-column: 9 / 13; }
+
+.etq { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  border: 1.5px solid var(--prune-900); font: 500 12px/16px var(--font); letter-spacing: .05em; white-space: nowrap; }
+.etq.fill { background: var(--rose-50); border-color: var(--rose-50); }   /* filled pale on rose, prune word */
+
+.names { list-style: none; margin-top: 28px; }
+.name + .name { margin-top: 28px; }
+.tag { display: block; font: 500 12px/16px var(--font); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 6px; }
+.n { display: block; letter-spacing: -.015em; }
+.day--1 .n { font: 400 72px/80px var(--font); letter-spacing: -.03em; }
+.day--2 .n { font: 400 46px/56px var(--font); }
+.day--3 .n { font: 400 26px/32px var(--font); }
+.line { display: block; margin-top: 8px; font: 400 15px/22px var(--font); max-width: 34ch; }
+.day--1 .line { font-size: 18px; line-height: 26px; }
+
+.star { width: 24px; height: 24px; color: var(--rose-50); display: block; margin: 20px 0 0; }
+.star--44 { width: 44px; height: 44px; }
+.s1 { position: absolute; right: 30%; top: 40px; rotate: 14deg; }
+.s2 { position: absolute; left: 47%; top: 330px; rotate: -10deg; }
+
+/* the poster foot: the huge pale logo bleeding off the bottom edge, the ticker phrase over it */
+.foot { position: relative; height: 360px; margin-top: 72px; }
+.logo { position: absolute; right: -6%; bottom: -150px; width: 88%; max-width: 1240px; }
+.credit { position: absolute; left: 0; bottom: 40px; font: 600 15px/20px var(--font); letter-spacing: .02em; text-transform: uppercase; z-index: 1;
+  background: var(--rose-500); padding: 4px 0; }
+
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; }
+  .affiche { padding-top: 80px; }
+  .grid { grid-template-columns: 1fr; }
+  .headline, .day:nth-child(n), .licorne { grid-column: 1; }
+  .headline { font-size: 48px; line-height: 52px; }
+  .licorne { width: 120px; justify-self: end; margin-top: -24px; }
+  .lineup { margin-top: 48px; row-gap: 40px; }
+  .day--1 .n { font-size: 48px; line-height: 52px; }
+  .day--2 .n { font-size: 30px; line-height: 36px; }
+  .day--3 .n { font-size: 22px; line-height: 28px; }
+  .s1, .s2 { display: none; }
+  .foot { height: 180px; margin-top: 40px; }
+  .logo { width: 130%; right: -18%; bottom: -60px; }
+  .credit { font-size: 13px; bottom: 24px; max-width: 24ch; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="etoile" viewBox="0 0 96 96"><path fill="currentColor" d="M95.30 32.62C92.18 37.66 84.68 36.30 81.80 43.34C81.84 43.58 74.88 48.54 74.80 48.70C75.02 56.86 86.06 65.58 84.66 73.40C81.54 90.90 81.06 84.80 68.76 81.52C68.060 81.34 67.44 80.92 66.94 80.40C61.62 74.74 55.18 78.98 49.72 73.08C49.18 72.50 48.28 72.42 47.64 72.88C38.22 79.90 28.06 90.92 17.10 95.68C16.12 96.10 14.96 95.72 14.36 94.82C10.54 89.06 12.20 82.80 14.12 77.00C14.24 76.66 14.30 76.30 14.34 75.96C14.94 70.28 15.92 64.20 17.16 59.48C17.36 58.74 16.96 57.98 16.22 57.72L15.22 57.38C14.86 57.26 14.54 57.06 14.22 56.82C10.42 53.92 -0.61 49.56 0.02 44.26C0.32 38.36 16.62 35.54 20.540 33.02C23.60 29.74 29.74 25.72 30.40 21.18C32.84 11.04 38.14 -4.69 46.96 1.34C50.34 4.36 56.36 11.00 58.88 14.76C61.82 17.84 66.90 15.04 70.76 16.48C79.28 16.66 97.32 18.62 95.26 32.62H95.30Z"/></symbol>
+</svg>
+
+<section class="affiche" aria-labelledby="t">
+  <div class="wrap">
+    <div class="grid">
+      <p class="kicker">Ce qu’on fait</p>
+      <h2 class="headline" id="t">Ce qui existe déjà, ce qui arrive</h2>
+      <img class="licorne" src="../../../public/brand/licorne-contour-pale.webp" alt="">
+    </div>
+    <svg class="star star--44 s1" aria-hidden="true"><use href="#etoile"/></svg>
+    <svg class="star s2" aria-hidden="true"><use href="#etoile"/></svg>
+
+    <div class="grid lineup">
+      <section class="day day--1" aria-labelledby="d1">
+        <h3 id="d1"><span class="etq fill">Aujourd’hui</span></h3>
+        <ul class="names">
+          <li class="name"><span class="tag">Pour être vu</span><span class="n">Kinda News</span>
+            <span class="line">L’actu électro et festivals, par passion et prise à la source. Le cap&nbsp;: parler de toute la musique électronique, et en devenir un média majeur.</span></li>
+        </ul>
+      </section>
+
+      <section class="day day--2" aria-labelledby="d2">
+        <h3 id="d2"><span class="etq fill">Bientôt</span></h3>
+        <ul class="names">
+          <li class="name"><span class="tag">Pour créer</span><span class="n">Kinda Plugin</span>
+            <span class="line">Des plugins audio qui ont du caractère dès qu’on les ouvre.</span></li>
+          <li aria-hidden="true"><svg class="star"><use href="#etoile"/></svg></li>
+          <li class="name"><span class="tag">Pour créer</span><span class="n">Mini Lilt</span>
+            <span class="line">Le premier plugin de Kinda Mini, notre gamme gratuite&nbsp;: il travaille la voix.</span></li>
+        </ul>
+      </section>
+
+      <section class="day day--3" aria-labelledby="d3">
+        <h3 id="d3"><span class="etq">Demain</span></h3>
+        <ul class="names">
+          <li class="name"><span class="tag">Pour sortir</span><span class="n">Le label</span>
+            <span class="line">Sortir et développer ses projets.</span></li>
+          <li class="name"><span class="tag">Pour se rencontrer</span><span class="n">Le réseau</span>
+            <span class="line">Artistes, labels, lieux, techniciens.</span></li>
+          <li class="name"><span class="tag">Pour jouer</span><span class="n">Les événements</span>
+            <span class="line">Soirées, showcases, ateliers.</span></li>
+          <li class="name"><span class="tag">Pour être vu</span><span class="n">Interviews et nouveaux formats</span>
+            <span class="line">Kinda News donnera la parole aux têtes d’affiche, et une vraie place aux nouveaux noms.</span></li>
+          <li class="name"><span class="tag">Pour créer</span><span class="n">D’autres plugins</span>
+            <span class="line">Dont les premiers payants, comme Kinda Lilt, la version complète de notre plugin vocal.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="foot">
+      <img class="logo" src="../../../public/brand/logo-kinda-pale.svg" alt="" width="314" height="142">
+      <p class="credit">De ceux qui émergent aux plus grands · Depuis la Bretagne</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
