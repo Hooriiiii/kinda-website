@@ -684,3 +684,36 @@
 - history:
   - 2026-12-09 lead: created from Théo: « appliquer cette propreté dans le site de kinda » (2026-12-09), reference = a private preview (WordPress theme with GSAP 3.15 + ScrollTrigger + Lenis); timings read by lead.
   - 2026-12-09 lead: verified and merged; waiting Théo's look.
+
+### WEB-042 « Cinq murs »: three new independent directions (idea and look), no pixels
+- status: claimed
+- role: web-art-director
+- claim: web-art-director run WEB-042 (design/ only), 2026-12-09
+- mission: MSN-03
+- gate: G4
+- depends: none
+- theo: decide — ask: which direction (or none)?
+- ask: none
+- done when:
+  - 3 independent directions in design/web-042/, each a self-contained HTML mock-up (1440 + 390) with real copy, no pixel/LED; at least one questions the idea itself (e.g. merged with the roadmap)
+  - French comparison for Théo, anti-template check, build cost
+- evidence: none
+- history:
+  - 2026-12-09 lead: from Théo « le rendu visuel et l'idée générale est pas ouf pour : Cinq murs, une branche pour chacun » (2026-12-09).
+
+### WEB-043 Kinda Plugin block: taller, scenes ported from kinda-ecran
+- status: claimed
+- role: web-design-engineer
+- claim: web-design-engineer run WEB-043 (tree: worktree), 2026-12-09
+- mission: MSN-03
+- gate: G4
+- depends: WEB-041
+- theo: listen — ask: does it now feel like kinda-ecran?
+- ask: none
+- done when:
+  - the block is taller (at least one full viewport on every screen, no 960 px cap)
+  - the scenes reuse kinda-ecran's own scene code and helpers (logo apparition, tramage, signal rose, pixels, licorne, hyperespace, motif, tempo, actus-style labels and bandeau), carrying the lilt.ecran copy; the pixelated plugin scene and click-to-pass kept
+  - all existing checks adapted and passing; e2e, axe 0, Lighthouse mobile >= 95
+- evidence: none
+- history:
+  - 2026-12-09 lead: from Théo « pour la partie kinda plugins ça pourrait être plus haut et amélioré … Revoir les animations et partir vraiment sur celle de kinda-ecran » (2026-12-09).

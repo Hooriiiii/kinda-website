@@ -38,3 +38,4 @@
 - 2026-12-09 lead: WEB-040 verified and merged; all checks pass.
 - 2026-12-09 lead: WEB-041 claimed (motion finish after the reference site).
 - 2026-12-09 lead: WEB-041 finished by lead after the agent was stopped; verified and merged.
+- 2026-12-09 lead: WEB-042 (Cinq murs directions, AD) and WEB-043 (Kinda Plugin on kinda-ecran scenes) claimed.
