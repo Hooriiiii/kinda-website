@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-044 · C · La phrase</title>
+<!--
+  DIRECTION C · « La phrase » (Services only; Awards stays, best trimmed to its Demain lines)
+  Idea (one line): the block is one paragraph you read, not a layout you scan. Five walls, five
+  answers, written as sentences; the status of each branch is a small word set inside the line.
+
+  Type: two sizes only. 46/56 −1.5 % (KINDA/H2) for the paragraph; 15/22 (Console corps) for the
+  kicker, the inline status words (Medium, uppercase, +0.05em) and the closing line.
+  Phone: 30/38 and 15/22 (status words 13/18 inline, the one exception, so they sit in a 30 line).
+  Colour: rose-100 flat. All text prune-900 (13.1:1). No line, no rule, no sign at all.
+  Status: the WORD inline after each branch; nothing is told by colour.
+  Grid: 12 columns, 32 px gutter, 48 px margins. Kicker cols 1-2, paragraph cols 3-11 (about 30
+  characters a line), closing line cols 3-6. Phone: one column, 20 px margins.
+  Signature: the small capitals inside the big sentence, like a credit in a programme.
+  Copy: ui.branchesHeading (first sentence), services[] (verbs, branches, statuses), bio.
+  PROPOSAL (web-content to confirm): the paragraph wording « Pour créer, Kinda Plugin… » and the
+  closing line, built from the bio.
+
+  MOTION (site tokens, global.css)
+  - Once, when the paragraph enters (IntersectionObserver): sentence after sentence fades in
+    (opacity only, --dur-block, --ease-out-power3), 150 ms apart; the closing line last.
+  - No pin, no scroll-driven effect, no hover.
+  - prefers-reduced-motion: none, everything in place.
+  Not implemented in this mock-up (static, for screenshots).
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+
+:root { --rose-100: #fedcec; --prune-900: #3a0f26; --font: "Archivo Narrow", "Arial Narrow", sans-serif; --pad-x: 48px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-100); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.phrase { padding: 200px var(--pad-x); }
+.wrap { max-width: 1344px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; }
+
+.small { font: 500 15px/22px var(--font); letter-spacing: .05em; text-transform: uppercase; }
+.kicker { grid-column: 1 / 3; padding-top: 16px; }
+.texte { grid-column: 3 / 12; font: 400 46px/56px var(--font); letter-spacing: -.015em; }
+.texte h2 { display: inline; font: inherit; }
+.texte p { display: inline; }
+/* the status word: a credit inside the line, lifted to sit on the x-height */
+.st { font: 500 15px/1 var(--font); letter-spacing: .05em; text-transform: uppercase; vertical-align: .9em; margin-left: .15em; white-space: nowrap; }
+.fin { grid-column: 3 / 7; margin-top: 64px; font: 400 15px/22px var(--font); max-width: 40ch; }
+
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; }
+  .phrase { padding: 112px var(--pad-x); }
+  .grid { grid-template-columns: 1fr; }
+  .kicker, .texte, .fin { grid-column: 1; }
+  .kicker { padding-top: 0; margin-bottom: 24px; }
+  .texte { font-size: 30px; line-height: 38px; letter-spacing: -.01em; }
+  .st { font-size: 13px; }
+  .fin { margin-top: 40px; }
+}
+</style>
+</head>
+<body>
+<section class="phrase" aria-labelledby="t">
+  <div class="wrap grid">
+    <p class="kicker small">Ce qu’on fait</p>
+    <div class="texte">
+      <h2 id="t">Cinq murs, une branche pour chacun.</h2>
+      <p>Pour créer, Kinda Plugin<span class="st">bientôt</span>. Pour être vu, Kinda News<span class="st">aujourd’hui</span>. Pour sortir, un label<span class="st">demain</span>. Pour se rencontrer, un réseau<span class="st">demain</span>. Pour jouer, des événements<span class="st">demain</span>.</p>
+    </div>
+    <p class="fin">Un artiste qui monte bute sur cinq murs. KINDA l’aide à les passer, et reste là quand il est devenu grand. De ceux qui émergent aux plus grands.</p>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-044 · A · Trois temps</title>
+<!--
+  DIRECTION A · « Trois temps » (merges Services AND Awards)
+  Idea (one line): what KINDA does, told once, in three rows: Aujourd'hui, Bientôt, Demain.
+  Keeps WEB-042 A's idea (one block for today / soon / tomorrow), drops the poster: no logo,
+  no licorne, no étoile, no étiquette. Three rows of equal weight, so no empty rose area.
+  Replaces Services.astro and Awards.astro; the « cinq murs » sentence stays in the About bio.
+
+  Type: two sizes only. 46/56 −1.5 % (KINDA/H2) for the heading and the names; 15/22 (Console
+  corps) for the status words (Medium, uppercase, +0.05em) and the lines. Phone: 30/36 and 15/22.
+  Colour: rose-100 flat (the studio backdrop, softer than rose-500, sits between the pale About
+  and the night Lilt screen). All text prune-900 (13.1:1). Hairlines prune-900 1 px. No rose text.
+  Status: the WORD heads each row; nothing is told by colour.
+  Grid: 12 columns, 32 px gutter, 48 px margins. Status cols 1-3, names 4-9, line 10-12.
+  Phone: one column, 20 px margins.
+  Signature: the three hairlines and the empty left column; nothing else.
+  Copy: ui.roadmapHeading, nav label, awards[] + services[]. PROPOSALS (web-content to confirm):
+  the three names lines (grouping awards + services) and the shortened Aujourd'hui / Bientôt lines.
+
+  MOTION (site tokens, global.css)
+  - Once, when the block enters (IntersectionObserver, threshold .2): each hairline draws from the
+    left (scaleX 0 -> 1, --dur-line, --ease-out-expo), then its row fades up 12 px
+    (opacity + translateY, --dur-block, --ease-out-power3), rows 90 ms apart. Transform/opacity only.
+  - No pin, no scroll-driven effect, no hover.
+  - prefers-reduced-motion: none, everything in place.
+  Not implemented in this mock-up (static, for screenshots).
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+
+:root { --rose-100: #fedcec; --prune-900: #3a0f26; --font: "Archivo Narrow", "Arial Narrow", sans-serif; --pad-x: 48px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-100); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.temps { padding: 160px var(--pad-x); }
+.wrap { max-width: 1344px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; }
+
+.small { font: 500 15px/22px var(--font); letter-spacing: .05em; text-transform: uppercase; }
+.big { font: 400 46px/56px var(--font); letter-spacing: -.015em; }
+.line { font: 400 15px/22px var(--font); max-width: 32ch; }
+
+.kicker { grid-column: 1 / 4; padding-top: 14px; }
+h2 { grid-column: 4 / 13; max-width: 16ch; }
+
+.rows { margin-top: 120px; list-style: none; }
+.row { border-top: 1px solid var(--prune-900); padding: 28px 0 56px; align-items: baseline; }
+.row:last-child { border-bottom: 1px solid var(--prune-900); }
+.row h3 { grid-column: 1 / 4; }
+.row .big { grid-column: 4 / 10; }
+.row .line { grid-column: 10 / 13; }
+
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; }
+  .temps { padding: 96px var(--pad-x); }
+  .grid { grid-template-columns: 1fr; row-gap: 12px; }
+  .kicker, h2, .row h3, .row .big, .row .line { grid-column: 1; }
+  .kicker { padding-top: 0; }
+  .big { font-size: 30px; line-height: 36px; letter-spacing: -.01em; }
+  .rows { margin-top: 64px; }
+  .row { padding: 20px 0 40px; }
+}
+</style>
+</head>
+<body>
+<section class="temps" aria-labelledby="t">
+  <div class="wrap">
+    <div class="grid">
+      <p class="kicker small">Ce qu’on fait</p>
+      <h2 class="big" id="t">Ce qui existe déjà, ce qui arrive</h2>
+    </div>
+
+    <ul class="rows">
+      <li class="row grid">
+        <h3 class="small">Aujourd’hui</h3>
+        <p class="big">Kinda News</p>
+        <p class="line">L’actu électro et festivals, par passion et prise à la source. Le cap&nbsp;: parler de toute la musique électronique.</p>
+      </li>
+      <li class="row grid">
+        <h3 class="small">Bientôt</h3>
+        <p class="big">Kinda Plugin, et Mini Lilt</p>
+        <p class="line">Des plugins audio qui ont du caractère dès qu’on les ouvre. Mini Lilt ouvre Kinda Mini, notre gamme gratuite.</p>
+      </li>
+      <li class="row grid">
+        <h3 class="small">Demain</h3>
+        <p class="big">Un label, un réseau, des événements, des interviews, d’autres plugins</p>
+        <p class="line">Pour accompagner les artistes, de ceux qui émergent aux plus grands, jusqu’à leur public, et bien après.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+</body>
+</html>

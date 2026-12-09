@@ -720,7 +720,7 @@
   - 2026-12-09 lead: from Théo « pour la partie kinda plugins ça pourrait être plus haut et amélioré … Revoir les animations et partir vraiment sur celle de kinda-ecran » (2026-12-09).
 
 ### WEB-044 « Cinq murs »: three minimal, épuré directions
-- status: claimed
+- status: waiting-theo
 - role: web-art-director
 - claim: web-art-director run WEB-044 (design/ only), 2026-12-09
 - mission: MSN-03
@@ -731,6 +731,6 @@
 - done when:
   - 3 minimal directions in design/web-044/ (HTML 1440 + 390, real copy), each with few elements, much white space, no decoration, no pin, no pixels
   - French comparison
-- evidence: none
+- evidence: design/web-044/{a-trois-temps,b-cinq-verbes,c-la-phrase}/ (HTML + PNG 1440/390, shot by lead), comparatif.md; AD recommends A
 - history:
   - 2026-12-09 lead: from Théo « je veux un rendu plus "epuré" et "minimaliste" » (2026-12-09).

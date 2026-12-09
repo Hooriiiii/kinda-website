@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEB-044 · B · Cinq verbes</title>
+<!--
+  DIRECTION B · « Cinq verbes » (Services only; Awards stays as is)
+  Idea (one line): five verbs, set large, one under the other; beside each, in small, the branch
+  that answers it and the wall it opens. The page reads like a list of what an artist needs.
+
+  Type: two sizes only. 88/96 −3 % (KINDA/Display) for the verbs; 15/22 (Console corps) for the
+  heading, the branch line (Medium) and the wall (Regular). Phone: 48/52 and 15/22.
+  Colour: rose-50 flat (continues the pale About; the separation is the first hairline and the
+  air above it). Text prune-900 (16:1); the wall line in mauve-500 (6.5:1, discreet text per the
+  charter). Hairlines prune-900 1 px. No rose text.
+  Status: the WORD after the branch name (« Kinda Plugin · bientôt »), from services[].captions[0].
+  Grid: 12 columns, 32 px gutter, 48 px margins. Heading cols 1-3 (top row only), verbs cols 1-8,
+  branch + wall cols 9-12, on the verb's baseline. Phone: one column, 20 px margins.
+  Signature: the scale jump, 88 against 15, with nothing in between.
+  Copy: ui.branchesHeading, services[].name, captions[0], wall. No proposal.
+
+  MOTION (site tokens, global.css)
+  - Once per row, when it enters (IntersectionObserver): the verb rises out of its line mask
+    (translateY 100 % -> 0, --dur-line, --ease-out-expo); its branch + wall fade in 120 ms later
+    (opacity only, --dur-block, --ease-out-power3). Transform/opacity only.
+  - No pin, no scroll-driven effect, no hover.
+  - prefers-reduced-motion: none, everything in place.
+  Not implemented in this mock-up (static, for screenshots).
+-->
+<style>
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 500; font-display: swap;
+  src: url("../../../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+
+:root { --rose-50: #fff7fa; --prune-900: #3a0f26; --mauve-500: #7a5468; --font: "Archivo Narrow", "Arial Narrow", sans-serif; --pad-x: 48px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--rose-50); color: var(--prune-900); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.verbes { padding: 160px var(--pad-x); }
+.wrap { max-width: 1344px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; }
+
+h2 { font: 500 15px/22px var(--font); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 56px; }
+
+ol { list-style: none; }
+li { border-top: 1px solid var(--prune-900); padding: 24px 0 40px; align-items: baseline; }
+li:last-child { border-bottom: 1px solid var(--prune-900); }
+.verbe { grid-column: 1 / 9; font: 400 88px/96px var(--font); letter-spacing: -.03em; }
+.qui { grid-column: 9 / 13; font: 400 15px/22px var(--font); }
+.qui b { display: block; font-weight: 500; }
+.qui span { color: var(--mauve-500); }
+
+@media (max-width: 809px) {
+  :root { --pad-x: 20px; }
+  .verbes { padding: 96px var(--pad-x); }
+  .grid { grid-template-columns: 1fr; }
+  .verbe, .qui { grid-column: 1; }
+  h2 { margin-bottom: 32px; }
+  li { padding: 16px 0 28px; }
+  .verbe { font-size: 48px; line-height: 52px; }
+  .qui { margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+<section class="verbes" aria-labelledby="t">
+  <div class="wrap">
+    <h2 id="t">Cinq murs, une branche pour chacun</h2>
+    <ol>
+      <li class="grid"><p class="verbe">Créer</p><p class="qui"><b>Kinda Plugin · bientôt</b><span>Le mur technique</span></p></li>
+      <li class="grid"><p class="verbe">Être vu</p><p class="qui"><b>Kinda News · aujourd’hui</b><span>Le mur médiatique</span></p></li>
+      <li class="grid"><p class="verbe">Sortir</p><p class="qui"><b>Le label · demain</b><span>Le mur professionnel</span></p></li>
+      <li class="grid"><p class="verbe">Se rencontrer</p><p class="qui"><b>Le réseau · demain</b><span>Le mur relationnel</span></p></li>
+      <li class="grid"><p class="verbe">Jouer</p><p class="qui"><b>Les événements · demain</b><span>Le mur de la scène</span></p></li>
+    </ol>
+  </div>
+</section>
+</body>
+</html>
