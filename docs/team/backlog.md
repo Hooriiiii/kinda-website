@@ -686,7 +686,7 @@
   - 2026-12-09 lead: verified and merged; waiting Théo's look.
 
 ### WEB-042 « Cinq murs »: three new independent directions (idea and look), no pixels
-- status: waiting-theo
+- status: done
 - role: web-art-director
 - claim: web-art-director run WEB-042 (design/ only), 2026-12-09
 - mission: MSN-03
@@ -700,6 +700,7 @@
 - evidence: design/web-042/{a-affiche,b-console,c-carrousel}/ (HTML + PNG 1440/390, shot by lead), design/web-042/comparatif.md; AD recommends A
 - history:
   - 2026-12-09 lead: from Théo « le rendu visuel et l'idée générale est pas ouf pour : Cinq murs, une branche pour chacun » (2026-12-09).
+  - 2026-12-09 lead: Théo on A/B/C: « je veux un rendu plus "epuré" et "minimaliste" » (2026-12-09). None chosen; WEB-044 asks for minimal directions.
 
 ### WEB-043 Kinda Plugin block: taller, scenes ported from kinda-ecran
 - status: claimed
@@ -717,3 +718,19 @@
 - evidence: none
 - history:
   - 2026-12-09 lead: from Théo « pour la partie kinda plugins ça pourrait être plus haut et amélioré … Revoir les animations et partir vraiment sur celle de kinda-ecran » (2026-12-09).
+
+### WEB-044 « Cinq murs »: three minimal, épuré directions
+- status: claimed
+- role: web-art-director
+- claim: web-art-director run WEB-044 (design/ only), 2026-12-09
+- mission: MSN-03
+- gate: G4
+- depends: WEB-042
+- theo: decide — ask: which minimal direction?
+- ask: none
+- done when:
+  - 3 minimal directions in design/web-044/ (HTML 1440 + 390, real copy), each with few elements, much white space, no decoration, no pin, no pixels
+  - French comparison
+- evidence: none
+- history:
+  - 2026-12-09 lead: from Théo « je veux un rendu plus "epuré" et "minimaliste" » (2026-12-09).
