@@ -12,9 +12,10 @@
 //    worded pluginInvite on fine pointers and pluginInviteTouch on coarse ones.
 // 9  375: the plugin drawn at >= 1.4 css px per plugin px (2x the 0.73 of WEB-039), piece >= 60 % of
 //    the block width.
-// 10 the posters' copy list (tests/web-040-posters.txt, written by web-039-posters.mjs) = site.json.
-// 11 keyboard focus on the pass button: a frame inside the block, clear of both seams, and the label as
-//    a visible pill clear of the seams.
+// 10 the posters' copy list (tests/web-040-posters.txt, written by web-039-posters.mjs) = site.json
+//    (WEB-047: the poster is the KINDA mini still, gamme's grand + petit).
+// 11 keyboard focus on the pass button: a frame inside the block on all four sides, and the label as a
+//    visible pill inside the block (WEB-047: no seams any more, the block's own edges).
 import { createRequire } from "module";
 import fs from "fs";
 import path from "path";
@@ -98,7 +99,7 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
     await p.waitForTimeout(200);
     const f = await p.evaluate(() => {
       const s = document.querySelector("#lilt"), btn = s.querySelector("[data-lilt-passer]"), o = s.getBoundingClientRect();
-      const top = s.querySelector("[data-seam='top']").getBoundingClientRect(), bot = s.querySelector("[data-seam='bottom']").getBoundingClientRect();
+      const top = { bottom: o.top }, bot = { top: o.bottom };
       const a = getComputedStyle(btn, "::after");
       const ring = a.content !== "none" && parseFloat(a.borderTopWidth) >= 2
         ? { top: o.top + parseFloat(a.top), bottom: o.bottom - parseFloat(a.bottom), left: o.left + parseFloat(a.left), right: o.right - parseFloat(a.right), bw: parseFloat(a.borderTopWidth) } : null;
@@ -106,7 +107,7 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
       return { focused: document.activeElement === btn && btn.matches(":focus-visible"), ring, seamTop: top.bottom, seamBot: bot.top, w: o.width, lab: { top: lab.top, bottom: lab.bottom, w: lab.width, h: lab.height }, labTxt: btn.textContent.trim() };
     });
     const r = f.ring;
-    ck(f.focused && !!r && r.top >= f.seamTop && r.bottom <= f.seamBot && r.left > 0 && r.right < f.w, `${w} focus frame on four sides clear of the seams (${r ? `${Math.round(r.top)}-${Math.round(r.bottom)} vs seams ${Math.round(f.seamTop)}-${Math.round(f.seamBot)}, ${r.bw}px` : "none"})`);
+    ck(f.focused && !!r && r.top > f.seamTop && r.bottom < f.seamBot && r.left > 0 && r.right < f.w, `${w} focus frame on four sides inside the block (${r ? `${Math.round(r.top)}-${Math.round(r.bottom)} vs block ${Math.round(f.seamTop)}-${Math.round(f.seamBot)}, ${r.bw}px` : "none"})`);
     ck(f.lab.w > 40 && f.lab.h > 16 && f.lab.top >= f.seamTop && f.lab.bottom <= f.seamBot, `${w} label « ${f.labTxt} » as a visible pill on focus (${Math.round(f.lab.w)}x${Math.round(f.lab.h)})`);
     await p.locator("#lilt").screenshot({ path: path.join(out, `lilt-${w}-focus.png`) });
   }
@@ -115,8 +116,8 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
 
 // ---------- 10: posters drawn from the current copy ----------
 await safe("posters", async () => {
-  const a = ecran.scenes.find((s) => s.id === "nom"), g = ecran.scenes.find((s) => s.id === "gamme");
-  const want = [a.grand, a.petit, g.grand, g.petit].join("\n");
+  const g = ecran.scenes.find((s) => s.id === "gamme");
+  const want = [g.grand, g.petit].join("\n");
   const f = "tests/web-040-posters.txt";
   const have = fs.existsSync(f) ? fs.readFileSync(f, "utf8").trim() : "(missing)";
   ck(have === want, `poster copy = site.json (${have.replace(/\n/g, " / ")})`);

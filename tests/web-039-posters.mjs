@@ -1,7 +1,8 @@
 // Regenerates the #lilt posters (WEB-039) from the live screen's reduced-motion still (the « affiche »):
 //   node tests/web-039-posters.mjs [baseUrl]  -> public/lilt/kinda-plugin-{750,1440,2880}.{avif,webp}
 // WEB-040: no pass hint on the posters (they also stand in without JS, where nothing passes), and the
-// copy they were drawn from (the affiche: nom + gamme, grand + petit) goes to tests/web-040-posters.txt
+// copy they were drawn from (the affiche; WEB-047: the KINDA mini logo and gamme's grand + petit on still
+// stars) goes to tests/web-040-posters.txt
 // so tests/web-040-checks.mjs can tell when site.json moved on.
 // Needs avifenc and cwebp (Homebrew). Phone poster: 375 x 812 at 2x; wide: 1440 x 900 at 1x and 2x.
 import { createRequire } from "module";
@@ -22,8 +23,6 @@ for (const [name, w, h, dpr] of [["750", 375, 812, 2], ["1440", 1440, 900, 1], [
   await p.evaluate(() => { const r = document.querySelector("#lilt"); const t = JSON.parse(r.dataset.liltTextes); t.pluginInvite = t.pluginInviteTouch = ""; r.dataset.liltTextes = JSON.stringify(t); });
   await p.evaluate(() => { const y = scrollY + document.querySelector("#lilt").getBoundingClientRect().top; window.__lenis ? window.__lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); });
   await p.waitForFunction(() => document.querySelector("#lilt").classList.contains("is-live"), null, { timeout: 8000 });
-  // the page draws the seams over the poster: keep them out of the image
-  await p.evaluate(() => document.querySelectorAll("#lilt [data-seam]").forEach((s) => { s.style.display = "none"; }));
   await p.waitForTimeout(500);
   const png = path.join(tmp, `${name}.png`);
   await p.locator("#lilt canvas").screenshot({ path: png });
@@ -35,5 +34,5 @@ for (const [name, w, h, dpr] of [["750", 375, 812, 2], ["1440", 1440, 900, 1], [
 }
 await b.close();
 const { scenes } = JSON.parse(fs.readFileSync("src/content/site.json", "utf8")).lilt.ecran;
-const [a, g] = ["nom", "gamme"].map((id) => scenes.find((s) => s.id === id));
-fs.writeFileSync("tests/web-040-posters.txt", [a.grand, a.petit, g.grand, g.petit].join("\n") + "\n");
+const g = scenes.find((s) => s.id === "gamme");
+fs.writeFileSync("tests/web-040-posters.txt", [g.grand, g.petit].join("\n") + "\n");

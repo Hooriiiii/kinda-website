@@ -1,15 +1,10 @@
 /**
- * #lilt block (WEB-030, WEB-039), the small part loaded with the page:
- * - the scrubbed dither seams (skipped with reduced motion: the static ones stay);
- * - the LED screen itself, imported only when the block is about one viewport away (or when the
- *   pass button gets the focus first).
+ * #lilt block (WEB-030, WEB-039), the small part loaded with the page: the LED screen itself, imported
+ * only when the block is about one viewport away (or when the pass button gets the focus first).
+ * WEB-047: no dither seams any more, the block meets its neighbours on a straight edge.
  */
-import { reducedMotion } from "../lib";
-import { seams } from "./seam";
-
 const root = document.querySelector<HTMLElement>("[data-lilt]");
 if (root) {
-  if (!reducedMotion()) seams(root);
   let loaded = false;
   const load = () => {
     if (loaded) return;

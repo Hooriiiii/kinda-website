@@ -1,0 +1,111 @@
+== web-038-checks
+PASS fr: « 82,6 % » gets U+202F ("82,6 %")
+PASS fr: « 1 000 » gets U+202F ("moins de 1 000 écoutes")
+PASS fr: non-breaking hyphen in -nous/-moi/-toi ("Dis‑nous qui tu es, écris‑moi, dis‑toi")
+PASS fr: « janvier 2025 » does not break ("rapport, janvier 2025")
+PASS pixel font: « BIENTÔT » draws its circumflex (3 accent runs, width 41 = 41)
+PASS pixel font: É È Ê À Ô Ç Ù Î all have their mark (ÉÈÊÀÔÇÙÎ)
+PASS no #FFFFFF in the Lilt header / kit scripts (none)
+PASS dead violet ramp removed from ui.js
+PASS og:image /Users/theoherve/WebstormProjects/kinda-website/.claude/worktrees/agent-a90c3f0c3e73db957/public/og-kinda.png is 1200 x 630 (1200 x 630)
+PASS og:image flat rose-500 background (fd8bc3)
+PASS og:image pale #FFF7FA logo (145 colours sampled)
+PASS og:image points to og-kinda.png (https://kinda.example/og-kinda.png)
+PASS og:site_name KINDA (KINDA)
+PASS skip link is the first Tab stop, visible, with a target (« Aller au contenu », visible true, target true)
+PASS figure shows « 82,6 % » in every frame (82,6 %)
+PASS figure value uses U+202F before % ("82,6 %")
+PASS figure label « 1 000 » with U+202F ("des titres en ligne font moins de 1 000 écoutes.")
+PASS second column at column 7: mission bio 736, principles 736, FAQ 736 (col 7 = 736)
+PASS trois temps: status at col 1 (100/100), name at col 4 (418/418)
+PASS mission bio measure on the text: 28.0 em of its own size (wrapper max-width none)
+PASS hero ticker has rose-50 edges (1px rgb(255, 247, 250) / 1px rgb(255, 247, 250))
+PASS contact: the social link sits under the address, aligned
+PASS footer: the social link uses the same étiquette + name pattern
+PASS text-wrap balance/pretty (#ou-on-va-title=balance, .figure figcaption=balance, .faq-panel p=pretty)
+PASS FAQ focus ring inside the row, off the hairlines (offset -4, width 2)
+PASS FAQ « + » centred on its row (ink centre -1.0 px from the centre)
+PASS no third-party request 
+all pass
+exit 0
+== web-039-checks
+PASS no canvas / LED outside #lilt (none)
+PASS 1440 #lilt at least one viewport (900px >= 900)
+PASS 1440 one LED screen covering 100 % of the block height (>= 90 %)
+PASS sr list holds every scene's text (12/12)
+PASS sr-only list and heading « Kinda Plugin, les plugins audio de KINDA »
+PASS 1440 scenes seen: nom > plugin > but > gamme > premier > gestes > payant > nom
+PASS 1440 plugin scene: pixel mask inside the Pitch knob (dark 52 % > 5 %, lit 48 %)
+PASS 1440 click on the plugin moves on within 1 s (but after 54 ms)
+PASS 1440 pass button by keyboard (Enter: nom > plugin in 53 ms; Space: plugin > but in 52 ms)
+PASS 1440 no getUserMedia (0), no AudioContext (0)
+PASS 375 #lilt at least one viewport (740px >= 740)
+PASS 375 one LED screen covering 100 % of the block height (>= 90 %)
+PASS 375 scenes seen: nom > plugin > but > gamme > premier > gestes > payant > nom
+PASS 375 plugin scene: pixel mask inside the Pitch knob (dark 42 % > 5 %, lit 60 %)
+PASS 375 click on the plugin moves on within 1 s (but after 52 ms)
+PASS 375 pass button by keyboard (Enter: nom > plugin in 53 ms; Space: plugin > but in 53 ms)
+PASS 375 no getUserMedia (0), no AudioContext (0)
+PASS reduced motion: still poster frame (affiche, unchanged after 2.5 s)
+PASS no-JS poster shown (1440px wide, 901px high)
+PASS no-JS scene text visible (329px), no dead button (none)
+PASS no third-party request 
+all pass
+exit 0
+== web-040-checks
+PASS 1440 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant > nom)
+PASS 1440 steady pass hint « CLIQUE POUR CONTINUER » (fine) on every scene: nom 24/24%, plugin 24/24%, but 24/24%, gamme 24/24%, premier 24/24%, gestes 24/24%, payant 24/24%
+PASS 1440 focus frame on four sides inside the block (12-888 vs block 0-900, 3px)
+PASS 1440 label « Passer à la scène suivante » as a visible pill on focus (216x32)
+PASS 375 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant > nom)
+PASS 375 steady pass hint « TOUCHE POUR CONTINUER » (coarse) on every scene: nom 20/20%, plugin 20/20%, but 20/20%, gamme 20/20%, premier 20/20%, gestes 20/20%, payant 20/20%
+PASS 375 plugin readable: 1.51 css px per plugin px (>= 1.4), piece 97 % of the block width (>= 60)
+PASS poster copy = site.json (KINDA MINI / NOTRE GAMME DE PLUGINS GRATUITS)
+all pass
+exit 0
+== web-041-checks
+PASS 1440 only transform / opacity animate (0)
+PASS 1440 CLS 0 over a full scroll (0.0000)
+PASS 375 only transform / opacity animate (0)
+PASS 375 CLS 0 over a full scroll (0.0000)
+PASS #vision-title: 3 line(s), each in a mask, one visual line each, inner line below it before the reveal (clip/88px/1, clip/88px/1, clip/88px/1)
+PASS #vision-title: lines rise in order and land (start frames 1,3,4, end 0.0,0.0,0.0)
+PASS #statement-title: 2 line(s), each in a mask, one visual line each, inner line below it before the reveal (clip/105px/1, clip/105px/1)
+PASS #statement-title: lines rise in order and land (start frames 2,5, end 0.0,0.0)
+PASS #contact-title: 2 line(s), each in a mask, one visual line each, inner line below it before the reveal (clip/88px/1, clip/88px/1)
+PASS #contact-title: lines rise in order and land (start frames 2,5, end 0.0,0.0)
+PASS reduced motion: every heading / text at opacity 1 on load (0; lines parked 0)
+PASS no-JS: every heading / text at opacity 1 (0)
+PASS 1440 magnetic CTAs follow the pointer (.hero .btn 14.2px, .topbar .btn 9.2px; back to 0.0px on leave)
+PASS touch emulation: no magnetic offset (0.0px)
+PASS ticker speeds up during a fast scroll (rest -45 px/s, peak -144 px/s)
+PASS ticker runs the other way when scrolling up (peak 148 px/s)
+PASS footer logo letters scrubbed (5 letters; entering 39.2,45.0,30.0,32.8,44.1; at the end 0.0,0.0,0.0,0.0,0.0)
+all pass
+exit 0
+== web-043-checks
+PASS 375x812 #lilt at least one viewport (812 >= 812)
+PASS 768x1024 #lilt at least one viewport (1024 >= 1024)
+PASS 1440x900 #lilt at least one viewport (900 >= 900)
+PASS sr list: every scene's copy in loop order, plugin second (7 items) 
+PASS 1440 kinda-ecran scenes used: hyperespace, apparition, respiration, trace, tramage, licorne (6 >= 5) — loop nom[hyperespace+apparition] > plugin[hyperespace+plugin] > but[hyperespace+respiration] > gamme[hyperespace+trace] > premier[hyperespace+tramage] > gestes[hyperespace+respiration] > payant[hyperespace+licorne]
+PASS 1440 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant)
+PASS 1440 click on the plugin moves on within 1 s (but after 42 ms)
+PASS 375 kinda-ecran scenes used: hyperespace, apparition, respiration, trace, tramage, licorne (6 >= 5) — loop nom[hyperespace+apparition] > plugin[hyperespace+plugin] > but[hyperespace+respiration] > gamme[hyperespace+trace] > premier[hyperespace+tramage] > gestes[hyperespace+respiration] > payant[hyperespace+licorne]
+PASS 375 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant)
+PASS 375 tap on the plugin moves on within 1 s (but after 43 ms)
+all pass
+exit 0
+== web-047-checks
+PASS no seam element or canvas (0 seam nodes, 1 canvas)
+PASS 1440 starfield keeps moving through a scene change (corner lit 1.3/1.1/1.9/0.6/0.6/1.1/1.7/3.5 %, 8 distinct frames of 8, >= 6)
+PASS 1440 every scene on the hyperespace starfield, none of actus/glitch/motif/tempo: nom[hyperespace+apparition] > plugin[hyperespace+plugin] > but[hyperespace+respiration] > gamme[hyperespace+trace] > premier[hyperespace+tramage] > gestes[hyperespace+respiration] > payant[hyperespace+licorne]
+PASS 1440 starfield drawn and moving on every scene (corner lit %: nom 1.6, plugin 1.8, but 3.4, gamme 4.5, premier 3.0, gestes 4.3, payant 2.5)
+PASS 1440 logo lit in its rect on every non-plugin scene (nom 31%, but 30%, gamme 36%, premier 36%, gestes 32%, payant 31%)
+PASS 1440 click on the plugin moves on within 1 s (but after 10 ms)
+PASS 375 every scene on the hyperespace starfield, none of actus/glitch/motif/tempo: nom[hyperespace+apparition] > plugin[hyperespace+plugin] > but[hyperespace+respiration] > gamme[hyperespace+trace] > premier[hyperespace+tramage] > gestes[hyperespace+respiration] > payant[hyperespace+licorne]
+PASS 375 starfield drawn and moving on every scene (corner lit %: nom 2.4, plugin 2.0, but 3.8, gamme 4.9, premier 4.0, gestes 2.8, payant 2.6)
+PASS 375 logo lit in its rect on every non-plugin scene (nom 26%, but 26%, gamme 32%, premier 29%, gestes 28%, payant 26%)
+PASS 375 tap on the plugin moves on within 1 s (but after 44 ms)
+PASS reduced motion: still frame (affiche, unchanged after 1 s), logo 32 %, stars 3.9 %
+all pass
