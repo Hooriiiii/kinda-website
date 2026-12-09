@@ -3,7 +3,7 @@
 // Plateau (#branches): no canvas / LED; the panel's verb in sync with the programme (one index); the
 // five verbs at one font size, each line inside the panel; today solid, tomorrow outlined.
 // Page: no canvas or LED sign in any section but #lilt.
-// #lilt: one LED screen covering >= 90 % of the block height, block about one viewport; the plugin
+// #lilt: one LED screen covering >= 90 % of the block height, block at least one viewport (WEB-043); the plugin
 // scene shows, with the LED mask over it (dark share > 5 % inside the Pitch knob); clicking it moves
 // to another scene within 1 s; the pass button works by keyboard (Enter, Space); the sr list holds
 // every scene's text; reduced motion = a still frame (affiche), no loop; no-JS = poster + text;
@@ -80,8 +80,8 @@ for (const [w, h, dpr] of [[1440, 900, 1], [375, 740, 2]]) await safe(`${w} lilt
     const others = [...s.querySelectorAll("canvas:not(.lilt-seam-canvas)")].length; // the seams are page-coloured dither, not LEDs
     return { h: r.height, ch: Math.min(cr.bottom, r.bottom) - Math.max(cr.top, r.top), canvases: others, title: document.getElementById("lilt-title")?.textContent.trim(), list: s.querySelector("[data-lilt-liste]")?.textContent || "", listClip: getComputedStyle(s.querySelector("[data-lilt-liste]")).clip, textes: JSON.parse(s.dataset.liltTextes || "null") };
   });
-  const min = w < 810 ? 560 : 760;
-  ck(box.h >= min - 1 && box.h <= Math.max(h, min) + 1, `${w} #lilt about one viewport (${Math.round(box.h)}px, min ${min})`);
+  // WEB-043: at least one full viewport (no 960 px cap any more)
+  ck(box.h >= h - 1, `${w} #lilt at least one viewport (${Math.round(box.h)}px >= ${h})`);
   ck(box.canvases === 1 && box.ch / box.h >= 0.9, `${w} one LED screen covering ${(100 * box.ch / box.h).toFixed(0)} % of the block height (>= 90 %)`);
   if (w === 1440) {
     const texts = (box.textes?.scenes || []).flatMap((s) => [s.grand, s.petit]);

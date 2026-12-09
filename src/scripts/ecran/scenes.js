@@ -1,26 +1,31 @@
-// Scènes Kinda Plugin pour l'écran LED du bloc #lilt (WEB-039), écrites dans le style de kinda-ecran
-// (Théo) : une scène = { id, duree, dessin(ctx, t, env) }, dessinée en pixels logiques (1 = 1 LED) sur
-// TOUTE la grille de l'écran (env.W x env.H) : le bloc entier est l'écran.
-// Repris de kinda-ecran : Apparition (src/scenes/logo.js : chute, rebond, écrasement, étoile en
-// ressort, gerbes), Tempo (src/scenes/mascotte.js : 124 BPM, égaliseur en blocs ; sans micro), la
-// poussière d'étoiles, le fondu en trame de Bayer. Les textes viennent de site.json
-// (lilt.ecran.scenes : { id, grand, petit, liste? }) ; chaque scène a son geste :
-//   nom : les lettres tombent et rebondissent ; but : tapé puis surligné ; gamme : le logo KINDA tombe
-//   lettre par lettre et « mini » se pose (le logo de la gamme) ; premier : allumé en trame sur le tempo ;
-//   plugin (en deuxième) : Mini Lilt lui-même, passé par les LED ; gestes : les cinq réglages animés ; payant : vague.
-// Couleurs : seulement les rôles du thème « nuit » (P) ; le texte sur le rose est prune (charte).
-import { P, C, E, fen, clamp, hasard, logo, positionsLettres, ratioLogo, etoile, eclat, point, textePixel, largeurPixel, bayer } from './kit.js';
+// Scènes Kinda Plugin de l'écran LED du bloc #lilt (WEB-043 ; WEB-039 avant).
+// Le code des scènes est COPIÉ de kinda-ecran (Théo) : src/scenes/logo.js (apparition, tramage, glitch
+// « Signal rose », pixels, gerbe, poussière), src/scenes/mascotte.js (licorne, hyperespace, motif, tempo)
+// et src/scenes/infos.js (actus : étiquette, surlignage, bandeau). Ce qui change pour le site, rien d'autre :
+//  - la zone : kinda-ecran dessine sur tout l'écran 16:9 (W/2, H/2, H * 0,42) ; ici l'écran est le bloc
+//    entier, en paysage comme en portrait, mordu en haut et en bas par les joints tramés et l'invitation
+//    à passer : chaque scène pose son mouvement dans la zone (zone()), en haut (la scène) et son texte en
+//    dessous ; fonds, étoiles, papier peint et égaliseur gardent tout l'écran ;
+//  - le texte : celui de site.json (lilt.ecran.scenes : { id, grand, petit, liste? }) à la place des
+//    données de démo (pas de Chiffres, Invité ni Direct : W-005) ; le grand en police pixel, le petit
+//    surligné comme les titres d'Actus ;
+//  - le temps : les entrées sont avancées pour que le texte se lise dès 3 s (hyperespace : le saut à 2 s
+//    au lieu de 5 s ; motif : le retournement à 2,2 s au lieu de 5,5 s) ;
+//  - Tempo bat à 124 BPM sans micro (jamais de getUserMedia sur le site) ;
+//  - le thème « nuit » seulement ; rendu pixel seulement.
+// Le moteur (ecran.js) dessine ces scènes sur un calque à la résolution de kinda-ecran (environ 256 LED
+// de large, 1 pixel logique = k x k LED), puis le passe par les LED du bloc ; la scène du plugin, elle,
+// est dessinée à la pleine finesse de la grille (fin: true).
+// La boucle (scenes()) : nom (Apparition, puis le logo explose en Pixels), le plugin, but (Actus, en
+// Signal rose sur un fond de Tramage), gamme (Motif : la carte se retourne de KINDA à KINDA mini),
+// premier (Hyperespace : MINI LILT arrive sur le saut), gestes (Tempo : les cinq gestes en étiquettes),
+// payant (Licorne : chaque lettre saute à son passage).
+import { P, E, fen, clamp, hasard, hex, bayer, logo, positionsLettres, ratioLogo, forme, etoile, eclat, point, textePixel, largeurPixel, mesure, couper, etiquette, surligne } from './kit.js';
 import { MINI } from '../lilt/lilt-n3.js';
 
-let MINI_P = null;
-function mini(ctx, x, y, h, couleur) {
-  MINI_P ??= new Path2D(MINI);
-  const k = h / 34.36;
-  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = couleur; ctx.fill(MINI_P); ctx.restore();
-}
-
-// Gerbe d'étincelles sans état (kinda-ecran logo.js).
-function gerbe(ctx, x, y, age, { n = 18, vitesse = 60, couleur, couleur2, gravite = 40, vie: duree = 1.1, graine = 0 }) {
+// ---- kinda-ecran src/scenes/logo.js : gerbe, poussière (copiées telles quelles) ----
+// Gerbe d'étincelles sans état : chaque particule est calculée depuis l'instant du jet.
+export function gerbe(ctx, x, y, age, { n = 18, vitesse = 60, couleur, couleur2, gravite = 40, vie: duree = 1.1, graine = 0 }) {
   if (age < 0 || age > duree) return;
   for (let k = 0; k < n; k++) {
     const a = hasard(k + graine) * Math.PI * 2;
@@ -28,12 +33,12 @@ function gerbe(ctx, x, y, age, { n = 18, vitesse = 60, couleur, couleur2, gravit
     const px = x + Math.cos(a) * v * age;
     const py = y + Math.sin(a) * v * age + gravite * age * age;
     const f = 1 - age / duree;
-    if (hasard(k * 7 + graine) > f) continue;
+    if (hasard(k * 7 + graine) > f) continue; // s'éteignent une à une
     if (k % 3 === 0) eclat(ctx, px, py, f > 0.5 ? 2 : 1, couleur2 || couleur);
     else point(ctx, px, py, couleur);
   }
 }
-// Poussière d'étoiles qui monte doucement (kinda-ecran logo.js), sur toute la grille.
+// Poussière d'étoiles qui monte doucement, tout l'écran.
 export function poussiere(ctx, t, W, H, couleur, n = 40, vitesse = 6) {
   for (let k = 0; k < n; k++) {
     const x = (hasard(k) * W + Math.sin(t * 0.5 + k) * 4 + W) % W;
@@ -43,15 +48,26 @@ export function poussiere(ctx, t, W, H, couleur, n = 40, vitesse = 6) {
     else if (tw > -0.3) point(ctx, x, y, couleur);
   }
 }
+const bosse = (d, l) => (Math.abs(d) < l ? Math.cos((d / l) * Math.PI * 0.5) ** 2 : 0); // mascotte.js
 
-// ---- Mise en page du texte pixel ----
-// Une ligne : 3 rangées d'accent, 7 de lettre, 2 d'écart. Un bloc = le texte coupé aux espaces en
-// lignes, à la plus grande taille entière s (au plus max) qui tient dans w x h.
+// ---- La zone (site) ----
+// haut, bas : les rangées prises par le joint du haut et par le joint du bas + l'invitation (ecran.js,
+// dans l'unité de la scène). Les scènes posent leur texte dans la zone ; le fond prend tout l'écran.
+let haut = 0, bas = 0;
+export const reserver = (h, b) => { haut = h; bas = b; };
+export function zone(W, H) {
+  const mx = Math.max(3, Math.round(W * 0.05)), my = Math.max(2, Math.round(H * 0.025));
+  return { x: mx, y: haut + my, w: W - 2 * mx, h: H - haut - bas - 2 * my };
+}
+// La zone coupée en deux : la scène en haut (part de la hauteur), le texte en dessous.
+const partage = (Z, part) => { const h = Math.round(Z.h * part); return [{ ...Z, h }, { x: Z.x, y: Z.y + h, w: Z.w, h: Z.h - h }]; };
+const paysage = (Z) => Z.w > Z.h * 1.25;
+
+// ---- Le grand : police pixel 5 x 7 (une ligne = 3 rangées d'accent, 7 de lettre, 2 d'écart) ----
 const LIGNE = 12;
 export function bloc(txt, w, h, max = 16) {
   const mots = String(txt || '').trim().split(/\s+/).filter(Boolean);
-  let s = Math.max(1, max);
-  for (; s >= 1; s--) {
+  for (let s = Math.max(1, max); s >= 1; s--) {
     const lim = Math.floor(w / s), lignes = [];
     let cur = '', ok = true;
     for (const m of mots) {
@@ -67,14 +83,13 @@ export function bloc(txt, w, h, max = 16) {
   return mesurer(mots, 1);
 }
 const mesurer = (lignes, s) => ({ lignes, s, h: (lignes.length * LIGNE - 2) * s, w: Math.max(0, ...lignes.map((l) => largeurPixel(l, s))) });
-
 // Les lettres d'un bloc centré sur cx, haut (accents compris) à y0 : { c, x, y (haut de la lettre), k }.
 function lettres(b, cx, y0) {
   const out = [];
   let k = 0;
   b.lignes.forEach((l, i) => {
     let x = Math.round(cx - largeurPixel(l, b.s) / 2);
-    const y = y0 + (i * LIGNE + 3) * b.s;
+    const y = Math.round(y0 + (i * LIGNE + 3) * b.s);
     for (const c of l) {
       out.push({ c, x, y, k: c === ' ' ? -1 : k++ });
       x += largeurPixel(c, b.s) + b.s;
@@ -82,302 +97,490 @@ function lettres(b, cx, y0) {
   });
   return out;
 }
-// Écrit un bloc ; n = nombre de caractères visibles (frappe), coul(lettre) = couleur ou null (cachée).
-function ecrire(ctx, b, cx, y0, couleur, n = Infinity) {
-  let vu = 0;
-  for (const L of lettres(b, cx, y0)) {
-    if (vu++ >= n) return L;
-    if (L.c !== ' ') textePixel(ctx, L.c, L.x, L.y, couleur, b.s);
-  }
-  return null;
+function ecrire(ctx, b, cx, y0, couleur) {
+  for (const L of lettres(b, cx, y0)) if (L.c !== ' ') textePixel(ctx, L.c, L.x, L.y, couleur, b.s);
 }
-// Curseur de frappe après le dernier caractère tapé.
-function curseur(ctx, b, cx, y0, n, t) {
-  if (Math.sin(t * 18) <= 0) return;
-  const ls = lettres(b, cx, y0);
-  const L = ls[Math.min(n, ls.length - 1)];
-  if (!L) return;
-  const x = n < ls.length ? L.x : L.x + largeurPixel(L.c, b.s) + b.s;
-  ctx.fillStyle = P.logo; ctx.fillRect(x, L.y, b.s, 7 * b.s);
+// Une lettre pixel déformée comme les lettres du logo (pivot au pied de la lettre).
+function lettre(ctx, L, s, couleur, { dx = 0, dy = 0, sx = 1, sy = 1, rot = 0 } = {}) {
+  const w = largeurPixel(L.c, s);
+  ctx.save();
+  ctx.translate(L.x + w / 2 + dx, L.y + 7 * s + dy);
+  if (rot) ctx.rotate(rot);
+  ctx.scale(sx, sy);
+  textePixel(ctx, L.c, -w / 2, -7 * s, couleur, s);
+  ctx.restore();
 }
-// Apparition en trame : seuls les pixels dont le seuil de Bayer est sous p restent allumés.
-function tramer(ctx, x, y, w, h, p) {
-  if (p >= 1) return;
-  ctx.fillStyle = P.fond;
-  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) if (bayer(xx, yy) > p) ctx.fillRect(xx, yy, 1, 1);
-}
-const nb = (b) => b.lignes.join(' ').length;
 
-// La zone du texte : la grille moins une marge (les joints tramés du bloc mordent sur les bords haut et
-// bas) et moins la ligne de l'invitation en bas (WEB-040, indice()) ; fonds, poussière, égaliseur et
-// cadre prennent toute la grille. bas : les rangées réservées sous la zone (ecran.js, selon le joint).
-let bas = 0;
-export const reserver = (rangs) => { bas = rangs; };
-export function zone(W, H) {
-  const mx = Math.max(3, Math.round(W * 0.05)), my = Math.max(3, Math.round(H * 0.085));
-  return { x: mx, y: my, w: W - 2 * mx, h: H - my - Math.max(my, bas) };
+// ---- Le petit : surligné, comme les titres d'Actus (kinda-ecran infos.js, surligne) ----
+function petitBloc(ctx, txt, R, max = 16) {
+  let px = Math.max(8, Math.min(max, Math.floor(R.h / 1.3)));
+  let lignes = [txt];
+  for (; px >= 8; px--) {
+    lignes = couper(ctx, txt, R.w - px * 0.5, px);
+    if (lignes.length * Math.round(px * 1.3) <= R.h && lignes.every((l) => mesure(ctx, l, px) <= R.w - px * 0.5)) break;
+  }
+  px = Math.max(8, px);
+  return { px, lignes, h: lignes.length * Math.round(px * 1.3) };
 }
-// L'invitation à passer (WEB-040) : petite, fixe, sous la zone, sur toutes les scènes ; rend sa place.
-const INDICE = 10; // une ligne de texte pixel à la taille 1 (accents compris)
-const ECART_INDICE = 6; // LED entre le joint et le pied des lettres : le cadre du focus passe dessous
-export function indice(ctx, txt, W, H, joint) {
-  if (!txt) return null;
-  const b = bloc(txt, W - 6, INDICE, 1), cx = Math.round(W / 2), y = H - joint - ECART_INDICE - INDICE, x = Math.round(cx - b.w / 2);
-  // une plaque de fond sous le texte : l'égaliseur de « premier » ou la poussière ne le brouillent pas
-  ctx.fillStyle = P.fond; ctx.fillRect(x - 2, y, b.w + 4, b.h + 1);
-  ecrire(ctx, b, cx, y, P.doux);
-  return { x, y, w: b.w, h: b.h };
+// Les lignes se balaient une à une depuis t0 (infos.js : 0,04 + j x 0,06 du cycle de 5 s) ; la dernière
+// sur le rose, les autres sur l'ombre. align : 'centre' ou 'gauche' (x = bord gauche).
+function petitDessin(ctx, L, x, y0, t, t0, align = 'centre') {
+  const pas = Math.round(L.px * 1.3);
+  L.lignes.forEach((l, j) => {
+    const p = E.out(fen(t, t0 + j * 0.3, t0 + 0.8 + j * 0.3));
+    if (p <= 0) return;
+    const w = mesure(ctx, l, L.px), der = j === L.lignes.length - 1;
+    const xl = align === 'centre' ? Math.round(x - w / 2) : x;
+    surligne(ctx, l, xl, y0 + j * pas + Math.round(L.px * 0.95), { px: L.px, fond: der ? P.logo : P.ombre, couleur: der ? P.surLogo : P.texte, progres: p });
+  });
 }
-export const reserveIndice = (joint) => joint + ECART_INDICE + INDICE + 4;
-// Grand texte + petit texte : le grand le plus gros possible sur part de la hauteur, le petit au plus
-// à la moitié de sa taille ; les deux centrés ensemble.
-function paire(sc, Z, part = 0.62, haut = 0) {
-  const g = bloc(sc.grand, Z.w, Z.h * part - haut);
-  const p = bloc(sc.petit, Z.w * 0.9, Z.h * 0.24, Math.max(1, Math.floor(g.s / 2)));
-  const ecart = Math.max(4, g.s * 3);
-  const total = haut + g.h + ecart + p.h;
-  const y0 = Math.round(Z.y + (Z.h - total) / 2) + haut;
-  return { g, p, yg: y0, yp: y0 + g.h + ecart, cx: Math.round(Z.x + Z.w / 2) };
+
+// Le grand puis le petit, centrés ensemble dans R ; renvoie leur mise en page.
+function copie(ctx, sc, R, max = 4) {
+  const g = bloc(sc.grand, R.w, R.h * 0.5, max);
+  const ecart = Math.max(3, g.s * 2);
+  const p = petitBloc(ctx, sc.petit, { w: R.w * 0.94, h: R.h - g.h - ecart }, Math.max(10, g.s * 4 + 2));
+  const y0 = Math.round(R.y + (R.h - g.h - ecart - p.h) / 2);
+  return { g, p, cx: Math.round(R.x + R.w / 2), yg: y0, yp: y0 + g.h + ecart };
+}
+
+// ---- kinda-ecran logo.js, tramage : l'apparition en trame, balayée de gauche à droite ----
+// Le texte (ou toute forme blanche du calque) recopié pixel par pixel selon un seuil de trame :
+// bayer < r : la couleur ; juste au-dessus : l'accent (le bord du balayage).
+function trame(ctx, c, x, y, w, h, rev, couleur) {
+  if (w <= 0 || h <= 0) return;
+  const m = c.getImageData(x, y, w, h).data;
+  const pass = (coul, test) => {
+    ctx.fillStyle = coul;
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+      if (m[(yy * w + xx) * 4 + 3] < 100) continue;
+      const r = clamp(rev * 1.7 - (xx / w) * 0.7), b = bayer(x + xx, y + yy);
+      if (test(b, r)) ctx.fillRect(x + xx, y + yy, 1, 1);
+    }
+  };
+  pass(couleur, (b, r) => b < r);
+  pass(P.accent, (b, r) => b >= r && b < r + 0.12);
+}
+// Le fond du Tramage : trame ondulante, ombre sur fond (logo.js, tramage, tel quel).
+function fondTrame(ctx, t, W, H) {
+  const img = ctx.createImageData(W, H), d = img.data;
+  const [f, o] = [hex(P.fond), hex(P.ombre)];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4;
+    const v = 0.5 + 0.5 * Math.sin(x * 0.045 + t * 0.9) * Math.cos(y * 0.07 - t * 0.6);
+    const c3 = bayer(x, y) < v * 0.42 ? o : f;
+    d[i] = c3[0]; d[i + 1] = c3[1]; d[i + 2] = c3[2]; d[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
 }
 
 // ---- Les scènes ----
 
-// nom : les lettres tombent une à une, rebondissent, s'écrasent ; le petit texte se tape dessous.
-function nom(sc) {
+// nom : Apparition (logo.js) : les lettres tombent une à une, rebondissent et s'écrasent ; l'étoile
+// arrive en tournoyant et éclate. Le grand s'allume en trame dessous, le petit se surligne. À la fin, le
+// logo explose en particules (Pixels, logo.js) : le plugin arrive par la trame juste après.
+const EXPLOSION = 5.8;
+let cachePixels = null;
+function apparition(sc) {
   return {
-    id: sc.id, duree: 6.5,
-    dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H), L = paire(sc, Z);
-      for (const l of lettres(L.g, L.cx, L.yg)) {
-        if (l.c === ' ') continue;
-        const t0 = 0.15 + l.k * 0.08, u = fen(t, t0, t0 + 0.9);
-        if (u <= 0) continue;
-        const dy = -(1 - E.bounce(u)) * (l.y + 7 * L.g.s);
-        const choc = u > 0.36 && u < 0.62 ? Math.sin(((u - 0.36) / 0.26) * Math.PI) * 0.3 : 0;
-        const h = Math.max(1, Math.round(7 * L.g.s * (1 - choc)));
-        // écrasement : la lettre dessinée plus basse et plus courte, posée sur sa ligne
-        ctx.save();
-        ctx.translate(l.x, l.y + dy + 7 * L.g.s);
-        ctx.scale(1 + choc * 0.6, h / (7 * L.g.s));
-        textePixel(ctx, l.c, 0, -7 * L.g.s, l.k % 4 === 3 ? P.doux : P.logo, L.g.s);
-        ctx.restore();
-        gerbe(ctx, l.x + 3 * L.g.s, l.y + 7 * L.g.s, t - (t0 + 0.33), { n: 6, vitesse: 10 + 4 * L.g.s, gravite: 50, vie: 0.5, couleur: P.accent, graine: l.k * 5 });
-      }
-      const tp = 0.15 + nb(L.g) * 0.08 + 0.7, n = Math.floor(Math.max(0, t - tp) / 0.04);
-      if (t > tp) { ecrire(ctx, L.p, L.cx, L.yp, P.doux, n); if (n < nb(L.p)) curseur(ctx, L.p, L.cx, L.yp, n, t); }
-    },
-  };
-}
-
-// but : le grand se tape, puis la plaque rose le surligne ligne par ligne (lettres en prune) ;
-// le petit s'allume en trame.
-function but(sc) {
-  return {
-    id: sc.id, duree: 6.5,
-    dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H), L = paire(sc, Z), g = L.g, s = g.s;
-      const n = Math.floor(fen(t, 0.2, 0.2 + nb(g) * 0.06) * nb(g) + 0.001);
-      const plaque = E.inOut(fen(t, 0.5 + nb(g) * 0.06, 1.2 + nb(g) * 0.06));
-      ecrire(ctx, g, L.cx, L.yg, P.texte, n);
-      if (plaque > 0) g.lignes.forEach((l, i) => {
-        const w = largeurPixel(l, s), x0 = Math.round(L.cx - w / 2) - 2 * s, y = L.yg + (i * LIGNE + 2) * s;
-        const xp = Math.round((w + 4 * s) * plaque);
-        ctx.fillStyle = P.logo; ctx.fillRect(x0, y, xp, 9 * s);
-        ctx.save(); ctx.beginPath(); ctx.rect(x0, y, xp, 9 * s); ctx.clip();
-        textePixel(ctx, l, x0 + 2 * s, y + s, C.prune, s);
-        ctx.restore();
-      });
-      if (n < nb(g)) curseur(ctx, g, L.cx, L.yg, n, t);
-      const u = fen(t, 1.4 + nb(g) * 0.06, 2.2 + nb(g) * 0.06);
-      if (u > 0) {
-        ecrire(ctx, L.p, L.cx, L.yp, P.doux);
-        tramer(ctx, L.cx - (L.p.w >> 1) - 1, L.yp, L.p.w + 2, L.p.h + 1, u);
-      }
-    },
-  };
-}
-
-// gamme : le logo KINDA tombe lettre par lettre, l'étoile en ressort, « mini » glisse en exposant (le
-// logo de la gamme Kinda Mini) ; le petit se tape dessous. Si le grand n'est pas « KINDA MINI », la
-// chute de lettres de nom().
-function gamme(sc) {
-  if (String(sc.grand).trim().toUpperCase() !== 'KINDA MINI') return { ...nom(sc), id: sc.id };
-  return {
-    id: sc.id, duree: 7,
-    dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H);
-      // « mini » dépasse à droite du logo d'environ 0,55 h : le tout tient dans 90 % de la largeur
-      const h = Math.round(Math.min(Z.h * 0.5, (Z.w * 0.9) / (ratioLogo() + 0.55)));
-      const lw = h * ratioLogo();
-      const p = bloc(sc.petit, Z.w * 0.9, Z.h * 0.22, Math.max(1, Math.floor(h / 28)));
-      const ecart = Math.max(6, Math.round(h * 0.22));
-      const total = h + ecart + p.h;
-      const cx = Math.round(Z.x + Z.w / 2 - h * 0.27), cy = Math.round(Z.y + (Z.h - total) / 2 + h / 2);
+    id: sc.id, ecran: 'apparition+pixels', duree: 7.5, pose: 4.5,
+    dessin(ctx, t, { W, H, calque }) {
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      const Z = zone(W, H), [S, T] = partage(Z, paysage(Z) ? 0.5 : 0.42);
+      const h = Math.round(Math.min(S.h * 0.86, (S.w * 0.92) / ratioLogo()));
+      const cx = Math.round(S.x + S.w / 2), cy = Math.round(S.y + S.h * 0.52);
+      const u = h / 60; // kinda-ecran : un logo de 60 pixels (144 x 0,42) ; vitesses à l'échelle
       const pos = positionsLettres();
-      logo(ctx, {
-        cx, cy, h, couleur: P.logo,
-        lettre: (i) => {
-          if (i === 5) {
-            const u = fen(t, 1.5, 2.6);
-            if (u <= 0) return { cache: true };
-            const s = E.elastic(u);
-            return { sx: s, sy: s, rot: (1 - E.out(u)) * -Math.PI * 3 + Math.sin(t * 2) * 0.08 };
+      if (t < EXPLOSION) {
+        logo(ctx, {
+          cx, cy, h, couleur: P.logo,
+          lettre: (i) => {
+            if (i === 5) {
+              // L'étoile : grossit en ressort et tourne.
+              const v = fen(t, 1.5, 2.6);
+              if (v <= 0) return { cache: true };
+              const s = E.elastic(v);
+              return { sx: s, sy: s, rot: (1 - E.out(v)) * -Math.PI * 3 + Math.sin(t * 2) * 0.08 };
+            }
+            const t0 = 0.2 + i * 0.13;
+            const v = fen(t, t0, t0 + 1.0);
+            if (v <= 0) return { cache: true };
+            const dy = -(1 - E.bounce(v)) * H;
+            // Écrasement au premier contact (v ≈ 0,36), puis rebonds amortis.
+            const choc = v > 0.36 && v < 0.62 ? Math.sin(((v - 0.36) / 0.26) * Math.PI) * 0.28 : 0;
+            return { dy, sy: 1 - choc, sx: 1 + choc * 0.7, pivot: 'sol', rot: Math.sin(t * 1.7 + i) * 0.02 };
+          },
+        });
+        // Éclats : à l'arrivée de l'étoile, puis à chaque atterrissage.
+        const star = pos[5];
+        gerbe(ctx, cx + star.x * h, cy + star.y * h, t - 1.95, { n: 26, vitesse: 70 * u, couleur: P.doux, couleur2: P.eclat, graine: 3 });
+        for (let i = 0; i < 5; i++) gerbe(ctx, cx + pos[i].x * h, cy + h * 0.45, t - (0.2 + i * 0.13 + 0.36), { n: 8, vitesse: 30 * u, gravite: 60 * u, vie: 0.5, couleur: P.accent, graine: i * 11 });
+      } else {
+        // Pixels (logo.js) : le logo échantillonné en pixels, qui s'envolent en tourbillon.
+        const cle = `${W}x${H}:${cx},${cy},${h}`;
+        if (!cachePixels || cachePixels.cle !== cle) {
+          const c = calque(0);
+          c.clearRect(0, 0, W, H);
+          logo(c, { cx, cy, h, couleur: '#fff' });
+          const m = c.getImageData(0, 0, W, H).data, pts = [];
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[(y * W + x) * 4 + 3] > 120) pts.push([x, y]);
+          cachePixels = { cle, pts };
+        }
+        const cols = [P.logo, P.accent, P.doux];
+        cachePixels.pts.forEach(([x, y], k) => {
+          const dx = x - cx, dy = y - cy;
+          const e = E.in(fen(t, EXPLOSION + hasard(k) * 0.4, EXPLOSION + 1.0 + hasard(k) * 0.4));
+          const ang = Math.atan2(dy, dx) + e * 2.5;
+          const R = Math.hypot(dx, dy) * (1 + e * (1.5 + hasard(k + 3) * 2.5));
+          point(ctx, cx + Math.cos(ang) * R, cy + Math.sin(ang) * R + Math.sin(t * 2 + k) * e * 4, e > 0.05 ? cols[k % 3] : P.logo);
+        });
+      }
+      // le grand en trame (Tramage), le petit surligné
+      const L = copie(ctx, sc, T);
+      const c = calque(1);
+      c.clearRect(0, 0, W, H);
+      ecrire(c, L.g, L.cx, L.yg, '#fff');
+      const x0 = Math.max(0, L.cx - (L.g.w >> 1) - 1);
+      trame(ctx, c, x0, Math.max(0, L.yg), Math.min(W - x0, L.g.w + 2), L.g.h + 1, E.inOut(fen(t, 1.2, 2.3)), P.logo);
+      petitDessin(ctx, L.p, L.cx, L.yp, t, 2.2);
+    },
+  };
+}
+
+// but : Actus (infos.js) : petit logo en haut, le grand en étiquette, le petit en titre surligné qui se
+// balaie, le bandeau défilant en bas (les noms de toutes les scènes, séparés par des étoiles). L'image
+// passe par le Signal rose (logo.js, glitch : bandes décalées, blocs recopiés, balayage, lignes sombres),
+// par salves à l'entrée et une fois au milieu ; le fond est la trame ondulante du Tramage.
+function actus(sc, tous) {
+  return {
+    id: sc.id, ecran: 'actus+glitch+tramage', duree: 8, pose: 3.5,
+    dessin(ctx, t, { W, H, calque }) {
+      const c = calque(2);
+      fondTrame(c, t, W, H);
+      const Z = zone(W, H);
+      // Bandeau défilant (police pixel), séparé par des étoiles, en bas de la zone.
+      const bh = 13, by = Z.y + Z.h - bh + 3;
+      const lh = Math.round(clamp(Z.h * 0.16, 12, 30));
+      logo(c, { cx: Math.round(Z.x + (lh * ratioLogo()) / 2), cy: Math.round(Z.y + lh / 2), h: lh, couleur: P.logo, lettre: (i) => (i === 5 ? { rot: Math.sin(t * 2) * 0.3 } : { dy: Math.sin(t * 2.4 - i * 0.6) * 0.8 }) });
+      // le titre : le plus grand qui tient sur trois lignes entre le logo et le bandeau
+      const pe = Math.round(clamp(Z.h * 0.075, 9, 16));
+      const haut0 = Z.y + lh + 4, libre = by - 3 - 6 - haut0 - Math.ceil(pe * 1.45) - 6;
+      const L = petitBloc(c, sc.petit, { w: Z.w, h: libre }, Math.round(clamp(Z.h * 0.2, 12, 40)));
+      const yE = Math.round(haut0 + (libre - L.h) / 2);
+      const e = E.back(fen(t, 0.2, 0.6));
+      if (e > 0) {
+        c.save(); c.translate(Z.x, yE); c.scale(e, e);
+        etiquette(c, sc.grand, 0, 0, { px: pe, fond: P.accent, couleur: P.surAccent });
+        c.restore();
+      }
+      petitDessin(c, L, Z.x + Math.ceil(L.px * 0.18), yE + Math.ceil(pe * 1.45) + 6, t, 0.5, 'gauche');
+      c.fillStyle = P.logo;
+      c.fillRect(0, by - 3, W, bh);
+      const seg = tous.map((x) => largeurPixel(x) + 18);
+      const total = seg.reduce((s, v) => s + v, 0);
+      let x = -((t * 28) % total);
+      while (x < W) {
+        tous.forEach((it, j) => {
+          if (x < W && x + seg[j] > 0) {
+            textePixel(c, it, x, by, P.surLogo);
+            etoile(c, x + seg[j] - 9, by + 3, 7, P.surLogo, t * 2 + j);
           }
-          const t0 = 0.2 + i * 0.13, u = fen(t, t0, t0 + 1.0);
-          if (u <= 0) return { cache: true };
-          const dy = -(1 - E.bounce(u)) * H;
-          const choc = u > 0.36 && u < 0.62 ? Math.sin(((u - 0.36) / 0.26) * Math.PI) * 0.28 : 0;
-          return { dy, sy: 1 - choc, sx: 1 + choc * 0.7, pivot: 'sol', rot: Math.sin(t * 1.7 + i) * 0.02 };
-        },
-      });
-      // « mini » en exposant, comme dans le logo de la gamme ; il glisse depuis la droite.
-      const um = E.back(fen(t, 2.4, 3.0));
-      if (um > 0) mini(ctx, cx - lw / 2 + (251.781 * h) / 116 + (1 - um) * 12, cy - h / 2 + (23.641 * h) / 116, (34.36 * h) / 116, P.doux);
-      const st = pos[5];
-      gerbe(ctx, cx + st.x * h, cy + st.y * h, t - 1.95, { n: 26, vitesse: 20 + h * 0.6, couleur: P.doux, couleur2: P.eclat, graine: 3 });
-      for (let i = 0; i < 5; i++) gerbe(ctx, cx + pos[i].x * h, cy + h * 0.45, t - (0.56 + i * 0.13), { n: 8, vitesse: 12 + h * 0.25, gravite: 60, vie: 0.5, couleur: P.accent, graine: i * 11 });
-      const yp = cy + h / 2 + ecart, n = Math.floor(Math.max(0, t - 3.1) / 0.04);
-      if (t > 3.1) { ecrire(ctx, p, Math.round(Z.x + Z.w / 2), Math.round(yp), P.doux, n); if (n < nb(p)) curseur(ctx, p, Math.round(Z.x + Z.w / 2), Math.round(yp), n, t); }
+          x += seg[j];
+        });
+      }
+      // Signal rose : par salves (logo.js : sin(2,3 t) + sin(5,1 t) > 1,1), seulement à l'entrée et vers
+      // 5,8 s ici, pour que le titre se lise.
+      const salve = (t < 1.4 || Math.abs(t - 5.8) < 0.25) && Math.sin(t * 2.3 * 4) + Math.sin(t * 5.1 * 4) > 0.2;
+      const graine = Math.floor(t * 14);
+      const r = (k) => hasard(graine * 31 + k);
+      if (salve) for (let k = 0; k < 5; k++) {
+        const sx = r(k * 4) * W, sy = r(k * 4 + 1) * H, w = 10 + r(k * 4 + 2) * 50, hh = 2 + r(k * 4 + 3) * 10;
+        c.drawImage(c.canvas, sx, sy, w, hh, sx + (r(k + 50) - 0.5) * 30, sy, w, hh);
+      }
+      // Recopie ligne par ligne avec décalage horizontal (bandes).
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      for (let y = 0; y < H; y++) {
+        const bande = Math.floor(y / 6);
+        const off = salve && hasard(bande + graine * 7) > 0.6 ? (hasard(bande * 3 + graine) - 0.5) * 24 : 0;
+        ctx.drawImage(c.canvas, 0, y, W, 1, Math.round(off), y, W, 1);
+      }
+      // Balayage : une ligne claire qui descend, et lignes paires assombries.
+      const yb = (t * 40) % (H + 20) - 10;
+      ctx.fillStyle = P.doux + '33';
+      ctx.fillRect(0, yb, W, 3);
+      ctx.fillStyle = P.fond + '40';
+      for (let y = 0; y < H; y += 2) ctx.fillRect(0, y, W, 1);
     },
   };
 }
 
-// premier : tout bat à 124 BPM (kinda-ecran mascotte.js, sans micro) : égaliseur en blocs sur toute la
-// largeur en bas, le grand s'allume en trame, un cadre sur chaque premier temps ; le petit se tape.
-function premier(sc) {
+// gamme : Motif (mascotte.js) : papier peint d'étoiles et de licornes qui défile en diagonale ; une
+// carte rebondit au centre et se retourne de KINDA à KINDA mini (le logo de la gamme, au lieu de KINDA
+// news) ; le petit se surligne dessous.
+let MINI_P = null;
+function motif(sc) {
   return {
-    id: sc.id, duree: 6.5,
+    id: sc.id, ecran: 'motif', duree: 8, pose: 4,
     dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H);
-      const beats = (t * 124) / 60, ph = beats % 1, nbt = Math.floor(beats), kick = Math.exp(-ph * 7);
-      const hEq = Math.round(H * 0.28), nbB = Math.max(16, Math.round(W / 8)), bw = W / nbB;
-      for (let k = 0; k < nbB; k++) {
-        const v = clamp((0.35 + 0.35 * Math.sin(t * 3 + k * 0.7) * Math.sin(t * 1.3 + k * 0.3)) * (0.5 + kick * 0.8));
-        const hb = Math.round((v * hEq) / 3) * 3;
-        for (let y = 0; y < hb; y += 3) {
-          ctx.fillStyle = y > hEq * 0.7 ? P.eclat : y > hEq * 0.35 ? P.logo : P.accent;
-          ctx.fillRect(Math.round(k * bw + 1), H - 2 - y, Math.max(1, Math.ceil(bw - 2)), 2);
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      const cell = 30;
+      const off = (t * 10) % (cell * 2);
+      for (let j = -2; j < H / cell + 2; j++) {
+        for (let i = -2; i < W / cell + 2; i++) {
+          const x = i * cell + (j % 2 ? cell / 2 : 0) + off;
+          const y = j * cell - off * 0.6;
+          const k = (i + j * 7) & 1;
+          if (k) etoile(ctx, x, y, 10, P.ombre, t * 0.8 + i + j);
+          else forme(ctx, 'licorne-contour', { cx: x, cy: y, h: 16, couleur: P.ombre, sy: 1 + Math.sin(t * 3 + i + j) * 0.05 });
         }
       }
-      if (nbt % 4 === 0 && t > 0.5) {
-        ctx.strokeStyle = P.accent; ctx.globalAlpha = Math.exp(-ph * 4); ctx.lineWidth = 2;
-        ctx.strokeRect(1, 1, W - 2, H - 2); ctx.globalAlpha = 1;
+      const Z = zone(W, H), [S, T] = partage(Z, paysage(Z) ? 0.6 : 0.5);
+      // Carte : entrée en rebond, retournement (échelle horizontale en cosinus).
+      const ent = E.back(fen(t, 0.1, 0.8));
+      const tour = fen(t, 2.2, 3.0);
+      const sxc = Math.cos(tour * Math.PI);
+      const mini = tour > 0.5;
+      const ch0 = Math.min(S.h * 0.94, (S.w * 0.92) / 1.6);
+      const cw = ch0 * 1.6 * ent, ch = ch0 * ent;
+      if (ent > 0.01) {
+        ctx.save();
+        ctx.translate(Math.round(S.x + S.w / 2), Math.round(S.y + S.h / 2) + Math.sin(t * 1.3) * 2);
+        ctx.rotate(Math.sin(t * 0.9) * 0.03);
+        ctx.scale(Math.abs(sxc) || 0.01, 1);
+        ctx.fillStyle = P.ombre;
+        ctx.beginPath(); ctx.roundRect(-cw / 2 + 3, -ch / 2 + 4, cw, ch, 8); ctx.fill();
+        ctx.fillStyle = mini ? P.logo : P.fond;
+        ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 8); ctx.fill();
+        ctx.strokeStyle = P.logo; ctx.lineWidth = 1.5; ctx.stroke();
+        const lettre = (i) => ({ dy: Math.sin(t * 2.5 - i * 0.6) * 1.2 });
+        if (!mini) logo(ctx, { cx: 0, cy: 0, h: ch * 0.5, couleur: P.logo, lettre });
+        else {
+          // KINDA + « mini » en exposant (le logo de la gamme ; tracé MINI de lilt-n3.js)
+          const h = ch * 0.46, lw = h * ratioLogo(), dx = -h * 0.27;
+          logo(ctx, { cx: dx, cy: 2, h, couleur: P.fond, lettre });
+          MINI_P ??= new Path2D(MINI);
+          const k = (34.36 * h) / 116 / 34.36;
+          ctx.translate(dx - lw / 2 + (251.781 * h) / 116, 2 - h / 2 + (23.641 * h) / 116);
+          ctx.scale(k, k);
+          ctx.fillStyle = P.fond;
+          ctx.fill(MINI_P);
+        }
+        ctx.restore();
       }
-      const L = paire(sc, { ...Z, h: Z.h - hEq * 0.6 });
-      const u = fen(t, 0.2, 1.4);
-      ecrire(ctx, L.g, L.cx, L.yg, P.logo);
-      // sur le temps, le grand saute d'une LED
-      if (u >= 1 && kick > 0.6) { ctx.fillStyle = P.fond; ctx.fillRect(Z.x, L.yg - 1, Z.w, 1); }
-      tramer(ctx, Math.round(L.cx - L.g.w / 2) - 1, L.yg, L.g.w + 2, L.g.h + 1, u);
-      const n = Math.floor(Math.max(0, t - 1.6) / 0.04);
-      if (t > 1.6) { ecrire(ctx, L.p, L.cx, L.yp, P.doux, n); if (n < nb(L.p)) curseur(ctx, L.p, L.cx, L.yp, n, t); }
-      textePixel(ctx, '124 BPM', Z.x + Z.w, Z.y, P.accent, 1, 'droite');
+      const p = petitBloc(ctx, sc.petit, { w: T.w * 0.94, h: T.h * 0.9 }, 18);
+      petitDessin(ctx, p, Math.round(T.x + T.w / 2), Math.round(T.y + (T.h - p.h) / 2), t, 2.6);
     },
   };
 }
 
-// gestes : le grand en haut, les cinq réglages un par un au milieu, chacun avec son geste (Pitch en
-// escalier, Gloss qui brille, Halo dans un anneau, Wide qui s'écarte, Stutter qui coupe à 124 BPM),
-// le petit en bas.
-function gestes(sc) {
-  const LISTE = (sc.liste && sc.liste.length ? sc.liste : ['PITCH', 'GLOSS', 'HALO', 'WIDE', 'STUTTER']).map((x) => String(x).toUpperCase());
-  const per = 1.5;
+// premier : Hyperespace (mascotte.js) : un champ d'étoiles fonce vers nous, accélère jusqu'au saut, et
+// le grand (MINI LILT, au lieu du logo) arrive sur le coup ; le petit se surligne dessous.
+function hyperespace(sc) {
   return {
-    id: sc.id, duree: 0.6 + LISTE.length * per,
-    dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H);
-      const g = bloc(sc.grand, Z.w, Z.h * 0.16, 6);
-      const p = bloc(sc.petit, Z.w * 0.9, Z.h * 0.16, Math.max(1, g.s - 1));
-      const cx = Math.round(Z.x + Z.w / 2);
-      const ng = Math.floor(fen(t, 0, 0.5) * nb(g) + 0.001);
-      ecrire(ctx, g, cx, Z.y, P.doux, ng);
-      ecrire(ctx, p, cx, Z.y + Z.h - p.h, P.doux, Math.floor(fen(t, 0.3, 1.2) * nb(p) + 0.001));
-      // le geste au milieu, dans la place entre les deux
-      const top = Z.y + g.h + 4, bas = Z.y + Z.h - p.h - 4, Hm = bas - top;
-      const tg = Math.max(0, t - 0.4), k = Math.min(LISTE.length - 1, Math.floor(tg / per)), u = (tg - k * per) / per;
-      const mot = LISTE[k];
-      const plusLong = LISTE.reduce((a, b) => (largeurPixel(b) > largeurPixel(a) ? b : a));
-      const s = clamp(Math.floor(Math.min((Z.w * 0.8) / largeurPixel(plusLong), (Hm * 0.55) / 7)), 1, 24);
-      const h = 7 * s;
-      const y = Math.round(top + (Hm - h) / 2);
-      const entree = E.out(fen(u, 0, 0.18)), sortie = E.in(fen(u, 0.86, 1));
-      const ls = mot.split('');
-      let ecart = 0;
-      if (mot === 'WIDE') ecart = Math.round(E.inOut(fen(u, 0.15, 0.6)) * 3 * s);
-      const wMot = largeurPixel(mot, s) + ecart * (ls.length - 1);
-      let x = Math.round(cx - wMot / 2);
-      const dyE = Math.round((1 - entree) * (Hm / 2) + sortie * -(Hm / 2));
-      ctx.save(); ctx.beginPath(); ctx.rect(0, top, W, Hm); ctx.clip();
-      if (mot === 'HALO') {
-        const r = E.out(fen(u, 0.1, 0.8)), rx = wMot / 2 + 4 * s + r * 10 * s, ry = h / 2 + 3 * s + r * 6 * s, cy = y + h / 2 + dyE;
-        for (let yy = Math.floor(cy - ry - 3 * s); yy <= cy + ry + 3 * s; yy++) for (let xx = Math.floor(cx - rx - 3 * s); xx <= cx + rx + 3 * s; xx++) {
-          const d = Math.hypot((xx - cx) / rx, (yy - cy) / ry);
-          const it = (1 - Math.abs(d - 1) * 4) * (1 - r * 0.6);
-          if (it > bayer(xx, yy)) point(ctx, xx, yy, d > 1 ? P.accent : P.logo);
-        }
+    id: sc.id, ecran: 'hyperespace', duree: 8, pose: 4,
+    dessin(ctx, t, { W, H, calque }) {
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      const Z = zone(W, H), [S, T] = partage(Z, paysage(Z) ? 0.55 : 0.5);
+      const X = S.x + S.w / 2, Y = S.y + S.h / 2;
+      // le saut entre 0,5 et 2,9 s (kinda-ecran : 3 à 6 s d'un cycle de 9 s)
+      const warp = E.inOut(fen(t, 0.5, 1.9)) * (1 - E.out(fen(t, 2.1, 2.9)));
+      const vit = 0.25 + warp * 2.2;
+      const avance = t * 0.25 + E.inOut(fen(t, 0.5, 2.9)) * 1.6;
+      const n = Math.round(clamp((150 * W * H) / (256 * 144), 100, 260));
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+      for (let k = 0; k < n; k++) {
+        const z = 1 - ((hasard(k) + avance) % 1);
+        const z2 = Math.min(1, z + 0.012 * vit * 4);
+        const ax = (hasard(k + 300) - 0.5) * W * 1.2, ay = (hasard(k + 600) - 0.5) * H * 1.2;
+        const x = X + ax / (z * 2 + 0.05), y = Y + ay / (z * 2 + 0.05);
+        const x2 = X + ax / (z2 * 2 + 0.05), y2 = Y + ay / (z2 * 2 + 0.05);
+        const proche = 1 - z;
+        ctx.strokeStyle = proche > 0.6 ? P.logo : proche > 0.3 ? P.accent : P.ombre;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        if (proche > 0.85 && warp < 0.3 && k % 5 === 0) etoile(ctx, x, y, 4 + proche * 6, P.doux, t * 2 + k);
       }
-      ls.forEach((c, i) => {
-        let dy = dyE, coul = P.logo, montrer = true;
-        if (mot === 'PITCH') dy -= Math.round(E.out(fen(u, 0.15 + i * 0.06, 0.4 + i * 0.06)) * (ls.length - i) * s);
-        if (mot === 'STUTTER') {
-          const pasS = Math.floor((t * 124 * 4) / 60);
-          montrer = u < 0.2 || u > 0.8 || (pasS + i) % 3 !== 0;
-          if ((pasS + i) % 5 === 0 && u > 0.2 && u < 0.8) coul = P.texte;
-        }
-        if (mot === 'GLOSS') coul = Math.sin(t * 6 - i) > 0.6 ? P.texte : P.logo;
-        if (montrer) textePixel(ctx, c, x, y + dy, coul, s);
-        x += largeurPixel(c, s) + s + ecart;
-      });
-      if (mot === 'GLOSS') for (let j = 0; j < 9; j++) {
-        const ph = (t * 1.7 + j * 0.37) % 1;
-        const ex = cx + (hasard(j + k * 7) - 0.5) * (wMot + 16 * s), ey = y + h / 2 + dyE + (hasard(j * 3 + 1) - 0.5) * (h + 10 * s);
-        if (ph < 0.5) eclat(ctx, ex, ey, Math.max(1, Math.round(s * (ph < 0.25 ? 1 : 0.5))), P.eclat);
-      }
+      // Le grand : petit et respirant, puis arrive en grand sur le saut.
+      const arrive = E.back(fen(t, 2.0, 2.8));
+      const s = 0.35 + arrive * 0.65 - warp * 0.25;
+      const flash = clamp(1 - Math.abs(t - 2.0) * 4);
+      if (flash > 0) { ctx.fillStyle = P.doux; ctx.globalAlpha = flash * 0.6; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+      const g = bloc(sc.grand, S.w, S.h * 0.8, 8);
+      const c = calque(0);
+      c.clearRect(0, 0, W, H);
+      const lt = lettres(g, Math.round(X), Math.round(Y - g.h / 2));
+      lt.forEach((L, i) => { if (L.c !== ' ') textePixel(c, L.c, L.x, L.y + Math.round(Math.sin(t * 2 - i) * 1.5 * (1 - arrive * 0.6)), P.logo, g.s); });
+      const k = Math.max(0.05, s);
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(X, Y); ctx.scale(k, k); ctx.translate(-X, -Y);
+      ctx.drawImage(c.canvas, 0, 0);
       ctx.restore();
-      // pagination : un point par geste (kinda-ecran actus)
-      LISTE.forEach((_, j) => { ctx.fillStyle = j === k ? P.logo : P.ombre; ctx.fillRect(Math.round(cx - LISTE.length * 2.5 + j * 5), bas + 1, 3, 2); });
+      const p = petitBloc(ctx, sc.petit, { w: T.w * 0.94, h: T.h * 0.9 }, Math.max(12, g.s * 4));
+      petitDessin(ctx, p, Math.round(T.x + T.w / 2), Math.round(T.y + (T.h - p.h) / 2), t, 2.8);
     },
   };
 }
 
-// payant : le grand ondule (une vague passe sur les lettres), une étoile tourne au-dessus ; le petit
-// se tape dessous.
-function payant(sc) {
+// gestes : Tempo (mascotte.js) : tout bat à 124 BPM (sans micro) : cadre sur le premier temps, égaliseur
+// en blocs en bas ; les lettres du grand s'écrasent sur chaque temps et une vague les fait sauter tous
+// les quatre temps ; l'étoile tourne au temps. Les cinq gestes arrivent en étiquettes (infos.js), un par
+// temps, celle du temps en cours sur le rose ; le petit se surligne.
+function tempo(sc) {
+  const LISTE = (sc.liste?.length ? sc.liste : []).map((x) => String(x).toUpperCase());
   return {
-    id: sc.id, duree: 6.5,
+    id: sc.id, ecran: 'tempo+actus', duree: 9, pose: 3.5,
     dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H), L = paire(sc, Z, 0.56, 0), s = L.g.s;
-      const ue = fen(t, 0.1, 0.9);
-      for (const l of lettres(L.g, L.cx, L.yg)) {
-        if (l.c === ' ') continue;
-        const a = fen(ue * (nb(L.g) + 4) - l.k, 0, 4);
-        if (a <= 0) continue;
-        const vague = Math.sin(t * 4 - l.k * 0.55);
-        const dy = Math.round(-(1 - E.back(a)) * 4 * s - Math.max(0, vague) * 1.5 * s);
-        textePixel(ctx, l.c, l.x, l.y + dy, vague > 0.85 ? P.texte : P.logo, s);
+      const bpm = 124;
+      const beats = (t * bpm) / 60;
+      const ph = beats % 1;
+      const n = Math.floor(beats);
+      const kick = Math.exp(-ph * 7);
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      const Z = zone(W, H);
+      // Cadre qui s'allume sur le premier temps de chaque mesure (autour de la zone : les joints mordent le bord).
+      if (n % 4 === 0) {
+        ctx.strokeStyle = P.accent;
+        ctx.globalAlpha = Math.exp(-ph * 4);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, Z.y - 1.5, W - 3, Z.h + 3);
+        ctx.globalAlpha = 1;
       }
-      const he = Math.round(Math.min(Z.h * 0.16, 10 * s)), ue2 = E.elastic(fen(t, 0.8, 1.8));
-      const ex = Math.min(L.cx + L.g.w / 2 + he * 0.2, W - he * 0.6), ey = Math.max(L.yg - he * 0.2, Z.y + he * 0.5);
-      if (ue2 > 0) etoile(ctx, ex, ey, he * ue2, P.doux, t * 1.5);
-      gerbe(ctx, ex, ey, t - 1.0, { n: 20, vitesse: 18 + he, couleur: P.doux, couleur2: P.eclat, graine: 9 });
-      const n = Math.floor(Math.max(0, t - 1.6) / 0.04);
-      if (t > 1.6) { ecrire(ctx, L.p, L.cx, L.yp, P.doux, n); if (n < nb(L.p)) curseur(ctx, L.p, L.cx, L.yp, n, t); }
+      // Égaliseur : 32 barres en bas de la zone, en blocs de 2 pixels comme un vu-mètre.
+      const nb = 32, bw = W / nb, he = Math.round(Z.h * 0.24), base = Z.y + Z.h;
+      for (let k = 0; k < nb; k++) {
+        const v = clamp((0.35 + 0.35 * Math.sin(t * 3 + k * 0.7) * Math.sin(t * 1.3 + k * 0.3)) * (0.5 + kick * 0.8) * (1 - (k / nb) * 0.5));
+        const hb = Math.round((v * he) / 3) * 3;
+        for (let y = 0; y < hb; y += 3) {
+          ctx.fillStyle = y > he * 0.7 ? P.eclat : y > he * 0.35 ? P.logo : P.accent;
+          ctx.fillRect(Math.round(k * bw + 1), base - 2 - y, Math.ceil(bw - 2), 2);
+        }
+      }
+      // en haut à gauche (kinda-ecran : à droite, où l'étoile du grand passe ici)
+      textePixel(ctx, `${bpm} BPM`, Z.x, Z.y, P.accent);
+      // le grand, l'étoile au bout
+      const R = { x: Z.x, y: Z.y + 10, w: Z.w, h: Z.h - he - 10 };
+      const g = bloc(sc.grand, R.w * 0.84, R.h * 0.36, 5);
+      const pe = Math.round(clamp(R.h * 0.075, 9, 15));
+      const lignesE = [];
+      let cur = [], wl = 0;
+      LISTE.forEach((m) => {
+        const w = Math.ceil(mesure(ctx, m, pe, 700)) + pe;
+        if (cur.length && wl + w > R.w) { lignesE.push({ mots: cur, w: wl - 4 }); cur = []; wl = 0; }
+        cur.push({ m, w }); wl += w + 4;
+      });
+      if (cur.length) lignesE.push({ mots: cur, w: wl - 4 });
+      const hE = lignesE.length * (Math.ceil(pe * 1.45) + 4);
+      const p = petitBloc(ctx, sc.petit, { w: R.w * 0.94, h: R.h - g.h - hE - 12 }, Math.max(10, g.s * 3 + 2));
+      const total = g.h + 6 + hE + 6 + p.h;
+      let y = Math.round(R.y + (R.h - total) / 2);
+      const cx = Math.round(R.x + R.w / 2);
+      const vague = n % 4 === 0 ? ph : 1;
+      const lt = lettres(g, cx, y);
+      lt.forEach((L) => {
+        if (L.c === ' ') return;
+        const saut = Math.sin(clamp((vague - L.k * 0.08) * 3) * Math.PI);
+        lettre(ctx, L, g.s, P.logo, { sy: 1 - kick * 0.16 + saut * 0.08, sx: 1 + kick * 0.1, dy: -saut * 3 * g.s });
+      });
+      const der = lt.filter((L) => L.c !== ' ').at(-1);
+      if (der) {
+        const hs = 7 * g.s * 1.1, ex = Math.min(der.x + largeurPixel(der.c, g.s) + hs, W - hs / 2), ey = der.y - hs * 0.35;
+        etoile(ctx, ex, ey, hs * (1 + kick * 0.4), P.doux, n * (Math.PI / 5) * 0.5 + kick * 0.3);
+        gerbe(ctx, ex, ey, ph * 0.6, { n: 10, vitesse: 50 * (hs / 20), couleur: P.doux, vie: 0.6, graine: n });
+      }
+      y += g.h + 6;
+      // les étiquettes, une par temps
+      let i = 0;
+      lignesE.forEach((ln) => {
+        let x = Math.round(cx - ln.w / 2);
+        ln.mots.forEach(({ m, w }) => {
+          const e = E.back(fen(beats, 1 + i, 1.5 + i));
+          if (e > 0) {
+            const on = n >= 1 + i && (n - 1) % LISTE.length === i;
+            ctx.save(); ctx.translate(x + w / 2, y + pe * 0.72); ctx.scale(e, e);
+            etiquette(ctx, m, 0, -pe * 0.72, { px: pe, fond: on ? P.logo : P.accent, couleur: on ? P.surLogo : P.surAccent, align: 'center' });
+            ctx.restore();
+          }
+          x += w + 4; i++;
+        });
+        y += Math.ceil(pe * 1.45) + 4;
+      });
+      y += 2;
+      petitDessin(ctx, p, cx, y, t, 2.6);
+    },
+  };
+}
+
+// payant : Licorne (mascotte.js) : la licorne-pégase traverse l'écran en volant, laisse une traînée
+// d'étoiles ; chaque lettre du grand saute quand elle passe au-dessus. Le petit se surligne dessous.
+function licorne(sc) {
+  return {
+    id: sc.id, ecran: 'licorne', duree: 7.5, pose: 2.4,
+    dessin(ctx, t, { W, H }) {
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      poussiere(ctx, t, W, H, P.ombre, 34, 3);
+      const Z = zone(W, H), [S, T] = partage(Z, paysage(Z) ? 0.62 : 0.55);
+      const hl = Math.round(Math.min(S.h * 0.42, S.w * 0.3)), m = hl * 1.4;
+      const traj = (tt) => {
+        const u = (tt - 0.3) / 4.6; // traversée en 4,6 s (kinda-ecran : 6,5 s sur 9)
+        return { x: -m + u * (W + 2 * m), y: S.y + hl * 0.5 + Math.sin(tt * 2.6) * hl * 0.2, u };
+      };
+      // Traînée : positions passées, étoiles qui tombent et s'éteignent.
+      const q = hl / 43;
+      for (let k = 1; k < 26; k++) {
+        const tt = t - k * 0.06;
+        if (tt < 0) break;
+        const p = traj(tt);
+        if (p.u > 1 || p.u < 0) continue;
+        const f = 1 - k / 26;
+        const y = p.y + (8 + k * 0.5) * q;
+        if (k % 4 === 0) etoile(ctx, p.x - 14 * q, y, (3 + f * 4) * q, k % 8 ? P.doux : P.accent, tt * 3);
+        else if (hasard(k + Math.floor(tt * 10)) < f) point(ctx, p.x - 14 * q + (hasard(k) - 0.5) * 6 * q, y, P.doux);
+      }
+      const p = traj(t);
+      const zg = { x: S.x, y: S.y + hl, w: S.w, h: S.h - hl };
+      const g = bloc(sc.grand, zg.w, zg.h * 0.9, 8);
+      const lt = lettres(g, Math.round(zg.x + zg.w / 2), Math.round(zg.y + (zg.h - g.h) / 2 + g.s));
+      lt.forEach((L) => {
+        if (L.c === ' ') return;
+        const lx = L.x + largeurPixel(L.c, g.s) / 2;
+        const b = p.u >= 0 && p.u <= 1 ? bosse(p.x - lx - 10 * q, 26 * q * 1.4) : 0;
+        lettre(ctx, L, g.s, P.logo, { dy: -b * 10 * q, sy: 1 + b * 0.12, sx: 1 - b * 0.08, rot: b * 0.15 * (L.k % 2 ? 1 : -1) });
+      });
+      if (p.u >= 0 && p.u <= 1) {
+        // Battement d'ailes simulé : écrasement vertical rapide.
+        const bat = Math.sin(t * 14);
+        forme(ctx, 'licorne-pleine', { cx: p.x, cy: p.y, h: hl, sy: 1 + bat * 0.07, sx: 1 - bat * 0.03, rot: Math.sin(t * 2.6 + 1) * 0.12, couleur: P.eclat });
+      }
+      const pp = petitBloc(ctx, sc.petit, { w: T.w * 0.94, h: T.h * 0.9 }, Math.max(12, g.s * 4));
+      petitDessin(ctx, pp, Math.round(T.x + T.w / 2), Math.round(T.y + (T.h - pp.h) / 2), t, 1.0);
     },
   };
 }
 
 // plugin : Mini Lilt lui-même (lilt-n3.js, dessiné par moteur.js dans sa fenêtre de 456 x 352), réduit
-// sur la grille de LED : chaque LED prend la couleur moyenne de ce qu'elle couvre, comme la maquette
-// d'origine vue à travers le masque. Il vit (démo automatique). Il reste jusqu'au clic (ou ~12 s) :
-// ecran.js le dissout alors en trame vers la scène suivante.
-// Portrait (WEB-040) : la fenêtre entière y serait illisible ; seule la rangée Voice + Texture
-// (y 44 à 192), coupée en deux avant le losange de TEXTURE (x 243) et empilée (Voice dessus, Texture
-// dessous), à peu près 2x plus grande.
+// sur la grille de LED à pleine finesse (fin : ecran.js le dessine sans le calque de kinda-ecran) :
+// chaque LED prend la couleur moyenne de ce qu'elle couvre. Il vit (démo automatique). Il reste jusqu'au
+// clic (ou ~12 s) : ecran.js le dissout alors en trame vers la scène suivante.
+// Portrait (WEB-040) : seule la rangée Voice + Texture (y 44 à 192), coupée en deux avant le losange de
+// TEXTURE (x 243) et empilée (Voice dessus, Texture dessous), à peu près 2x plus grande.
 const RANGEE = { y: 44, h: 148, voix: [0, 242], texture: [238, 456] };
 function plugin(fenetre) {
   return {
-    id: 'plugin', duree: 12, plugin: true,
+    id: 'plugin', ecran: 'plugin', duree: 12, plugin: true, fin: true,
     dessin(ctx, t, { W, H, place }) {
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      poussiere(ctx, t, W, H, P.ombre, Math.round((W * H) / 300), 4);
       const Z = zone(W, H);
       const c = fenetre.dessiner(t);
       const dessiner = (sx, sy, sw, sh, x, y, k) => {
@@ -395,7 +598,6 @@ function plugin(fenetre) {
         const xa = Math.round((W - wa * k) / 2), xb = Math.round((W - wb * k) / 2);
         dessiner(a0, sy, wa, sh, xa, y, k);
         dessiner(b0, sy, wb, sh, xb, y + ha + ecart, k);
-        // la place de la fenêtre entière à cette échelle (origine de Voice) ; dw : la largeur dessinée
         place?.({ x: xa - a0 * k, y: y - sy * k, w: fenetre.W * k, h: fenetre.H * k, dw: Math.round(wa * k) });
         return;
       }
@@ -408,21 +610,38 @@ function plugin(fenetre) {
   };
 }
 
-// Mouvement réduit : une affiche fixe, le nom puis la gamme (grand + petit chacun).
+// L'invitation à passer (WEB-040) : petite, fixe, sous la zone, sur toutes les scènes, à pleine finesse ;
+// rend sa place.
+const INDICE = 10; // une ligne de texte pixel à la taille 1 (accents compris)
+const ECART_INDICE = 6; // LED entre le joint et le pied des lettres : le cadre du focus passe dessous
+export function indice(ctx, txt, W, H, joint) {
+  if (!txt) return null;
+  const b = bloc(txt, W - 6, INDICE, 1), cx = Math.round(W / 2), y = H - joint - ECART_INDICE - INDICE, x = Math.round(cx - b.w / 2);
+  ctx.fillStyle = P.fond; ctx.fillRect(x - 2, y, b.w + 4, b.h + 1);
+  ecrire(ctx, b, cx, y, P.doux);
+  return { x, y, w: b.w, h: b.h };
+}
+export const reserveIndice = (joint) => joint + ECART_INDICE + INDICE + 4;
+
+// Mouvement réduit : une affiche fixe : le logo KINDA posé (l'étoile comprise), le nom puis la gamme.
 export function affiche(textes) {
   const [a, b] = [textes.scenes.find((s) => s.id === 'nom') || textes.scenes[0], textes.scenes.find((s) => s.id === 'gamme') || textes.scenes[1]];
   return {
-    id: 'affiche', duree: Infinity,
+    id: 'affiche', ecran: 'affiche', duree: Infinity, pose: 0,
     dessin(ctx, t, { W, H }) {
-      const Z = zone(W, H);
-      const ga = bloc(a.grand, Z.w, Z.h * 0.34), s2 = Math.max(1, Math.floor(ga.s / 2));
-      const pa = bloc(a.petit, Z.w * 0.9, Z.h * 0.12, s2);
-      const gb = bloc(b.grand, Z.w * 0.8, Z.h * 0.2, Math.max(1, Math.round(ga.s * 0.6)));
-      const pb = bloc(b.petit, Z.w * 0.9, Z.h * 0.12, s2);
-      const e1 = Math.max(4, ga.s * 3), e2 = Math.max(8, ga.s * 7), e3 = Math.max(4, gb.s * 3);
+      ctx.fillStyle = P.fond;
+      ctx.fillRect(0, 0, W, H);
+      const Z = zone(W, H), [S, T] = partage(Z, paysage(Z) ? 0.34 : 0.3);
+      const h = Math.round(Math.min(S.h * 0.8, (S.w * 0.8) / ratioLogo()));
+      logo(ctx, { cx: Math.round(S.x + S.w / 2), cy: Math.round(S.y + S.h / 2), h, couleur: P.logo });
+      const ga = bloc(a.grand, T.w, T.h * 0.34, 4), s2 = Math.max(1, Math.floor(ga.s / 2));
+      const pa = bloc(a.petit, T.w * 0.94, T.h * 0.14, s2);
+      const gb = bloc(b.grand, T.w * 0.8, T.h * 0.24, ga.s);
+      const pb = bloc(b.petit, T.w * 0.94, T.h * 0.14, s2);
+      const e1 = Math.max(3, ga.s * 2), e2 = Math.max(6, ga.s * 5), e3 = Math.max(3, gb.s * 2);
       const total = ga.h + e1 + pa.h + e2 + gb.h + e3 + pb.h;
-      const cx = Math.round(Z.x + Z.w / 2);
-      let y = Math.round(Z.y + (Z.h - total) / 2);
+      const cx = Math.round(T.x + T.w / 2);
+      let y = Math.round(T.y + (T.h - total) / 2);
       ecrire(ctx, ga, cx, y, P.logo); y += ga.h + e1;
       ecrire(ctx, pa, cx, y, P.doux); y += pa.h + e2;
       ecrire(ctx, gb, cx, y, P.logo); y += gb.h + e3;
@@ -431,11 +650,12 @@ export function affiche(textes) {
   };
 }
 
-const FAITES = { nom, but, gamme, premier, gestes, payant };
+const FAITES = { nom: apparition, but: actus, gamme: motif, premier: hyperespace, gestes: tempo, payant: licorne };
 // La boucle : les scènes de site.json dans leur ordre, le plugin glissé en deuxième, juste après le nom
-// (WEB-040 : il se voit tout de suite).
+// (WEB-040 : il se voit tout de suite). Une scène inconnue de site.json prend l'Apparition.
 export function scenes(textes, fenetre) {
-  const liste = textes.scenes.map((sc) => (FAITES[sc.id] || nom)(sc));
+  const tous = textes.scenes.map((s) => s.grand);
+  const liste = textes.scenes.map((sc) => (FAITES[sc.id] || apparition)(sc, tous));
   liste.splice(1, 0, plugin(fenetre));
   return liste;
 }

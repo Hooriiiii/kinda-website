@@ -1,0 +1,11 @@
+PASS 375x812 #lilt at least one viewport (812 >= 812)
+FAIL 768x1024 #lilt at least one viewport (960 >= 1024)
+PASS 1440x900 #lilt at least one viewport (900 >= 900)
+PASS sr list: every scene's copy in loop order, plugin second (7 items) 
+FAIL 1440 kinda-ecran scenes used:  (0 >= 5) — loop nom[null] > plugin[null] > but[null] > gamme[null] > premier[null] > gestes[null] > payant[null]
+PASS 1440 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant)
+PASS 1440 click on the plugin moves on within 1 s (but after 43 ms)
+FAIL 375 kinda-ecran scenes used:  (0 >= 5) — loop nom[null] > plugin[null] > but[null] > gamme[null] > premier[null] > gestes[null] > payant[null]
+PASS 375 plugin scene second (nom > plugin > but > gamme > premier > gestes > payant)
+PASS 375 tap on the plugin moves on within 1 s (but after 42 ms)
+3 FAIL
