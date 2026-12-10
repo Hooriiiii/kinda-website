@@ -46,3 +46,4 @@
 - 2026-12-10 lead: WEB-046 claimed (site rethought from 21st.dev blocks + React Bits).
 - 2026-12-10 lead: WEB-046 verified; served on 4410.
 - 2026-12-10 lead: WEB-047 claimed (Kinda Plugin block rework after Théo's feedback).
+- 2026-12-10 lead: WEB-047 verified and merged into both site versions.

@@ -775,7 +775,7 @@
   - 2026-12-10 lead: verified. 21st.dev registry needs an account key; blocks taken from the same authors' public MIT sources (twblocks, Aceternity). Asset wish list in design/web-046/notes.md.
 
 ### WEB-047 Kinda Plugin block: clean transitions, starfield + living logo, no Actus/Motif
-- status: claimed
+- status: waiting-theo
 - role: web-design-engineer
 - claim: web-design-engineer run WEB-047 (tree: worktree from proto/elias-vent), 2026-12-10
 - mission: MSN-03
@@ -788,6 +788,24 @@
   - one continuous hyperespace starfield behind every scene; the KINDA logo alive in the centre (kinda-ecran's first scenes: Apparition, Respiration, Tracé, Tramage); short messages from lilt.ecran around it; Kinda Mini clearly featured (KINDA mini lockup, Mini Lilt)
   - Actus look removed (étiquettes, highlighted titles, scrolling bandeau, glitch), Motif card removed
   - plugin scene and click-to-pass kept; checks adapted and passing; e2e, axe 0, Lighthouse mobile >= 95
-- evidence: none
+- evidence: branch web-047-lilt ae74cde merged into proto/elias-vent and proto/blocks-21st; lead re-ran web-038/039/040/041/043/047 checks and e2e on proto/elias-vent, and web-046/047 + e2e on proto/blocks-21st: all pass; design/web-047/sheet-1440.png
 - history:
   - 2026-12-10 lead: from Théo (2026-12-10): « la transition … un peu sèche … le damier de pixels en transition, je suis pas fan, faudrait peut-être une transition juste nette » ; « les étoiles en fond … on va très vite dans l'espace … et juste le logo qui bouge au milieu, on pourrait avoir des petits messages » ; « le truc breaking news … je déteste … La carte kinda, ça dégage. Il faut essayer de garder les premières animations de kinda écran. Et évidemment mettre en avant kinda mini ».
+  - 2026-12-10 lead: verified and merged into both versions; open: put Kinda Mini ahead of the plugin in the loop (copy order).
+
+### WEB-048 Kinda Plugin block: simpler loop
+- status: waiting-theo
+- role: lead
+- claim: lead, 2026-12-10, tree: proto/elias-vent
+- mission: MSN-03
+- gate: G4
+- depends: WEB-047
+- theo: listen — ask: simple enough now?
+- ask: none
+- done when:
+  - loop = KINDA MINI > the plugin > MINI LILT > ET DEMAIN (KINDA LILT); nom, but and gestes scenes removed from lilt.ecran
+  - two logo motions only (Tracé, Respiration); Apparition, Tramage, Licorne code removed
+  - checks adapted (fewer scenes) and passing; e2e passing
+- evidence: lead ran web-038/039/040/041/043/047 checks and e2e on proto/elias-vent: all pass; design/web-048/sheet-1440.png, sheet-375.png
+- history:
+  - 2026-12-10 lead: from Théo (2026-12-10): « rend plus simple la partie kinda plugins ». Built and verified by the lead (small change).

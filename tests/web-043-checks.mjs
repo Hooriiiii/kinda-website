@@ -73,7 +73,7 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
     }
   }
   const ids = new Set(seen.flatMap((s) => String(s.ecran || "").split("+")).filter((x) => KINDA_ECRAN.includes(x)));
-  ck(ids.size >= 5, `${w} kinda-ecran scenes used: ${[...ids].join(", ")} (${ids.size} >= 5) — loop ${seen.map((s) => `${s.scene}[${s.ecran}]`).join(" > ")}`);
+  ck(ids.size >= 3, `${w} kinda-ecran scenes used (WEB-048: simpler, starfield + two logo motions): ${[...ids].join(", ")} (${ids.size} >= 3) — loop ${seen.map((s) => `${s.scene}[${s.ecran}]`).join(" > ")}`);
   ck(seen[1]?.scene === "plugin", `${w} plugin scene second (${seen.map((s) => s.scene).join(" > ")})`);
   ck(!!click && click.ms <= 1000, `${w} ${w === 375 ? "tap" : "click"} on the plugin moves on within 1 s (${click ? `${click.scene} after ${click.ms} ms` : "no plugin"})`);
   // contact sheet

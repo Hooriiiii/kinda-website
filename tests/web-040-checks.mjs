@@ -84,7 +84,7 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
     await p.locator("[data-lilt-passer]").click();
     order.push(await waitScene(p, (s) => s !== id, 1500));
   }
-  ck(order[0] === "nom" && order[1] === "plugin", `${w} plugin scene second (${order.join(" > ")})`);
+  ck(order[0] === ecran.scenes[0].id && order[1] === "plugin", `${w} plugin scene second (${order.join(" > ")})`);
   const want = coarse ? ecran.pluginInviteTouch : ecran.pluginInvite;
   const badHint = hint.filter((x) => x.txt !== want || x.a < 0.03 || x.b < 0.03);
   ck(badHint.length === 0, `${w} steady pass hint « ${want} » (${coarse ? "coarse" : "fine"}) on every scene: ${hint.map((x) => `${x.id} ${(100 * x.a).toFixed(0)}/${(100 * x.b).toFixed(0)}%`).join(", ")}`);
