@@ -84,9 +84,9 @@ for (const [w, h, dpr] of [[1440, 900, 1], [375, 740, 2]]) await safe(`${w} lilt
   ck(box.h >= h - 1, `${w} #lilt at least one viewport (${Math.round(box.h)}px >= ${h})`);
   ck(box.canvases === 1 && box.ch / box.h >= 0.9, `${w} one LED screen covering ${(100 * box.ch / box.h).toFixed(0)} % of the block height (>= 90 %)`);
   if (w === 1440) {
-    const texts = (box.textes?.scenes || []).flatMap((s) => [s.grand, s.petit]);
+    const texts = (box.textes?.scenes || []).flatMap((s) => [s.grand, ...s.petit.split("\n")]).filter(Boolean); // WEB-049
     const missing = texts.filter((t) => !box.list.includes(t));
-    ck(texts.length >= 6 && missing.length === 0, `sr list holds every scene's text (${texts.length - missing.length}/${texts.length})${missing.length ? " missing: " + missing.join(" | ") : ""}`);
+    ck(texts.length >= 4 && missing.length === 0, `sr list holds every scene's text (${texts.length - missing.length}/${texts.length})${missing.length ? " missing: " + missing.join(" | ") : ""}`);
     ck(/rect\(0px/.test(box.listClip) && !!box.title, `sr-only list and heading « ${box.title} »`);
   }
 
@@ -116,7 +116,7 @@ for (const [w, h, dpr] of [[1440, 900, 1], [375, 740, 2]]) await safe(`${w} lilt
     if (k < 7) { await p.locator("[data-lilt-passer]").click(); await waitScene(p, (s) => s !== id, 1500); }
   }
   const ids = new Set(seen);
-  ck(ids.size >= box.textes.scenes.length + 1, `${w} scenes seen (WEB-048: the copy scenes and the plugin): ${seen.join(" > ")}`);
+  ck(ids.size >= box.textes.scenes.length, `${w} scenes seen (WEB-049: site.json's scenes, plugin included): ${seen.join(" > ")}`);
   ck(!!plugin && plugin.sh.dark > 0.05 && plugin.sh.lit > 0.2, `${w} plugin scene: pixel mask inside the Pitch knob (dark ${plugin ? (100 * plugin.sh.dark).toFixed(0) : "?"} % > 5 %, lit ${plugin ? (100 * plugin.sh.lit).toFixed(0) : "?"} %)`);
   ck(!!plugin && plugin.next.ms <= 1000, `${w} click on the plugin moves on within 1 s (${plugin ? `${plugin.next.s} after ${plugin.next.ms} ms` : "no plugin scene"})`);
 

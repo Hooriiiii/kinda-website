@@ -236,9 +236,10 @@
     "noJs": "Sans JavaScript, voici l’interface de Mini Lilt en image.",
     "ecran": {
       "scenes": [
-        { "id": "gamme", "grand": "KINDA MINI", "petit": "NOTRE GAMME DE PLUGINS GRATUITS" },
-        { "id": "premier", "grand": "MINI LILT", "petit": "NOTRE PREMIER PLUGIN, BIENTÔT" },
-        { "id": "payant", "grand": "ET DEMAIN", "petit": "KINDA LILT, LA VERSION COMPLÈTE" }
+        { "id": "logo", "grand": "", "petit": "" },
+        { "id": "quoi", "grand": "KINDA MINI", "petit": "LA GAMME DE PLUGINS GRATUITS DE KINDA. DES OUTILS SIMPLES POUR DONNER DU CARACTÈRE À TES SONS, SANS COMPTE NI CARTE. LE PREMIER ARRIVE BIENTÔT : MINI LILT, POUR LA VOIX." },
+        { "id": "plugin", "grand": "", "petit": "" },
+        { "id": "effets", "grand": "MINI LILT", "petit": "TU POSES UNE VOIX :\nPITCH LA MONTE\nGLOSS LA COLORE\nHALO L'ENTOURE\nWIDE L'ÉLARGIT\nSTUTTER LA DÉCOUPE EN RYTHME" }
       ],
       "pluginInvite": "CLIQUE POUR CONTINUER",
       "pluginInviteTouch": "TOUCHE POUR CONTINUER",

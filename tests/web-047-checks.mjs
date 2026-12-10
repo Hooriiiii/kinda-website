@@ -51,8 +51,9 @@ const shot = async (p, clip, min = 70) => {
     return { lit: n / (d.length / 4), h };
   }, [buf.toString("base64"), min]);
 };
-// a corner clear of the logo, the copy and the hint: the left fifth of the block, from 62 % to 82 % of its height
-const corner = (o) => ({ x: o.x + 2, y: o.y + Math.round(o.h * 0.62), width: Math.round(o.w * 0.2), height: Math.round(o.h * 0.2) });
+// a strip clear of the logo, the copy and the hint (WEB-049: the stars now leave from the centre, a small
+// corner can be empty for a frame): the left 15 % of the block, from 15 % to 85 % of its height
+const corner = (o) => ({ x: o.x + 2, y: o.y + Math.round(o.h * 0.15), width: Math.round(o.w * 0.15), height: Math.round(o.h * 0.7) });
 const stars = async (p, o) => { const a = await shot(p, corner(o)); await p.waitForTimeout(200); const c = await shot(p, corner(o)); return { a, b: c, ok: a.lit > 0.0005 && c.lit > 0.0005 && a.h !== c.h }; };
 
 // ---------- 1: no seam ----------
@@ -70,7 +71,7 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
   await p.waitForFunction(() => document.querySelector("#lilt").classList.contains("is-live"), null, { timeout: 8000 });
   const seen = [];
   let click = null;
-  for (let k = 0; k < ecran.scenes.length + 1; k++) {
+  for (let k = 0; k < ecran.scenes.length; k++) {
     const s0 = await state(p);
     await p.waitForTimeout(s0.scene === "plugin" ? 2200 : 4300);
     const s = await state(p);
@@ -111,8 +112,9 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
   ck(ids.every((x) => x.includes("hyperespace")) && ids.every((x) => !x.some((y) => BANNI.includes(y))), `${w} every scene on the hyperespace starfield, none of ${BANNI.join("/")}: ${seen.map((s) => `${s.scene}[${s.ecran}]`).join(" > ")}`);
   const noStars = seen.filter((s) => !s.st.ok);
   ck(noStars.length === 0, `${w} starfield drawn and moving on every scene (corner lit %: ${seen.map((s) => `${s.scene} ${(100 * s.st.a.lit).toFixed(1)}${s.st.ok ? "" : " NO"}`).join(", ")})`);
-  const noLogo = seen.filter((s) => s.scene !== "plugin" && !(s.logo && s.logo.lit > 0.08));
-  ck(noLogo.length === 0, `${w} logo lit in its rect on every non-plugin scene (${seen.filter((s) => s.scene !== "plugin").map((s) => `${s.scene} ${s.logo ? (100 * s.logo.lit).toFixed(0) + "%" : "no rect"}`).join(", ")})`);
+  // WEB-049: the logo is on the first slide only (the others are text or the plugin)
+  const lg = seen.filter((s) => s.scene === "logo");
+  ck(lg.length > 0 && lg.every((s) => s.logo && s.logo.lit > 0.08), `${w} logo lit in its rect on the logo slide (${lg.map((s) => (s.logo ? (100 * s.logo.lit).toFixed(0) + "%" : "no rect")).join(", ") || "not seen"})`);
   ck(!!click && click.ms <= 1000, `${w} ${w === 375 ? "tap" : "click"} on the plugin moves on within 1 s (${click ? `${click.scene} after ${click.ms} ms` : "no plugin"})`);
   // contact sheet
   const files = seen.map((s, k) => path.resolve(out, `lilt-${w}-${k}-${s.scene}.png`));

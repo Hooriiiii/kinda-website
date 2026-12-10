@@ -1,4 +1,7 @@
-// Scènes Kinda Plugin de l'écran LED du bloc #lilt (WEB-048 ; WEB-047, WEB-043 et WEB-039 avant).
+// Scènes Kinda Plugin de l'écran LED du bloc #lilt (WEB-049 ; WEB-048, WEB-047, WEB-043 et WEB-039 avant).
+// WEB-049 (Théo, 2026-12-11) : quatre slides sur les étoiles, dans l'ordre de site.json : le logo KINDA mini
+// seul au centre (le Tracé), un texte sur Kinda Mini, le plugin, un texte sur les effets. Les textes sont
+// simples : le grand, le petit, rien d'autre ; la Respiration est retirée.
 // WEB-048 (Théo, 2026-12-10 : « rend plus simple la partie kinda plugins ») : trois messages et le plugin,
 // deux animations seulement (Tracé pour KINDA MINI, Respiration ensuite) ; Apparition, Tramage et Licorne
 // retirées.
@@ -22,7 +25,7 @@
 //  - le thème « nuit » seulement ; rendu pixel seulement.
 // Le moteur (ecran.js) dessine ces scènes sur un calque à la résolution de kinda-ecran (environ 256 LED
 // de large), puis le passe par les LED du bloc ; la scène du plugin est à pleine finesse (fin: true).
-import { P, E, fen, clamp, hasard, logo, positionsLettres, etoile, eclat, textePixel, largeurPixel } from './kit.js';
+import { P, E, fen, clamp, hasard, logo, etoile, eclat, textePixel, largeurPixel } from './kit.js';
 import { MINI } from '../lilt/lilt-n3.js';
 
 // ---- Le fond : Hyperespace (mascotte.js), à vitesse de croisière, sans fin ----
@@ -62,13 +65,12 @@ export function zone(W, H) {
 const paysage = (Z) => Z.w > Z.h * 1.25;
 // Le lockup KINDA + « mini » (Figma : le logo 256 x 116, « mini » posé à 251,8 ; 23,6, large de 58,2).
 const LOCKUP = 310 / 116;
-// Le logo dans le haut de la zone, le message dessous ; h : la hauteur du logo (viewBox de la charte).
+// Le logo au centre de la zone (WEB-049) ; h : la hauteur du logo (viewBox de la charte).
 export function disposition(W, H) {
-  const Z = zone(W, H), pay = paysage(Z), hs = Math.round(Z.h * (pay ? 0.5 : 0.46));
-  const S = { x: Z.x, y: Z.y, w: Z.w, h: hs }, T = { x: Z.x, y: Z.y + hs, w: Z.w, h: Z.h - hs };
-  const h = Math.round(Math.min(S.h * 0.78, (S.w * (pay ? 0.86 : 0.98)) / LOCKUP));
-  const cx = Math.round(S.x + S.w / 2), cy = Math.round(S.y + S.h * (pay ? 0.56 : 0.66));
-  return { Z, S, T, h, cx, cy, rect: { x: Math.round(cx - (h * LOCKUP) / 2), y: Math.round(cy - h / 2), w: Math.round(h * LOCKUP), h } };
+  const Z = zone(W, H), pay = paysage(Z);
+  const h = Math.round(Math.min(Z.h * (pay ? 0.45 : 0.35), (Z.w * (pay ? 0.7 : 0.92)) / LOCKUP));
+  const cx = Math.round(Z.x + Z.w / 2), cy = Math.round(Z.y + Z.h / 2);
+  return { Z, h, cx, cy, rect: { x: Math.round(cx - (h * LOCKUP) / 2), y: Math.round(cy - h / 2), w: Math.round(h * LOCKUP), h } };
 }
 
 // Le logo KINDA, avec son « mini » qui arrive (m de 0 à 1 : il pousse en ressort et le logo glisse à
@@ -94,18 +96,24 @@ function kinda(ctx, D, { couleur = P.logo, lettre, contour = 0, m = 0, cy = D.cy
 
 // ---- Le message : police pixel 5 x 7 (une ligne = 3 rangées d'accent, 7 de lettre, 2 d'écart) ----
 const LIGNE = 12;
+// Un « \n » dans le texte force un retour à la ligne (WEB-049 : la liste des effets).
 export function bloc(txt, w, h, max = 16) {
-  const mots = String(txt || '').trim().split(/\s+/).filter(Boolean);
+  const paras = String(txt || '').trim().split('\n').map((l) => l.split(/\s+/).filter(Boolean));
+  const mots = paras.flat();
   for (let s = Math.max(1, max); s >= 1; s--) {
     const lim = Math.floor(w / s), lignes = [];
-    let cur = '', ok = true;
-    for (const m of mots) {
-      const essai = cur ? `${cur} ${m}` : m;
-      if (largeurPixel(essai) <= lim) { cur = essai; continue; }
-      if (!cur || largeurPixel(m) > lim) { ok = false; break; }
-      lignes.push(cur); cur = m;
+    let ok = true;
+    for (const para of paras) {
+      let cur = '';
+      for (const m of para) {
+        const essai = cur ? `${cur} ${m}` : m;
+        if (largeurPixel(essai) <= lim) { cur = essai; continue; }
+        if (!cur || largeurPixel(m) > lim) { ok = false; break; }
+        lignes.push(cur); cur = m;
+      }
+      if (!ok) break;
+      if (cur) lignes.push(cur);
     }
-    if (cur) lignes.push(cur);
     if (ok && (lignes.length * LIGNE - 2) * s <= h) return mesurer(lignes, s);
     if (s === 1) return mesurer(lignes.length ? lignes : mots, 1);
   }
@@ -131,50 +139,33 @@ function ecrire(ctx, b, cx, y0, couleur, n = Infinity, halo = false) {
   if (halo) for (const [c, x, y] of out) for (const [dx, dy] of HALO) textePixel(ctx, c, x + dx, y + dy, P.fond, b.s);
   for (const [c, x, y] of out) textePixel(ctx, c, x, y, couleur, b.s);
 }
-// Le grand, le petit (et la liste) sous le logo, lettre à lettre depuis t0 ; t = Infinity : tout écrit.
+// Le grand et le petit au centre de la zone, lettre à lettre depuis t0 ; t = Infinity : tout écrit.
+// Paysage : une colonne de 60 % de la largeur, pour que les lignes se lisent.
 const CADENCE = 40; // lettres par seconde
-function message(ctx, sc, T, t, t0) {
-  const g = bloc(sc.grand, T.w, T.h * 0.4, 4), s2 = Math.max(1, Math.floor(g.s / 2));
-  const p = bloc(sc.petit, T.w, T.h * 0.3, s2);
-  const l = sc.liste?.length ? bloc(sc.liste.join('  '), T.w, T.h * 0.2, s2) : null;
-  const e1 = Math.max(4, g.s * 4), e2 = Math.max(4, s2 * 5);
-  const total = g.h + e1 + p.h + (l ? e2 + l.h : 0);
-  const cx = Math.round(T.x + T.w / 2);
-  let y = Math.round(T.y + Math.max(0, T.h - total) * 0.3);
-  const n = Math.max(0, (t - t0) * CADENCE), ng = sc.grand.length + 4;
+function message(ctx, sc, Z, t, t0) {
+  const w = paysage(Z) ? Math.round(Z.w * 0.6) : Z.w;
+  const g = bloc(sc.grand, w, Z.h * 0.22, 4), s2 = Math.max(1, Math.floor(g.s / 2));
+  const p = bloc(sc.petit, w, Z.h * 0.6, s2);
+  const e1 = Math.max(6, g.s * 5), total = g.h + e1 + p.h;
+  const cx = Math.round(Z.x + Z.w / 2);
+  let y = Math.round(Z.y + Math.max(0, Z.h - total) / 2);
+  const n = Math.max(0, (t - t0) * CADENCE);
   ecrire(ctx, g, cx, y, P.logo, n, true); y += g.h + e1;
-  ecrire(ctx, p, cx, y, P.doux, n - ng, true); y += p.h + e2;
-  if (l) ecrire(ctx, l, cx, y, P.accent, n - ng - sc.petit.length - 4, true);
+  ecrire(ctx, p, cx, y, P.doux, n - sc.grand.length - 4, true);
 }
 
 // ---- Les scènes (premier plan seulement) ----
 
-// premier, payant : Respiration (logo.js) : le logo flotte, les lettres ondulent comme de la gelée, l'étoile
-// scintille. mini : avec son « mini » (MINI LILT ; KINDA LILT, le payant, sans).
-function respiration(sc, mini) {
+// Un texte seul sur les étoiles (WEB-049) : le temps de l'écrire, puis de le lire.
+function texte(sc) {
   return {
-    id: sc.id, ecran: 'hyperespace+respiration', duree: 8, pose: 4,
-    dessin(ctx, t, { W, H }) {
-      const D = disposition(W, H), { h } = D, u = h / 60;
-      const lettre = (i) => {
-        if (i === 5) {
-          const p = 1 + Math.max(0, Math.sin(t * 2.4)) ** 8 * 0.35;
-          return { rot: Math.sin(t * 0.9) * 0.35, sx: p, sy: p };
-        }
-        const ph = t * 2.2 - i * 0.65, j = Math.sin(ph + 1.2) * 0.05;
-        return { dy: Math.sin(ph) * 3.6 * u, rot: Math.sin(t * 1.6 - i * 0.5) * 0.05, sy: 1 + j, sx: 1 - j * 0.8, pivot: 'sol' };
-      };
-      const cy = D.cy + Math.sin(t * 1.1) * 2 * u;
-      kinda(ctx, D, { lettre, m: mini ? 1 : 0, cy });
-      const st = positionsLettres()[5];
-      if (!mini && Math.sin(t * 2.4) > 0.85) eclat(ctx, D.cx + st.x * h + h * 0.12, cy + st.y * h - h * 0.08, Math.max(2, Math.round(u * 1.5)), P.eclat);
-      message(ctx, sc, D.T, t, 0.5);
-    },
+    id: sc.id, ecran: 'hyperespace+texte', duree: 12, pose: 99,
+    dessin(ctx, t, { W, H }) { message(ctx, sc, zone(W, H), t, 0.3); },
   };
 }
 
-// gamme : Tracé (logo.js) : le contour du logo se dessine au trait, puis se remplit comme une encre qui
-// coule ; puis son « mini » arrive : KINDA mini. Il ne s'efface pas.
+// logo : Tracé (logo.js) : le contour du logo se dessine au trait, puis se remplit comme une encre qui
+// coule ; puis son « mini » arrive : KINDA mini, seul au centre (WEB-049 : sans message).
 function trace(sc) {
   return {
     id: sc.id, ecran: 'hyperespace+trace', duree: 7.5, pose: 6,
@@ -194,7 +185,6 @@ function trace(sc) {
       }
       const v = fen(t, 0.2, 2.2);
       if (v > 0 && v < 1) eclat(ctx, cx - h + v * h * 2, cy + Math.sin(v * 30) * h * 0.3, 2, P.eclat);
-      message(ctx, sc, D.T, t, 1.6);
     },
   };
 }
@@ -252,24 +242,16 @@ export function indice(ctx, txt, W, H, marge) {
 }
 export const reserveIndice = (marge) => marge + ECART_INDICE + INDICE + 4;
 
-// Mouvement réduit : une affiche fixe sur les étoiles : le logo KINDA mini et son message (la gamme).
-export function affiche(textes) {
-  const sc = textes.scenes.find((s) => s.id === 'gamme') || textes.scenes[0];
+// Mouvement réduit : une affiche fixe sur les étoiles : le logo KINDA mini au centre, comme la première slide.
+export function affiche() {
   return {
     id: 'affiche', ecran: 'affiche', duree: Infinity, pose: 0,
-    dessin(ctx, t, { W, H }) {
-      const D = disposition(W, H);
-      kinda(ctx, D, { m: 1 });
-      message(ctx, sc, D.T, Infinity, 0);
-    },
+    dessin(ctx, t, { W, H }) { kinda(ctx, disposition(W, H), { m: 1 }); },
   };
 }
 
-const FAITES = { gamme: trace, premier: (sc) => respiration(sc, true), payant: (sc) => respiration(sc, false) };
-// La boucle : les scènes de site.json dans leur ordre, le plugin glissé en deuxième (WEB-040 : il se voit
-// tout de suite). Une scène inconnue de site.json prend la Respiration.
+// La boucle : les scènes de site.json dans leur ordre (WEB-049) : « logo » prend le Tracé, « plugin » le
+// plugin, toute autre un texte.
 export function scenes(textes, fenetre) {
-  const liste = textes.scenes.map((sc) => (FAITES[sc.id] || respiration)(sc));
-  liste.splice(1, 0, plugin(fenetre));
-  return liste;
+  return textes.scenes.map((sc) => (sc.id === 'logo' ? trace(sc) : sc.id === 'plugin' ? plugin(fenetre) : texte(sc)));
 }

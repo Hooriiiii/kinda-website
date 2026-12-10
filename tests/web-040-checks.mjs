@@ -84,7 +84,8 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
     await p.locator("[data-lilt-passer]").click();
     order.push(await waitScene(p, (s) => s !== id, 1500));
   }
-  ck(order[0] === ecran.scenes[0].id && order[1] === "plugin", `${w} plugin scene second (${order.join(" > ")})`);
+  const ip = ecran.scenes.findIndex((s) => s.id === "plugin"); // WEB-049: the plugin where site.json puts it (third)
+  ck(order[0] === ecran.scenes[0].id && order[ip] === "plugin", `${w} plugin scene at ${ip + 1} (${order.join(" > ")})`);
   const want = coarse ? ecran.pluginInviteTouch : ecran.pluginInvite;
   const badHint = hint.filter((x) => x.txt !== want || x.a < 0.03 || x.b < 0.03);
   ck(badHint.length === 0, `${w} steady pass hint « ${want} » (${coarse ? "coarse" : "fine"}) on every scene: ${hint.map((x) => `${x.id} ${(100 * x.a).toFixed(0)}/${(100 * x.b).toFixed(0)}%`).join(", ")}`);
@@ -116,8 +117,7 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
 
 // ---------- 10: posters drawn from the current copy ----------
 await safe("posters", async () => {
-  const g = ecran.scenes.find((s) => s.id === "gamme");
-  const want = [g.grand, g.petit].join("\n");
+  const want = ecran.scenes[0].id; // WEB-049: the poster is the logo slide, no copy
   const f = "tests/web-040-posters.txt";
   const have = fs.existsSync(f) ? fs.readFileSync(f, "utf8").trim() : "(missing)";
   ck(have === want, `poster copy = site.json (${have.replace(/\n/g, " / ")})`);
