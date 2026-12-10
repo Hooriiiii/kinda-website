@@ -45,7 +45,7 @@
   ],
   "about": {
     "statement": "Aider les artistes qui émergent à créer, être découverts, se développer et rencontrer leur public",
-    "bio": "KINDA est une maison bretonne pour les artistes électro. On repère ceux qui commencent à émerger, on les aide à grandir, et on reste là quand ils sont devenus grands. Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour chacun. Théo pour le son et le code, Tiphaine pour l’image, Kévin pour le réseau.",
+    "bio": "KINDA est une maison bretonne pour les artistes électro. On repère ceux qui commencent à émerger, on les aide à grandir, et on reste là quand ils sont devenus grands. Un artiste qui monte bute sur cinq murs ; KINDA ouvre une branche pour chacun. Théo pour le son et le code, Tiphaine pour l’image.",
     "contactLead": "Festival, marque, label, artiste ou presse : écris-nous à",
     "contactTail": "et on en parle."
   },
@@ -166,7 +166,7 @@
     },
     {
       "q": "Festival, marque, label : on peut travailler ensemble ?",
-      "a": "C’est pour ça que ce site existe. Dis-nous qui tu es et ce que tu as en tête : on est trois, c’est l’un de nous qui te lit."
+      "a": "C’est pour ça que ce site existe. Dis-nous qui tu es et ce que tu as en tête : c’est l’un de nous qui te lit."
     },
     {
       "q": "Je suis artiste, comment travailler avec KINDA ?",
