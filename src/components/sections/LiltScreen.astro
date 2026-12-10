@@ -1,5 +1,7 @@
 ---
 // Kinda Plugin (WEB-030, WEB-035, rebuilt in WEB-039): the night block, right after « Ce qu'on fait ».
+// WEB-048 (Théo, 2026-12-10: « rend plus simple la partie kinda plugins »): four scenes only: KINDA MINI,
+// the plugin, MINI LILT, ET DEMAIN (KINDA LILT); two calm logo motions (scripts/ecran/scenes.js).
 // WEB-047 (Théo, 2026-12-10: « une transition juste nette » ; « les étoiles en fond … et juste le logo qui
 // bouge au milieu … des petits messages » ; « le truc breaking news … je déteste … La carte kinda, ça
 // dégage … garder les premières animations de kinda écran … mettre en avant kinda mini »): straight edges
@@ -31,11 +33,8 @@ const l = site.lilt as typeof site.lilt & { ecran?: Ecran };
 const e: Ecran = l.ecran ?? {};
 const textes = {
   scenes: e.scenes?.length ? e.scenes : [
-    { id: "nom", grand: "KINDA PLUGIN", petit: "LES PLUGINS AUDIO DE KINDA" },
-    { id: "but", grand: "POUR CEUX QUI", petit: "ÉMERGENT, DES OUTILS SIMPLES" },
     { id: "gamme", grand: "KINDA MINI", petit: "NOTRE GAMME DE PLUGINS GRATUITS" },
     { id: "premier", grand: "MINI LILT", petit: "NOTRE PREMIER PLUGIN, BIENTÔT" },
-    { id: "gestes", grand: "CINQ GESTES", petit: "TU POSES TA VOIX, IL LA TRAVAILLE", liste: ["PITCH", "GLOSS", "HALO", "WIDE", "STUTTER"] },
     { id: "payant", grand: "ET DEMAIN", petit: "KINDA LILT, LA VERSION COMPLÈTE" },
   ],
   pluginInvite: e.pluginInvite ?? "CLIQUE POUR CONTINUER",
@@ -43,7 +42,7 @@ const textes = {
 };
 const passer = e.pluginPasser ?? "Passer à la scène suivante";
 const srTitre = e.srTitre ?? "Kinda Plugin, les plugins audio de KINDA";
-// the plugin scene comes second in the loop, right after the name (scripts/ecran/scenes.js); its text
+// the plugin scene comes second in the loop, right after KINDA MINI (scripts/ecran/scenes.js); its text
 // for screen readers is the plugin's description
 const lignes = textes.scenes.flatMap((s, i) => [
   [s.grand, s.petit, ...(s.liste && !s.petit.includes(s.liste[0]) ? [s.liste.join(", ")] : [])],

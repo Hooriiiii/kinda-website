@@ -1,12 +1,14 @@
-// Scènes Kinda Plugin de l'écran LED du bloc #lilt (WEB-047 ; WEB-043 et WEB-039 avant).
+// Scènes Kinda Plugin de l'écran LED du bloc #lilt (WEB-048 ; WEB-047, WEB-043 et WEB-039 avant).
+// WEB-048 (Théo, 2026-12-10 : « rend plus simple la partie kinda plugins ») : trois messages et le plugin,
+// deux animations seulement (Tracé pour KINDA MINI, Respiration ensuite) ; Apparition, Tramage et Licorne
+// retirées.
 // WEB-047 (Théo, 2026-12-10 : « les étoiles en fond … on va très vite dans l'espace … et juste le logo qui
 // bouge au milieu, on pourrait avoir des petits messages » ; « garder les premières animations de kinda
 // écran » ; « mettre en avant kinda mini ») : un seul fond, le champ d'étoiles de l'Hyperespace
 // (kinda-ecran src/scenes/mascotte.js), qui tourne sans jamais être coupé (ecran.js le dessine sous toutes
 // les scènes, au temps de la page) ; au centre, le logo KINDA vivant, animé par les premières scènes de
-// kinda-ecran (src/scenes/logo.js, copiées) : Apparition, Respiration, Tracé, Tramage ; la Licorne
-// (mascotte.js) passe, légère, sur « ET DEMAIN ». Kinda Mini : le logo prend son « mini » (le lockup de la
-// gamme) dans le Tracé et le garde pour MINI LILT, le plugin et les cinq gestes.
+// kinda-ecran (src/scenes/logo.js, copiées) : Tracé, Respiration. Kinda Mini : le logo prend son « mini »
+// (le lockup de la gamme) dans le Tracé et le garde pour MINI LILT.
 // Un message court de lilt.ecran par scène, sous le logo, en police pixel 5 x 7, simplement (ni étiquette,
 // ni surlignage, ni bandeau) : le grand en rose, le petit en rose doux, lettre à lettre.
 // Les scènes ne dessinent que leur premier plan, sur un calque transparent : le fond, c'est les étoiles.
@@ -15,30 +17,13 @@
 //    (disposition()), toujours au même endroit et à la même taille (le lockup avec « mini » tient dedans),
 //    le message en dessous ;
 //  - le temps : les entrées sont avancées pour que le message se lise dès 3 s (Tracé : le trait en 2,1 s au
-//    lieu de 2,9, l'encre à 2,3 s au lieu de 3,2) ; le Tracé ne s'efface pas et
-//    le Tramage part du logo formé (il se dissout puis se reforme) : le logo reste là d'une scène à l'autre ;
+//    lieu de 2,9, l'encre à 2,3 s au lieu de 3,2) ; le Tracé ne s'efface pas : le logo reste là
+//    d'une scène à l'autre ;
 //  - le thème « nuit » seulement ; rendu pixel seulement.
 // Le moteur (ecran.js) dessine ces scènes sur un calque à la résolution de kinda-ecran (environ 256 LED
 // de large), puis le passe par les LED du bloc ; la scène du plugin est à pleine finesse (fin: true).
-import { P, E, fen, clamp, hasard, hex, bayer, logo, positionsLettres, forme, etoile, eclat, point, textePixel, largeurPixel } from './kit.js';
+import { P, E, fen, clamp, hasard, logo, positionsLettres, etoile, eclat, textePixel, largeurPixel } from './kit.js';
 import { MINI } from '../lilt/lilt-n3.js';
-
-// ---- kinda-ecran src/scenes/logo.js : gerbe (copiée telle quelle) ----
-// Gerbe d'étincelles sans état : chaque particule est calculée depuis l'instant du jet.
-function gerbe(ctx, x, y, age, { n = 18, vitesse = 60, couleur, couleur2, gravite = 40, vie: duree = 1.1, graine = 0 }) {
-  if (age < 0 || age > duree) return;
-  for (let k = 0; k < n; k++) {
-    const a = hasard(k + graine) * Math.PI * 2;
-    const v = vitesse * (0.4 + hasard(k * 3 + graine) * 0.8);
-    const px = x + Math.cos(a) * v * age;
-    const py = y + Math.sin(a) * v * age + gravite * age * age;
-    const f = 1 - age / duree;
-    if (hasard(k * 7 + graine) > f) continue; // s'éteignent une à une
-    if (k % 3 === 0) eclat(ctx, px, py, f > 0.5 ? 2 : 1, couleur2 || couleur);
-    else point(ctx, px, py, couleur);
-  }
-}
-const bosse = (d, l) => (Math.abs(d) < l ? Math.cos((d / l) * Math.PI * 0.5) ** 2 : 0); // mascotte.js
 
 // ---- Le fond : Hyperespace (mascotte.js), à vitesse de croisière, sans fin ----
 // Un champ d'étoiles qui fonce vers nous depuis (X, Y) ; t est le temps de la page, pas celui de la scène.
@@ -164,42 +149,8 @@ function message(ctx, sc, T, t, t0) {
 
 // ---- Les scènes (premier plan seulement) ----
 
-// nom : Apparition (logo.js) : les lettres tombent une à une, rebondissent et s'écrasent ; l'étoile arrive
-// en tournoyant et éclate ; le logo s'en va en rétrécissant à la fin (sa sortie).
-function apparition(sc) {
-  return {
-    id: sc.id, ecran: 'hyperespace+apparition', duree: 7.5, pose: 4.5,
-    dessin(ctx, t, { W, H }) {
-      const D = disposition(W, H), { h, cx, cy } = D, u = h / 60; // kinda-ecran : un logo de 60 pixels
-      const pos = positionsLettres();
-      const sortie = E.in(fen(t, 6.6, 7.3));
-      kinda(ctx, D, {
-        lettre: (i) => {
-          if (i === 5) {
-            const v = fen(t, 1.5, 2.6);
-            if (v <= 0) return { cache: true };
-            const s = E.elastic(v) * (1 - sortie);
-            return { sx: s, sy: s, rot: (1 - E.out(v)) * -Math.PI * 3 + Math.sin(t * 2) * 0.08 };
-          }
-          const t0 = 0.2 + i * 0.13;
-          const v = fen(t, t0, t0 + 1.0);
-          if (v <= 0) return { cache: true };
-          const dy = -(1 - E.bounce(v)) * H;
-          const choc = v > 0.36 && v < 0.62 ? Math.sin(((v - 0.36) / 0.26) * Math.PI) * 0.28 : 0;
-          const s = 1 - sortie;
-          return { dy: dy + sortie * -10 * u, sy: (1 - choc) * s, sx: (1 + choc * 0.7) * s, pivot: 'sol', rot: Math.sin(t * 1.7 + i) * 0.02 };
-        },
-      });
-      const star = pos[5];
-      gerbe(ctx, cx + star.x * h, cy + star.y * h, t - 1.95, { n: 26, vitesse: 70 * u, couleur: P.doux, couleur2: P.eclat, graine: 3 });
-      for (let i = 0; i < 5; i++) gerbe(ctx, cx + pos[i].x * h, cy + h * 0.45, t - (0.2 + i * 0.13 + 0.36), { n: 8, vitesse: 30 * u, gravite: 60 * u, vie: 0.5, couleur: P.accent, graine: i * 11 });
-      message(ctx, sc, D.T, t, 1.6);
-    },
-  };
-}
-
-// but, gestes : Respiration (logo.js) : le logo flotte, les lettres ondulent comme de la gelée, l'étoile
-// scintille. mini : avec son « mini » (gestes : les cinq gestes de Mini Lilt).
+// premier, payant : Respiration (logo.js) : le logo flotte, les lettres ondulent comme de la gelée, l'étoile
+// scintille. mini : avec son « mini » (MINI LILT ; KINDA LILT, le payant, sans).
 function respiration(sc, mini) {
   return {
     id: sc.id, ecran: 'hyperespace+respiration', duree: 8, pose: 4,
@@ -223,7 +174,7 @@ function respiration(sc, mini) {
 }
 
 // gamme : Tracé (logo.js) : le contour du logo se dessine au trait, puis se remplit comme une encre qui
-// coule ; puis son « mini » arrive : KINDA mini. Il ne s'efface pas : le Tramage le reprend tel quel.
+// coule ; puis son « mini » arrive : KINDA mini. Il ne s'efface pas.
 function trace(sc) {
   return {
     id: sc.id, ecran: 'hyperespace+trace', duree: 7.5, pose: 6,
@@ -244,75 +195,6 @@ function trace(sc) {
       const v = fen(t, 0.2, 2.2);
       if (v > 0 && v < 1) eclat(ctx, cx - h + v * h * 2, cy + Math.sin(v * 30) * h * 0.3, 2, P.eclat);
       message(ctx, sc, D.T, t, 1.6);
-    },
-  };
-}
-
-// premier : Tramage (logo.js) : le logo (KINDA mini) se dissout en pixels de trame, balayé de gauche à
-// droite, et se reforme. Il part formé (le Tracé l'a laissé là).
-function tramage(sc) {
-  return {
-    id: sc.id, ecran: 'hyperespace+tramage', duree: 8.8, pose: 3.5,
-    dessin(ctx, t, { W, H, calque }) {
-      const D = disposition(W, H), { rect } = D, u = D.h / 60;
-      const c = calque(0);
-      c.clearRect(0, 0, W, H);
-      kinda(c, D, { couleur: '#fff', m: 1, lettre: (i) => ({ dy: Math.sin(t * 2 - i * 0.7) * 2 * u }) });
-      const x0 = Math.max(0, rect.x - 2), y0 = Math.max(0, Math.round(rect.y - 4 * u)), w = Math.min(W - x0, rect.w + 4), hh = Math.min(H - y0, Math.round(rect.h + 8 * u));
-      if (w > 0 && hh > 0) {
-        const masque = c.getImageData(x0, y0, w, hh).data;
-        const img = c.createImageData(w, hh), d = img.data;
-        const [l, a] = [hex(P.logo), hex(P.accent)];
-        const rev = 1 - E.inOut(fen(t, 4.6, 6.2)) + E.inOut(fen(t, 6.6, 8.2));
-        for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          if (masque[i + 3] <= 100) continue;
-          const r = clamp(rev * 1.7 - (x / w) * 0.7), b = bayer(x0 + x, y0 + y);
-          const c3 = b < r ? l : b < r + 0.12 ? a : null;
-          if (!c3) continue;
-          d[i] = c3[0]; d[i + 1] = c3[1]; d[i + 2] = c3[2]; d[i + 3] = 255;
-        }
-        c.putImageData(img, x0, y0);
-        ctx.drawImage(c.canvas, x0, y0, w, hh, x0, y0, w, hh);
-      }
-      message(ctx, sc, D.T, t, 0.5);
-    },
-  };
-}
-
-// payant : Licorne (mascotte.js) : la licorne-pégase traverse en volant au-dessus du logo, laisse une
-// traînée d'étoiles ; chaque lettre saute quand elle passe au-dessus.
-function licorne(sc) {
-  return {
-    id: sc.id, ecran: 'hyperespace+licorne', duree: 7.5, pose: 4,
-    dessin(ctx, t, { W, H }) {
-      const D = disposition(W, H), { h, cx } = D, q = h / 60;
-      const hl = Math.round(h * 0.55), m = hl * 1.4;
-      const traj = (tt) => {
-        const u = (tt - 0.3) / 4.6; // traversée en 4,6 s (kinda-ecran : 6,5 s sur 9)
-        return { x: -m + u * (W + 2 * m), y: D.rect.y - hl * 0.3 + Math.sin(tt * 2.6) * hl * 0.15, u };
-      };
-      for (let k = 1; k < 26; k++) {
-        const tt = t - k * 0.06;
-        if (tt < 0) break;
-        const p = traj(tt);
-        if (p.u > 1 || p.u < 0) continue;
-        const f = 1 - k / 26, y = p.y + (8 + k * 0.5) * q;
-        if (k % 4 === 0) etoile(ctx, p.x - 14 * q, y, (3 + f * 4) * q, k % 8 ? P.doux : P.accent, tt * 3);
-        else if (hasard(k + Math.floor(tt * 10)) < f) point(ctx, p.x - 14 * q + (hasard(k) - 0.5) * 6 * q, y, P.doux);
-      }
-      const p = traj(t), pos = positionsLettres();
-      kinda(ctx, D, {
-        lettre: (i) => {
-          const b = p.u >= 0 && p.u <= 1 ? bosse(p.x - (cx + pos[i].x * h) - 10 * q, 26 * q) : 0;
-          return { dy: -b * 10 * q, sy: 1 + b * 0.12, sx: 1 - b * 0.08, rot: b * 0.15 * (i % 2 ? 1 : -1), pivot: 'sol' };
-        },
-      });
-      if (p.u >= 0 && p.u <= 1) {
-        const bat = Math.sin(t * 14);
-        forme(ctx, 'licorne-pleine', { cx: p.x, cy: p.y, h: hl, sy: 1 + bat * 0.07, sx: 1 - bat * 0.03, rot: Math.sin(t * 2.6 + 1) * 0.12, couleur: P.eclat });
-      }
-      message(ctx, sc, D.T, t, 0.6);
     },
   };
 }
@@ -383,9 +265,9 @@ export function affiche(textes) {
   };
 }
 
-const FAITES = { nom: apparition, but: (sc) => respiration(sc, false), gamme: trace, premier: tramage, gestes: (sc) => respiration(sc, true), payant: licorne };
-// La boucle : les scènes de site.json dans leur ordre, le plugin glissé en deuxième, juste après le nom
-// (WEB-040 : il se voit tout de suite). Une scène inconnue de site.json prend la Respiration.
+const FAITES = { gamme: trace, premier: (sc) => respiration(sc, true), payant: (sc) => respiration(sc, false) };
+// La boucle : les scènes de site.json dans leur ordre, le plugin glissé en deuxième (WEB-040 : il se voit
+// tout de suite). Une scène inconnue de site.json prend la Respiration.
 export function scenes(textes, fenetre) {
   const liste = textes.scenes.map((sc) => (FAITES[sc.id] || respiration)(sc));
   liste.splice(1, 0, plugin(fenetre));
