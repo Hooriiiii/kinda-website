@@ -47,17 +47,17 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
   const { ctx, p } = await open(w, h, opts);
   if (w === 1440) {
     const items = await p.evaluate(() => [...document.querySelectorAll("#lilt [data-lilt-liste] > li")].map((li) => li.textContent));
-    const want = ecran.scenes.map((s) => [s.grand, s.petit, ...(s.liste || [])]);
-    const order = [0, -1, ...ecran.scenes.slice(1).map((_, i) => i + 1)]; // -1: the plugin, second
+    // WEB-049: site.json's order; the logo slide has no copy, the plugin reads as its description
+    const want = ecran.scenes.filter((s) => s.id === "plugin" || s.grand);
     const bad = [];
-    order.forEach((k, i) => { if (k >= 0 && want[k].some((t) => !items[i]?.includes(t))) bad.push(`${ecran.scenes[k].id} at ${i}`); });
-    ck(items.length === ecran.scenes.length + 1 && bad.length === 0, `sr list: every scene's copy in loop order, plugin second (${items.length} items) ${bad.join(" | ")}`);
+    want.forEach((s, i) => { if (s.id !== "plugin" && [s.grand, ...s.petit.split("\n")].some((t) => !items[i]?.includes(t))) bad.push(`${s.id} at ${i}`); });
+    ck(items.length === want.length && bad.length === 0, `sr list: every scene's copy in loop order (${items.length} items) ${bad.join(" | ")}`);
   }
   await goEl(p, "#lilt");
   await p.waitForFunction(() => document.querySelector("#lilt").classList.contains("is-live"), null, { timeout: 8000 });
   const seen = [];
   let click = null;
-  for (let k = 0; k < ecran.scenes.length + 1; k++) {
+  for (let k = 0; k < ecran.scenes.length; k++) {
     const s = await state(p);
     // mid-scene, once the copy is up (every scene has its copy swept in by 4 s and keeps it to its end)
     await p.waitForTimeout(s.scene === "plugin" ? 2200 : 4300);
@@ -73,8 +73,9 @@ for (const [w, h, opts] of [[1440, 900, {}], [375, 812, { deviceScaleFactor: 2, 
     }
   }
   const ids = new Set(seen.flatMap((s) => String(s.ecran || "").split("+")).filter((x) => KINDA_ECRAN.includes(x)));
-  ck(ids.size >= 3, `${w} kinda-ecran scenes used (WEB-048: simpler, starfield + two logo motions): ${[...ids].join(", ")} (${ids.size} >= 3) — loop ${seen.map((s) => `${s.scene}[${s.ecran}]`).join(" > ")}`);
-  ck(seen[1]?.scene === "plugin", `${w} plugin scene second (${seen.map((s) => s.scene).join(" > ")})`);
+  ck(ids.size >= 2, `${w} kinda-ecran scenes used (WEB-049: starfield + the Tracé, the rest is text): ${[...ids].join(", ")} (${ids.size} >= 2) — loop ${seen.map((s) => `${s.scene}[${s.ecran}]`).join(" > ")}`);
+  const ip = ecran.scenes.findIndex((s) => s.id === "plugin"); // WEB-049: where site.json puts it (third)
+  ck(seen[ip]?.scene === "plugin", `${w} plugin scene at ${ip + 1} (${seen.map((s) => s.scene).join(" > ")})`);
   ck(!!click && click.ms <= 1000, `${w} ${w === 375 ? "tap" : "click"} on the plugin moves on within 1 s (${click ? `${click.scene} after ${click.ms} ms` : "no plugin"})`);
   // contact sheet
   const files = seen.map((s, k) => path.resolve(out, `lilt-${w}-${k}-${s.scene}.png`));

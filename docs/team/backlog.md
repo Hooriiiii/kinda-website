@@ -809,3 +809,20 @@
 - evidence: lead ran web-038/039/040/041/043/047 checks and e2e on proto/elias-vent: all pass; design/web-048/sheet-1440.png, sheet-375.png
 - history:
   - 2026-12-10 lead: from Théo (2026-12-10): « rend plus simple la partie kinda plugins ». Built and verified by the lead (small change).
+
+### WEB-049 Kinda Plugin block: four slides (logo, Kinda Mini, plugin, effects)
+- status: waiting-theo
+- role: lead
+- claim: lead, 2026-12-11, tree: proto/elias-vent
+- mission: MSN-03
+- gate: G4
+- depends: WEB-048
+- theo: listen — ask: does the four-slide loop and its copy feel right?
+- ask: none
+- done when:
+  - loop = logo (KINDA mini alone, centred, Tracé) > quoi (text: what Kinda Mini is) > plugin > effets (text: Pitch, Gloss, Halo, Wide, Stutter); stars behind every slide; ET DEMAIN and Respiration removed
+  - text slides are grand + petit only, centred; reduced-motion still and posters = the logo slide
+  - checks adapted and passing; e2e passing; build passing
+- evidence: lead ran web-038/039/040/041/043/047 checks and redesign-e2e on proto/elias-vent (dev server): all pass; posters regenerated; design/web-049/sheet-1440.png, sheet-375.png; merged into proto/blocks-21st.
+- history:
+  - 2026-12-11 lead: from Théo (2026-12-11): « pour la première slide, tu mettes juste le logo kinda mini au milieu avec l'animation un peu cool avec les étoiles derrière. Deuxième slide … un texte qui explique un peu ce que c'est kinda mini. Ensuite, tu montres le plugin. Et ensuite, tu expliques les fonctionnalités du plugin … Reste simple sur la deuxième et la quatrième slide ». Built and verified by the lead (small change). Copy written by the lead from site.json's existing claims (gratuit, sans compte ni carte, bientôt); web-content not consulted.

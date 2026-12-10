@@ -27,27 +27,25 @@
 // Copy: site.lilt.ecran (web-content); the fallbacks below keep the build green until it lands.
 import { site } from "../../lib/site";
 
-type Scene = { id: string; grand: string; petit: string; liste?: string[] };
+type Scene = { id: string; grand: string; petit: string };
 type Ecran = { scenes?: Scene[]; pluginInvite?: string; pluginInviteTouch?: string; pluginPasser?: string; srTitre?: string };
 const l = site.lilt as typeof site.lilt & { ecran?: Ecran };
 const e: Ecran = l.ecran ?? {};
 const textes = {
   scenes: e.scenes?.length ? e.scenes : [
-    { id: "gamme", grand: "KINDA MINI", petit: "NOTRE GAMME DE PLUGINS GRATUITS" },
-    { id: "premier", grand: "MINI LILT", petit: "NOTRE PREMIER PLUGIN, BIENTÔT" },
-    { id: "payant", grand: "ET DEMAIN", petit: "KINDA LILT, LA VERSION COMPLÈTE" },
+    { id: "logo", grand: "", petit: "" },
+    { id: "quoi", grand: "KINDA MINI", petit: "LA GAMME DE PLUGINS GRATUITS DE KINDA." },
+    { id: "plugin", grand: "", petit: "" },
   ],
   pluginInvite: e.pluginInvite ?? "CLIQUE POUR CONTINUER",
   pluginInviteTouch: e.pluginInviteTouch ?? "TOUCHE POUR CONTINUER",
 };
 const passer = e.pluginPasser ?? "Passer à la scène suivante";
 const srTitre = e.srTitre ?? "Kinda Plugin, les plugins audio de KINDA";
-// the plugin scene comes second in the loop, right after KINDA MINI (scripts/ecran/scenes.js); its text
-// for screen readers is the plugin's description
-const lignes = textes.scenes.flatMap((s, i) => [
-  [s.grand, s.petit, ...(s.liste && !s.petit.includes(s.liste[0]) ? [s.liste.join(", ")] : [])],
-  ...(i === 0 ? [[l.screenshotAlt]] : []),
-]);
+// WEB-049: the loop is site.json's order (logo, text, plugin, text); for screen readers the logo slide
+// has no text, the plugin slide reads as the plugin's description, a "\n" in petit is a new item
+const lignes = textes.scenes.flatMap((s) =>
+  s.id === "plugin" ? [[l.screenshotAlt]] : s.grand ? [[s.grand, ...s.petit.split("\n")]] : []);
 
 // Posters: the reduced-motion still of the screen, phone (portrait) and wide.
 const wide = [1440, 2880].map((w) => (ext: string) => `/lilt/kinda-plugin-${w}.${ext} ${w}w`);

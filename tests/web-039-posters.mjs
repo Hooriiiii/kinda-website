@@ -34,5 +34,4 @@ for (const [name, w, h, dpr] of [["750", 375, 812, 2], ["1440", 1440, 900, 1], [
 }
 await b.close();
 const { scenes } = JSON.parse(fs.readFileSync("src/content/site.json", "utf8")).lilt.ecran;
-const g = scenes.find((s) => s.id === "gamme");
-fs.writeFileSync("tests/web-040-posters.txt", [g.grand, g.petit].join("\n") + "\n");
+fs.writeFileSync("tests/web-040-posters.txt", scenes[0].id + "\n"); // WEB-049: the poster is the logo slide
