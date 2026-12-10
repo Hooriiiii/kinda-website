@@ -6,7 +6,10 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   output: "static",
-  site: "https://kinda.example",
+  site: process.env.SITE_URL || "https://kinda.example",
+  // GitHub Pages serves the site under /<repo>/ (.github/workflows/pages.yml); scripts/pages-base.mjs
+  // then prefixes the public/ paths written as "/..." in the copy.
+  base: process.env.BASE_PATH || "/",
   // Styles go into the page itself, so the first paint does not wait for a stylesheet request.
   build: { inlineStylesheets: "always" },
   // sitemap-index.xml for search engines; the 404 page is left out.
